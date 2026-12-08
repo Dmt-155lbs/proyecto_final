@@ -1,0 +1,65 @@
+id: carga_inicial_viajes
+namespace: proyecto.ingesta
+
+description: |
+  Carga inicial de los 12 meses de historico (sep-2025 .. ago-2026).
+
+  Se ejecuta UNA VEZ, a mano. El flow mensual (03_viajes_mensual) se encarga
+  de los meses siguientes; este solo llena el pasado al arrancar el proyecto.
+
+  Los periodos se procesan de a uno (concurrencyLimit: 1) a proposito:
+  cada archivo pesa ~95 MB y descargarlos en paralelo satura la red del
+  publicador y la memoria del contenedor sin ganar nada.
+
+  Se puede reejecutar sin miedo: cada periodo borra sus filas antes de cargar.
+
+labels:
+  capa: bronze
+  fuente: ecobici_csv
+  tipo: manual
+
+inputs:
+  - id: periodos
+    type: ARRAY
+    itemType: STRING
+    defaults:
+      - "2025-09"
+      - "2025-10"
+      - "2025-11"
+      - "2025-12"
+      - "2026-01"
+      - "2026-02"
+      - "2026-03"
+      - "2026-04"
+      - "2026-05"
+      - "2026-06"
+      - "2026-07"
+      - "2026-08"
+
+tasks:
+  - id: por_periodo
+    type: io.kestra.plugin.core.flow.ForEach
+    values: "{{ inputs.periodos }}"
+    concurrencyLimit: 1
+    tasks:
+      - id: cargar
+        type: io.kestra.plugin.scripts.shell.Commands
+        taskRunner:
+          type: io.kestra.plugin.scripts.runner.docker.Docker
+          image: ecobici-ingesta:latest
+          pullPolicy: NEVER
+        env:
+          SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+          SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+          SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+          SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+          SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+          SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+          SNOWFLAKE_SCHEMA: BRONZE
+        retry:
+          type: exponential
+          maxAttempt: 4
+          interval: PT30S
+          maxInterval: PT10M
+        commands:
+          - python /app/ingesta_viajes.py --periodo {{ taskrun.value }}

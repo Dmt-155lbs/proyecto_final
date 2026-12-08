@@ -1,0 +1,53 @@
+id: gbfs_snapshot
+namespace: proyecto.ingesta
+
+description: |
+  Muestrea el feed GBFS de Ecobici cada 2 minutos y deja el JSON crudo en un
+  stage interno de Snowflake.
+
+  Por que cada 2 minutos: el feed se sobrescribe y no existe historico
+  publicado. Cada intervalo no muestreado se pierde de forma irrecuperable.
+
+  Por que solo PUT y no INSERT: Snowflake factura un minimo de 60 segundos
+  cada vez que el warehouse se reanuda. Insertar cada 2 minutos serian ~720
+  reanudaciones diarias. PUT a un stage interno no consume warehouse, asi que
+  este flow tiene costo de computo cero. La carga real la hace 02_gbfs_copy
+  una vez por hora.
+
+labels:
+  capa: bronze
+  fuente: gbfs
+
+tasks:
+  - id: snapshot
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: ecobici-ingesta:latest
+      pullPolicy: NEVER
+    env:
+      SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+      SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+      SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+      SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+      SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+      SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+      SNOWFLAKE_SCHEMA: BRONZE
+    # Retry solo tiene sentido para fallas transitorias: el feed devuelve 5xx,
+    # se cae la red, expira un timeout. Un bug del script fallaria igual en los
+    # tres intentos.
+    retry:
+      type: constant
+      maxAttempt: 3
+      interval: PT10S
+    commands:
+      - python /app/ingesta_gbfs.py --modo snapshot --feeds status
+
+triggers:
+  - id: cada_2_minutos
+    type: io.kestra.plugin.core.trigger.Schedule
+    # Apagado en el proyecto final para no gastar creditos de Snowflake en la laptop:
+    # la simulacion usa noviembre 2026 completo. En operacion real: disabled: false.
+    disabled: true
+    recoverMissedSchedules: NONE
+    cron: "*/2 * * * *"

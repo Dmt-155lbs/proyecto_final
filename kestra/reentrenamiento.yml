@@ -1,0 +1,133 @@
+id: reentrenamiento
+namespace: proyecto.produccion
+
+description: |
+  Reentrenamiento con aprobacion humana (seccion 7.2).
+    1. Disparo: alerta de desempeno (desde monitoreo) o calendario (dia 1 de cada mes).
+    2-5. src/reentrenar.py: ventana movil de 28 dias con peso 5 en los lotes de
+         produccion etiquetados; misma preparacion e hiperparametros del champion,
+         continuando su boosting con 300 arboles nuevos (sin repetir el tuning);
+         corrida en MLflow con tag fase=reentrenamiento y el motivo, nueva version
+         en el registry con alias 'challenger'.
+    6. Champion y challenger se evaluan en el lote etiquetado mas reciente, que
+       ninguno de los dos vio.
+    7. Regla de promocion: el challenger debe bajar el costo 3:1 mas de una sd
+       de la CV. Si no la cumple se rechaza sin pausa. Si la cumple, el flujo se
+       DETIENE hasta que una persona apruebe o rechace (boton Resume en la UI).
+    8. Aprobado -> alias 'champion' al modelo nuevo (la API lo toma sola, sin
+       reconstruir la imagen). Rechazado -> champion intacto y motivo registrado.
+
+inputs:
+  - id: motivo
+    type: STRING
+    defaults: "calendario: reentrenamiento mensual programado"
+  - id: lote_fin
+    type: STRING
+    defaults: ""
+  - id: lote_eval
+    type: STRING
+    defaults: ""
+  - id: lote_disparo
+    type: STRING
+    defaults: ""
+
+tasks:
+  - id: entrenar
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: ecobici-tareas:latest
+      pullPolicy: NEVER
+      networkMode: ecobici-red
+    env:
+      SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+      SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+      SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+      SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+      SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+      SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      API_URL: http://api:8000
+      PSET_HILOS: "{{ envs.pset_hilos ?? 8 }}"
+      PYTHONUNBUFFERED: "1"
+    timeout: PT2H
+    commands:
+      - python -m src.reentrenar entrenar --motivo "{{ inputs.motivo }}" --lote-fin "{{ inputs.lote_fin }}" --lote-eval "{{ inputs.lote_eval }}" --lote-disparo "{{ inputs.lote_disparo }}"
+
+  - id: segun_regla
+    type: io.kestra.plugin.core.flow.If
+    condition: "{{ outputs.entrenar.vars.regla_recomienda }}"
+    then:
+      - id: resumen
+        type: io.kestra.plugin.core.log.Log
+        message: |
+          Challenger v{{ outputs.entrenar.vars.version_challenger }} vs champion v{{ outputs.entrenar.vars.version_champion }}
+          en {{ outputs.entrenar.vars.lote_evaluacion }}: costo 3:1 {{ outputs.entrenar.vars.costo_challenger | number('0.000') }}
+          vs {{ outputs.entrenar.vars.costo_champion | number('0.000') }} (la regla pide bajar mas de {{ outputs.entrenar.vars.umbral_sd_cv | number('0.000') }}).
+          La regla RECOMIENDA promover. Esperando aprobacion humana.
+      - id: aprobacion
+        type: io.kestra.plugin.core.flow.Pause
+        onResume:
+          - id: aprobar
+            type: BOOLEAN
+            defaults: false
+            description: "true = mover el alias champion al challenger"
+          - id: comentario
+            type: STRING
+            defaults: ""
+      - id: decision
+        type: io.kestra.plugin.core.flow.If
+        condition: "{{ outputs.aprobacion.onResume.aprobar }}"
+        then:
+          - id: promover
+            type: io.kestra.plugin.scripts.shell.Commands
+            taskRunner:
+              type: io.kestra.plugin.scripts.runner.docker.Docker
+              image: ecobici-tareas:latest
+              pullPolicy: NEVER
+              networkMode: ecobici-red
+            env:
+              SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+              SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+              SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+              SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+              SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+              SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+              MLFLOW_TRACKING_URI: http://mlflow:5000
+              API_URL: http://api:8000
+              PSET_HILOS: "{{ envs.pset_hilos ?? 8 }}"
+              PYTHONUNBUFFERED: "1"
+            commands:
+              - python -m src.reentrenar promover --version {{ outputs.entrenar.vars.version_challenger }} --comentario "{{ outputs.aprobacion.onResume.comentario }}"
+        else:
+          - id: rechazar
+            type: io.kestra.plugin.scripts.shell.Commands
+            taskRunner:
+              type: io.kestra.plugin.scripts.runner.docker.Docker
+              image: ecobici-tareas:latest
+              pullPolicy: NEVER
+              networkMode: ecobici-red
+            env:
+              SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+              SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+              SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+              SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+              SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+              SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+              MLFLOW_TRACKING_URI: http://mlflow:5000
+              API_URL: http://api:8000
+              PSET_HILOS: "{{ envs.pset_hilos ?? 8 }}"
+              PYTHONUNBUFFERED: "1"
+            commands:
+              - python -m src.reentrenar rechazar --version {{ outputs.entrenar.vars.version_challenger }} --comentario "{{ outputs.aprobacion.onResume.comentario }}"
+    else:
+      - id: rechazado_por_regla
+        type: io.kestra.plugin.core.log.Log
+        level: WARN
+        message: "Challenger v{{ outputs.entrenar.vars.version_challenger }} rechazado por la regla: costo {{ outputs.entrenar.vars.costo_challenger }} vs champion {{ outputs.entrenar.vars.costo_champion }}. Champion intacto."
+
+triggers:
+  - id: calendario
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 3 1 * *"
+    recoverMissedSchedules: NONE

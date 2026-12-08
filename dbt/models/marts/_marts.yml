@@ -1,0 +1,153 @@
+version: 2
+
+# Capa GOLD: star schema.
+#
+#   Hechos:      fct_flujo_estacion (central), fct_viajes, fct_disponibilidad
+#   Dimensiones: dim_estacion, dim_fecha, dim_franja, dim_perfil_usuario
+#
+# Los tres hechos comparten dimensiones conformadas (misma dim_estacion, misma
+# dim_fecha, misma dim_franja), por eso se pueden cruzar entre si.
+
+models:
+
+  # ============================================================== DIMENSIONES
+  - name: dim_fecha
+    description: "Grain: un dia calendario (2024-2027)."
+    columns:
+      - name: fecha_key
+        description: "Llave YYYYMMDD."
+        tests: [unique, not_null]
+      - name: fecha
+        tests: [unique, not_null]
+
+  - name: dim_franja
+    description: "Grain: una franja de 15 minutos del dia. Exactamente 96 filas."
+    tests:
+      - expresion_verdadera:
+          expresion: "franja_key between 0 and 95"
+    columns:
+      - name: franja_key
+        tests: [unique, not_null]
+
+  - name: dim_estacion
+    description: >
+      Grain: una cicloestacion. SCD tipo 1. Incluye estaciones que aparecen en
+      los viajes pero ya no en el catalogo GBFS, y un miembro 'DESCONOCIDA'.
+    columns:
+      - name: estacion_key
+        tests: [unique, not_null]
+      - name: estacion_codigo
+        description: "Codigo con ceros a la izquierda ('064') o compuesto ('271-272')."
+        tests: [unique, not_null]
+      - name: capacidad_actual
+        description: "Anclajes totales segun el catalogo GBFS vigente."
+        tests:
+          - expresion_verdadera:
+              expresion: "capacidad_actual is null or capacidad_actual > 0"
+
+  - name: dim_perfil_usuario
+    description: "Grain: genero x rango de edad. 28 filas fijas."
+    columns:
+      - name: perfil_key
+        tests: [unique, not_null]
+      - name: genero
+        tests:
+          - accepted_values:
+              values: ['M', 'F', 'O', 'Desconocido']
+
+  # =================================================================== HECHOS
+  - name: fct_flujo_estacion
+    description: >
+      HECHO CENTRAL. Grain: una estacion x un dia x una franja de 15 minutos.
+      Tabla densa: incluye las franjas sin actividad (salidas = llegadas = 0).
+    tests:
+      # El grain declarado debe cumplirse: una sola fila por estacion-dia-franja.
+      - combinacion_unica:
+          columnas: ['estacion_key', 'fecha_key', 'franja_key']
+      # El flujo neto no es un dato independiente: debe cuadrar exactamente.
+      - expresion_verdadera:
+          expresion: "flujo_neto = llegadas - salidas"
+    columns:
+      - name: estacion_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_estacion'), field: estacion_key}
+      - name: fecha_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_fecha'), field: fecha_key}
+      - name: franja_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_franja'), field: franja_key}
+      - name: salidas
+        tests:
+          - not_null
+          - expresion_verdadera: {expresion: "salidas >= 0"}
+      - name: llegadas
+        tests:
+          - not_null
+          - expresion_verdadera: {expresion: "llegadas >= 0"}
+
+  - name: fct_viajes
+    description: "Grain: un viaje. Hecho transaccional."
+    tests:
+      # Reglas fisicas que la limpieza en Silver debe haber garantizado.
+      - expresion_verdadera:
+          expresion: "arribo_ts is null or arribo_ts >= retiro_ts"
+      - expresion_verdadera:
+          expresion: "duracion_minutos is null or duracion_minutos >= 1"
+      # Una bici no puede iniciar dos viajes en el mismo segundo.
+      - combinacion_unica:
+          columnas: ['bici_id', 'retiro_ts']
+    columns:
+      - name: viaje_id
+        tests: [unique, not_null]
+      - name: estacion_retiro_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_estacion'), field: estacion_key}
+      - name: estacion_arribo_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_estacion'), field: estacion_key}
+      - name: fecha_retiro_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_fecha'), field: fecha_key}
+      - name: franja_retiro_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_franja'), field: franja_key}
+      - name: perfil_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_perfil_usuario'), field: perfil_key}
+
+  - name: fct_disponibilidad
+    description: >
+      Grain: una estacion x un snapshot GBFS. Medidas semi-aditivas: se pueden
+      promediar en el tiempo, pero NO sumar entre snapshots.
+    tests:
+      - combinacion_unica:
+          columnas: ['estacion_key', 'snapshot_utc_ts']
+    columns:
+      - name: estacion_key
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_estacion'), field: estacion_key}
+      - name: fecha_key
+        tests:
+          - relationships: {to: ref('dim_fecha'), field: fecha_key}
+      - name: bicis_disponibles
+        tests:
+          - not_null
+          - expresion_verdadera: {expresion: "bicis_disponibles >= 0"}
+      - name: anclajes_disponibles
+        tests:
+          - not_null
+          - expresion_verdadera: {expresion: "anclajes_disponibles >= 0"}
+      - name: ocupacion_pct
+        tests:
+          - expresion_verdadera:
+              expresion: "ocupacion_pct is null or ocupacion_pct between 0 and 1"

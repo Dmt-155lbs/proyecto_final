@@ -1,0 +1,74 @@
+erDiagram
+    DIM_ESTACION ||--o{ FCT_FLUJO_ESTACION : "estacion_key"
+    DIM_FECHA    ||--o{ FCT_FLUJO_ESTACION : "fecha_key"
+    DIM_FRANJA   ||--o{ FCT_FLUJO_ESTACION : "franja_key"
+
+    DIM_ESTACION ||--o{ FCT_VIAJES : "estacion_retiro_key"
+    DIM_ESTACION ||--o{ FCT_VIAJES : "estacion_arribo_key"
+    DIM_FECHA    ||--o{ FCT_VIAJES : "fecha_retiro_key"
+    DIM_FRANJA   ||--o{ FCT_VIAJES : "franja_retiro_key"
+    DIM_PERFIL_USUARIO ||--o{ FCT_VIAJES : "perfil_key"
+
+    DIM_ESTACION ||--o{ FCT_DISPONIBILIDAD : "estacion_key"
+    DIM_FECHA    ||--o{ FCT_DISPONIBILIDAD : "fecha_key"
+    DIM_FRANJA   ||--o{ FCT_DISPONIBILIDAD : "franja_key"
+
+    FCT_FLUJO_ESTACION {
+        string estacion_key FK
+        int    fecha_key FK
+        int    franja_key FK
+        int    salidas
+        int    llegadas
+        int    flujo_neto
+    }
+    FCT_VIAJES {
+        string viaje_id PK
+        string bici_id "dimension degenerada"
+        string estacion_retiro_key FK
+        string estacion_arribo_key FK
+        int    fecha_retiro_key FK
+        int    franja_retiro_key FK
+        string perfil_key FK
+        float  duracion_minutos
+        bool   es_duracion_atipica
+    }
+    FCT_DISPONIBILIDAD {
+        string estacion_key FK
+        int    fecha_key FK
+        int    franja_key FK
+        ts     snapshot_ts
+        int    bicis_disponibles
+        int    anclajes_disponibles
+        int    capacidad_en_snapshot
+        bool   es_critica
+    }
+    DIM_ESTACION {
+        string estacion_key PK
+        string estacion_codigo
+        string nombre
+        float  latitud
+        float  longitud
+        int    capacidad_actual
+        string tamano
+        bool   es_estacion_doble
+    }
+    DIM_FECHA {
+        int    fecha_key PK
+        date   fecha
+        int    dia_semana
+        bool   es_fin_de_semana
+        bool   es_feriado
+        bool   es_dia_laboral
+    }
+    DIM_FRANJA {
+        int    franja_key PK
+        time   hora_inicio
+        int    hora
+        string periodo_del_dia
+        bool   es_hora_pico
+    }
+    DIM_PERFIL_USUARIO {
+        string perfil_key PK
+        string genero
+        string rango_edad
+    }

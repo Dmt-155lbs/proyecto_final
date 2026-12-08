@@ -1,0 +1,46 @@
+# Credenciales: NUNCA se suben
+.env
+*.p8
+*.pem
+*.key
+
+# Datos y caches locales (se regeneran desde Snowflake)
+data/
+*.parquet
+!tests/fixtures/*.parquet
+!monitoreo/referencia.parquet
+
+# MLflow local (backend SQLite + artefactos): se restaura con scripts/restaurar_mlflow.py
+mlflow_data/
+mlartifacts/
+mlruns/
+
+# Registro local de la API en modo archivo
+registro_local/
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+
+# Kestra / Spark
+kestra-data/
+spark-warehouse/
+metastore_db/
+derby.log
+kestra/scripts/catalogo_ecobici.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# SO / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

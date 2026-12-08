@@ -1,0 +1,67 @@
+id: gbfs_copy
+namespace: proyecto.ingesta
+
+description: |
+  Carga a BRONZE.RAW_GBFS todo lo que 01_gbfs_snapshot dejo acumulado en el
+  stage, y ademas toma un snapshot diario del feed 'information' (capacidad y
+  ubicacion de cada estacion, que cambian poco pero cambian).
+
+  Una sola reanudacion de warehouse por hora en vez de 30.
+  PURGE = TRUE borra del stage lo ya cargado, de modo que el COPY es
+  naturalmente incremental: nunca reprocesa un archivo dos veces.
+
+labels:
+  capa: bronze
+  fuente: gbfs
+
+tasks:
+  - id: snapshot_information
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: ecobici-ingesta:latest
+      pullPolicy: NEVER
+    env:
+      SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+      SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+      SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+      SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+      SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+      SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+      SNOWFLAKE_SCHEMA: BRONZE
+    retry:
+      type: constant
+      maxAttempt: 3
+      interval: PT10S
+    commands:
+      - python /app/ingesta_gbfs.py --modo snapshot --feeds information
+
+  - id: copy_a_bronze
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: ecobici-ingesta:latest
+      pullPolicy: NEVER
+    env:
+      SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+      SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+      SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+      SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+      SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+      SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+      SNOWFLAKE_SCHEMA: BRONZE
+    retry:
+      type: constant
+      maxAttempt: 3
+      interval: PT30S
+    commands:
+      - python /app/ingesta_gbfs.py --modo copy
+
+triggers:
+  - id: cada_hora
+    type: io.kestra.plugin.core.trigger.Schedule
+    # Apagado en el proyecto final para no gastar creditos de Snowflake en la laptop:
+    # la simulacion usa noviembre 2026 completo. En operacion real: disabled: false.
+    disabled: true
+    recoverMissedSchedules: NONE
+    cron: "5 * * * *"

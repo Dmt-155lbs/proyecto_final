@@ -1,0 +1,64 @@
+name: pset2_ecobici
+version: "1.0.0"
+config-version: 2
+
+profile: pset2_ecobici
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Mapeo de las carpetas de dbt a las capas del pipeline.
+#
+#   staging      -> SILVER : un modelo por tabla cruda. Renombra y castea
+#                            tipos. CERO logica de negocio.
+#   intermediate -> SILVER : aqui vive la logica de negocio y la limpieza
+#                            justificada en el analisis de calidad.
+#   marts        -> GOLD   : star schema (dim_* y fct_*), listo para consumo.
+#
+# Las capas Bronze y OBT no son de dbt: Bronze la escribe Kestra y la OBT
+# la escribe Spark.
+models:
+  pset2_ecobici:
+    staging:
+      +schema: SILVER
+      +materialized: view
+      +tags: ["silver"]
+    intermediate:
+      +schema: SILVER
+      +materialized: table
+      +tags: ["silver"]
+    marts:
+      +schema: GOLD
+      +materialized: table
+      +tags: ["gold"]
+    # Reportes de diagnostico de calidad: evidencia para el documento tecnico.
+    calidad:
+      +schema: SILVER
+      +materialized: table
+      +tags: ["calidad"]
+
+seeds:
+  pset2_ecobici:
+    +schema: SILVER
+    feriados_mx:
+      +column_types:
+        fecha: date
+        nombre: varchar
+
+vars:
+  # Tamano de la ventana con la que se agregan los flujos por estacion.
+  # 15 minutos es la cadencia con la que el operador puede reaccionar.
+  minutos_ventana: 15
+  # Rango de edad considerado valido para un usuario de Ecobici.
+  edad_min: 16
+  edad_max: 90
+  # Duracion valida de un viaje, en minutos.
+  duracion_min_minutos: 1
+  duracion_max_minutos: 1440

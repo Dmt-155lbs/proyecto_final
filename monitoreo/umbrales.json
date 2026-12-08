@@ -1,0 +1,21 @@
+{
+ "mae_cv_media": 1.75734,
+ "mae_cv_std": 0.02605,
+ "costo_cv_media": 2.38889,
+ "costo_cv_std": 0.04918,
+ "mae_cv_umbral": 1.80944,
+ "costo_lote_media": 2.4279516238229317,
+ "costo_lote_std": 0.23525272447811985,
+ "mae_lote_media": 1.712389074627847,
+ "mae_lote_std": 0.15321836226277322,
+ "lotes_consecutivos": 2,
+ "psi_advertencia": 0.1,
+ "psi_alerta": 0.25,
+ "faltantes_pct": 5.0,
+ "no_vistas_pct": 1.0,
+ "latencia_p95_ms_por_1000": 2000.0,
+ "tasa_5xx": 0.01,
+ "disponibilidad": 0.99,
+ "calibrado_con": "lotes de 3 dias de octubre 2026 (test del PSet #3), champion v1",
+ "costo_lote_umbral": 2.8984570727791716
+}

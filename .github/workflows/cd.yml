@@ -1,0 +1,47 @@
+# Despliegue continuo del CODIGO: en cada merge (push) a main con CI en verde,
+# construye la imagen de la API y la publica en GitHub Container Registry con
+# el hash del commit como tag (y :latest). El docker-compose.yml usa esa imagen.
+# El MODELO no se despliega aqui: lo promueve una persona moviendo el alias
+# 'champion' en MLflow (ver docs/despliegue.md).
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publicar:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Nombre de la imagen (GHCR exige minusculas)
+        id: img
+        run: echo "nombre=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/proyecto-final-api" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: api/Dockerfile
+          push: true
+          tags: |
+            ${{ steps.img.outputs.nombre }}:${{ github.event.workflow_run.head_sha }}
+            ${{ steps.img.outputs.nombre }}:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.event.workflow_run.head_sha }}

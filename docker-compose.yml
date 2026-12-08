@@ -1,0 +1,241 @@
+# Proyecto final Ecobici: TODA la infraestructura local con un solo comando.
+#
+#   docker compose --profile herramientas build    construye las imagenes de las tareas (una vez)
+#   docker compose up -d                            Kestra, Spark, MLflow, API y tablero
+#   docker compose ps / logs -f api / down
+#
+#   Kestra   http://localhost:8085     orquestacion (ingesta, lotes, monitoreo, reentrenamiento)
+#   Spark    http://localhost:8086     construccion de la OBT
+#   MLflow   http://localhost:5000     experimentos y Model Registry (fuente de verdad del modelo)
+#   API      http://localhost:8000/docs servicio de prediccion (FastAPI)
+#   Tablero  http://localhost:8501     monitoreo lote por lote (Streamlit)
+#
+# Snowflake no aparece: es un servicio en la nube. Las credenciales viven en
+# el .env (nunca versionado) y llegan a cada servicio por variables de entorno.
+
+name: proyecto-final
+
+networks:
+  default:
+    # Nombre fijo: las tareas que Kestra lanza en contenedores aparte se unen a
+    # esta red (networkMode: ecobici-red) para llegar a la API y a MLflow.
+    name: ecobici-red
+
+x-snowflake: &snowflake
+  SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT}
+  SNOWFLAKE_USER: ${SNOWFLAKE_USER}
+  SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD}
+  SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE}
+  SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE}
+  SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE}
+
+services:
+
+  # ---------------------------------------------------------------- Kestra
+  postgres:
+    image: postgres:16-alpine
+    container_name: ecobici-postgres
+    environment:
+      POSTGRES_DB: kestra
+      POSTGRES_USER: kestra
+      # Base interna de Kestra, sin puerto publicado (solo red de Docker).
+      POSTGRES_PASSWORD: kestra_local_dev
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d kestra -U kestra"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  kestra:
+    image: kestra/kestra:v1.3.37
+    container_name: ecobici-kestra
+    user: "root"
+    command: server standalone
+    environment:
+      KESTRA_SNOWFLAKE_ACCOUNT: ${SNOWFLAKE_ACCOUNT}
+      KESTRA_SNOWFLAKE_USER: ${SNOWFLAKE_USER}
+      KESTRA_SNOWFLAKE_PASSWORD: ${SNOWFLAKE_PASSWORD}
+      KESTRA_SNOWFLAKE_ROLE: ${SNOWFLAKE_ROLE}
+      KESTRA_SNOWFLAKE_WAREHOUSE: ${SNOWFLAKE_WAREHOUSE}
+      KESTRA_SNOWFLAKE_DATABASE: ${SNOWFLAKE_DATABASE}
+      KESTRA_PSET_HILOS: ${PSET_HILOS:-8}
+      KESTRA_ADMIN_EMAIL: ${KESTRA_ADMIN_EMAIL}
+      KESTRA_ADMIN_PASSWORD: ${KESTRA_ADMIN_PASSWORD}
+      KESTRA_CONFIGURATION: |
+        datasources:
+          postgres:
+            url: jdbc:postgresql://postgres:5432/kestra
+            driverClassName: org.postgresql.Driver
+            username: kestra
+            password: kestra_local_dev
+        kestra:
+          variables:
+            env-vars-prefix: KESTRA_
+          server:
+            basic-auth:
+              enabled: false
+          repository:
+            type: postgres
+          storage:
+            type: local
+            local:
+              base-path: /app/storage
+          queue:
+            type: postgres
+          tasks:
+            tmp-dir:
+              path: /tmp/kestra-wd/tmp
+          plugins:
+            configurations:
+              - type: io.kestra.plugin.scripts.runner.docker.Docker
+                values:
+                  volume-enabled: true
+              - type: io.kestra.plugin.core.trigger.Schedule
+                values:
+                  recoverMissedSchedules: NONE
+    volumes:
+      - kestra-data:/app/storage
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /tmp/kestra-wd:/tmp/kestra-wd
+      - ./kestra:/app/proyecto:ro
+    ports:
+      - "${PUERTO_KESTRA:-8085}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ----------------------------------------------------------------- Spark
+  spark:
+    image: apache/spark:3.5.3
+    container_name: ecobici-spark
+    user: "root"
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    environment:
+      <<: *snowflake
+      SPARK_NO_DAEMONIZE: "true"
+    volumes:
+      - ./spark:/opt/proyecto/spark
+      - spark-ivy:/opt/spark/.ivy2
+    ports:
+      - "${PUERTO_SPARK_UI:-8086}:8080"
+      - "${PUERTO_SPARK_APP:-4040}:4040"
+    restart: unless-stopped
+
+  spark-worker:
+    image: apache/spark:3.5.3
+    container_name: ecobici-spark-worker
+    user: "root"
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark:7077
+    environment:
+      <<: *snowflake
+      SPARK_WORKER_CORES: "${SPARK_WORKER_CORES:-4}"
+      SPARK_WORKER_MEMORY: "${SPARK_WORKER_MEMORY:-4g}"
+      SPARK_NO_DAEMONIZE: "true"
+    volumes:
+      - ./spark:/opt/proyecto/spark
+      - spark-ivy:/opt/spark/.ivy2
+    depends_on:
+      - spark
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- MLflow
+  # Backend SQLite + artefactos en ./mlflow_data (ignorada por git): es el MISMO
+  # registro de la v2 del PSet #3, asi la version servida es el run_id elegido alli
+  # (c9d52966...). Para restaurarlo en un clon limpio: scripts/restaurar_mlflow.py.
+  mlflow:
+    build: ./mlflow
+    image: ecobici-mlflow:3.11.1
+    container_name: ecobici-mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:////datos/mlflow-db/mlflow.db
+      --artifacts-destination /datos/mlartifacts
+      --serve-artifacts
+      --host 0.0.0.0
+      --port 5000
+      --workers 2
+      --allowed-hosts "localhost:*,127.0.0.1:*,mlflow:*,mlflow"
+    volumes:
+      - ./mlflow_data:/datos
+    ports:
+      - "${PUERTO_MLFLOW:-5000}:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------- API
+  # Imagen publicada por cd.yml en GHCR (tag = hash del commit). API_IMAGEN en el
+  # .env fija la version; sin ella se usa :latest. `docker compose build api`
+  # la construye localmente desde api/Dockerfile.
+  api:
+    image: ${API_IMAGEN:-ghcr.io/dmt-155lbs/proyecto-final-api:latest}
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: ecobici-api
+    environment:
+      <<: *snowflake
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MODELO_URI: models:/ecobici-modelo@champion
+      MODELO_REFRESCO_S: "30"
+      REGISTRO_DESTINO: ${REGISTRO_DESTINO:-snowflake}
+      ADMIN_TOKEN: ${ADMIN_TOKEN}
+      MODO_RESPALDO: ${MODO_RESPALDO:-0}
+    ports:
+      - "${PUERTO_API:-8000}:8000"
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # --------------------------------------------------------------- Tablero
+  tablero:
+    build: ./tablero
+    image: ecobici-tablero:latest
+    container_name: ecobici-tablero
+    environment:
+      <<: *snowflake
+      API_URL: http://api:8000
+    volumes:
+      - ./monitoreo/umbrales.json:/app/umbrales.json:ro
+    ports:
+      - "${PUERTO_TABLERO:-8501}:8501"
+    restart: unless-stopped
+
+  # ------------------------------------------- imagenes de tareas (no corren)
+  # Kestra lanza cada tarea en un contenedor de estas imagenes. El perfil
+  # 'herramientas' hace que `up` no las arranque: solo se construyen.
+  tareas:
+    build:
+      context: .
+      dockerfile: docker/tareas.Dockerfile
+    image: ecobici-tareas:latest
+    profiles: ["herramientas"]
+
+  ingesta:
+    build: ./kestra/scripts
+    image: ecobici-ingesta:latest
+    profiles: ["herramientas"]
+
+  dbt:
+    build: ./dbt
+    image: ecobici-dbt:latest
+    environment:
+      <<: *snowflake
+    volumes:
+      - ./dbt:/dbt
+    working_dir: /dbt
+    entrypoint: ["dbt"]
+    profiles: ["herramientas"]
+
+volumes:
+  postgres-data:
+  kestra-data:
+  spark-ivy:

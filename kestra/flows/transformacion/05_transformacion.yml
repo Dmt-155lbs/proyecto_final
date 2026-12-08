@@ -1,0 +1,75 @@
+id: transformacion
+namespace: proyecto.transformacion
+
+description: |
+  Orquesta las transformaciones: Bronze -> Silver -> Gold (dbt) -> OBT (Spark).
+
+  COMPUERTA DE CALIDAD. `dbt build` ejecuta modelos Y tests en orden de
+  dependencias. Si un test falla (un duplicado en el grain, una llave
+  huerfana, una regla de negocio violada), dbt termina con error, esta tarea
+  falla y Spark NO se ejecuta. Una OBT construida sobre datos que no pasaron
+  los tests no llega nunca a Snowflake.
+
+  DISPAROS
+    - diario 06:00      -> incorpora los snapshots GBFS del dia anterior
+    - desde kestra/ingesta.yml (PSet #4), despues de cargar el mes nuevo
+      (antes era un trigger de flujo; se quito para no construir la OBT dos veces)
+
+  CONCURRENCIA 1: si el disparo diario y el mensual coinciden, el segundo
+  espera en cola en vez de reconstruir las mismas tablas en paralelo.
+
+labels:
+  capa: silver-gold-obt
+
+concurrency:
+  limit: 1
+  behavior: QUEUE
+
+tasks:
+  - id: dbt_build
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: ecobici-dbt:latest
+      pullPolicy: NEVER
+    env:
+      SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+      SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+      SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+      SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+      SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+      SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+    # Un solo reintento: una caida momentanea de la conexion a Snowflake se
+    # recupera, pero un test que falla va a fallar igual la segunda vez.
+    retry:
+      type: constant
+      maxAttempt: 2
+      interval: PT1M
+    commands:
+      - cd /dbt && dbt build
+
+  - id: spark_obt
+    type: io.kestra.plugin.scripts.shell.Commands
+    # El job corre DENTRO del contenedor del master de Spark (donde ya estan
+    # el cluster, las credenciales y el conector cacheado). Este task solo lo
+    # dispara a traves del socket de Docker.
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: docker:27-cli
+      volumes:
+        - /var/run/docker.sock:/var/run/docker.sock
+    retry:
+      type: constant
+      maxAttempt: 2
+      interval: PT1M
+    commands:
+      - docker exec ecobici-spark sh /opt/proyecto/spark/submit_obt.sh
+
+triggers:
+  - id: diario
+    type: io.kestra.plugin.core.trigger.Schedule
+    # Apagado en el proyecto final para no gastar creditos de Snowflake en la laptop:
+    # la simulacion usa noviembre 2026 completo. En operacion real: disabled: false.
+    disabled: true
+    recoverMissedSchedules: NONE
+    cron: "0 6 * * *"

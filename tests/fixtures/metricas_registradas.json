@@ -1,0 +1,17 @@
+{
+ "run_id": "c9d52966980d491491e389ef3b7cf5fa",
+ "version": "1",
+ "test_mae_registrado": 1.7026000949744307,
+ "test_costo_asimetrico_registrado": 2.4193165364453866,
+ "cv_mae_media": 1.7573400491645106,
+ "cv_mae_std": 0.026050311303507316,
+ "cv_costo_asimetrico_media": 2.3888871560734635,
+ "cv_costo_asimetrico_std": 0.04918406778483353,
+ "muestra_filas": 20000,
+ "muestra_semilla": 42,
+ "muestra_mae": 1.6966574487563983,
+ "muestra_costo_asimetrico": 2.4171913710978705,
+ "muestra_mae_se_bootstrap": 0.015282192266967077,
+ "muestra_costo_se_bootstrap": 0.02755972038370337,
+ "tolerancia_regla": "3 errores estandar bootstrap de la muestra (99,7 % si el modelo es el mismo)"
+}

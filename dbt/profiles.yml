@@ -1,0 +1,22 @@
+# Este archivo SI se versiona: no contiene credenciales, solo referencias a
+# variables de entorno que se leen del .env en tiempo de ejecucion.
+#
+# Para trabajo en equipo: cada persona usa su propio target (dev_<nombre>) y
+# dbt escribe en su propio schema, de modo que nadie pisa las tablas de otro.
+
+pset2_ecobici:
+  target: dev
+
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'WH_PSET2') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'ECOBICI') }}"
+      schema: SILVER
+      threads: 4
+      client_session_keep_alive: false
+      query_tag: pset2_dbt

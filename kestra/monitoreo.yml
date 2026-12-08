@@ -1,0 +1,61 @@
+id: monitoreo
+namespace: proyecto.produccion
+
+description: |
+  Corre despues de cada lote (lo llama produccion_lotes). Calcula metricas de
+  sistema, modelo, datos y deriva (PSI + KS/chi2) del lote, el desempeno y la
+  metrica de negocio del lote anterior (cuyo target ya llego), las guarda en
+  ECOBICI.PRODUCCION.MONITOREO y dispara alertas: quedan en ALERTAS y en este
+  log (lineas "ALERTA [...]"). Si la alerta de desempeno se cumple
+  (costo 3:1 > umbral en 2 lotes seguidos), llama a reentrenamiento.
+  La deriva de datos SIN caida de desempeno no reentrena.
+
+inputs:
+  - id: lote
+    type: STRING
+    defaults: ""
+  - id: lote_target
+    type: STRING
+    defaults: ""
+
+tasks:
+  - id: calcular
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: ecobici-tareas:latest
+      pullPolicy: NEVER
+      networkMode: ecobici-red
+    env:
+      SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+      SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+      SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+      SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+      SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+      SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      API_URL: http://api:8000
+      PSET_HILOS: "{{ envs.pset_hilos ?? 8 }}"
+      PYTHONUNBUFFERED: "1"
+    commands:
+      - python scripts/produccion/monitorear_lote.py --lote "{{ inputs.lote }}" --lote-target "{{ inputs.lote_target }}"
+
+  - id: disparar_reentrenamiento
+    type: io.kestra.plugin.core.flow.If
+    condition: "{{ outputs.calcular.vars.reentrenar }}"
+    then:
+      - id: alerta
+        type: io.kestra.plugin.core.log.Log
+        level: WARN
+        message: "ALERTA de desempeno -> reentrenamiento. {{ outputs.calcular.vars.motivo }}"
+      - id: reentrenar
+        type: io.kestra.plugin.core.flow.Subflow
+        namespace: proyecto.produccion
+        flowId: reentrenamiento
+        inputs:
+          motivo: "{{ outputs.calcular.vars.motivo }}"
+          lote_fin: "{{ outputs.calcular.vars.lote_fin_entrenamiento }}"
+          lote_eval: "{{ outputs.calcular.vars.lote_eval }}"
+          lote_disparo: "{{ outputs.calcular.vars.lote_eval }}"
+        wait: true
+        transmitFailed: true

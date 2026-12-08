@@ -1,0 +1,54 @@
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.10
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.8.0
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+metadata:
+  run_id_origen: c9d52966980d491491e389ef3b7cf5fa
+  version_origen: '1'
+mlflow_version: 3.11.1
+model_id: null
+model_size_bytes: 26643493
+model_uuid: b41bc7d65f4445b1abea09a9edec224c
+prompts: null
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "string", "name": "estacion_codigo", "required": true}, {"type":
+    "float", "name": "franja_key", "required": true}, {"type": "string", "name": "fecha",
+    "required": true}, {"type": "float", "name": "latitud", "required": true}, {"type":
+    "float", "name": "longitud", "required": true}, {"type": "float", "name": "capacidad_actual",
+    "required": true}, {"type": "float", "name": "hora", "required": true}, {"type":
+    "float", "name": "dia_semana", "required": true}, {"type": "float", "name": "salidas",
+    "required": true}, {"type": "float", "name": "llegadas", "required": true}, {"type":
+    "float", "name": "salidas_lag_15m", "required": true}, {"type": "float", "name":
+    "llegadas_lag_15m", "required": true}, {"type": "float", "name": "salidas_ultima_hora",
+    "required": true}, {"type": "float", "name": "llegadas_ultima_hora", "required":
+    true}, {"type": "float", "name": "salidas_mismo_momento_ayer", "required": true},
+    {"type": "float", "name": "salidas_mismo_momento_semana_pasada", "required": true},
+    {"type": "float", "name": "llegadas_mismo_momento_semana_pasada", "required":
+    true}, {"type": "float", "name": "es_fin_de_semana", "required": true}, {"type":
+    "float", "name": "es_feriado", "required": true}, {"type": "float", "name": "es_dia_laboral",
+    "required": true}, {"type": "float", "name": "es_hora_pico", "required": true},
+    {"type": "float", "name": "es_estacion_doble", "required": true}, {"type": "string",
+    "name": "periodo_del_dia", "required": true}, {"type": "string", "name": "tamano",
+    "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-08 03:18:41.083281'
+run_id: c9d52966980d491491e389ef3b7cf5fa

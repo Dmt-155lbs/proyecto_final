@@ -1,0 +1,35 @@
+id: ingesta
+namespace: proyecto.produccion
+
+description: |
+  Fuente -> Raw -> Bronze -> Silver -> Gold -> OBT para un mes nuevo.
+  Reutiliza los flujos del PSet #2 (kestra/flows/), que siguen con sus propios
+  triggers (GBFS cada 2 min y cada hora, viajes el dia 10, transformacion diaria):
+    1. viajes_mensual   descarga el CSV del mes y lo carga a BRONZE.RAW_VIAJES
+    2. transformacion   dbt build (Silver/Gold + tests) -> Spark (OBT)
+  El GBFS entra por sus propios flujos (gbfs_snapshot cada 2 min, gbfs_copy cada
+  hora). Los snapshots capturados fuera de Kestra (VM, laptop) se cargan una vez
+  con scripts/cargar_gbfs_historico.py (ver README).
+  Para la simulacion del PSet #4 se corre con periodo = 2026-11.
+
+inputs:
+  - id: periodo
+    type: STRING
+    defaults: "2026-11"
+
+tasks:
+  - id: viajes
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: proyecto.ingesta
+    flowId: viajes_mensual
+    inputs:
+      periodo: "{{ inputs.periodo }}"
+    wait: true
+    transmitFailed: true
+
+  - id: transformacion
+    type: io.kestra.plugin.core.flow.Subflow
+    namespace: proyecto.transformacion
+    flowId: transformacion
+    wait: true
+    transmitFailed: true

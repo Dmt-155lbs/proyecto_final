@@ -1,0 +1,18 @@
+# Dependencias del servicio de prediccion (imagen api/Dockerfile). Versiones fijadas.
+# mlflow-skinny: el cliente de MLflow sin el servidor (la imagen pesa ~1 GB menos).
+# Deben coincidir con las del modelo registrado (tests/fixtures/modelo/requirements.txt).
+mlflow-skinny==3.11.1
+scikit-learn==1.8.0
+lightgbm==4.6.0
+pandas==2.3.3
+numpy==2.4.3
+scipy==1.17.1
+pyarrow==23.0.1
+cloudpickle==3.1.2
+joblib==1.5.3
+PyYAML==6.0.3
+fastapi==0.136.1
+starlette==1.0.0
+pydantic==2.13.3
+uvicorn==0.46.0
+snowflake-connector-python[pandas]==5.2.0

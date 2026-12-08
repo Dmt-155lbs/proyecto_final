@@ -1,0 +1,48 @@
+# Integracion continua: en cada push y en cada pull request.
+# 1) instala dependencias  2) construye la imagen de la API  3) ejecuta pytest
+# 4) prueba de humo: levanta la imagen con la copia del modelo y consulta /salud.
+# En CI no hay servidor de MLflow ni Snowflake: las pruebas usan la copia del
+# champion en tests/fixtures/modelo (mlflow.sklearn.save_model) y el registro
+# de predicciones queda en memoria (REGISTRO_DESTINO=ninguno).
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            api/requirements.txt
+            requirements-dev.txt
+
+      - name: Instalar dependencias
+        run: pip install -r api/requirements.txt -r requirements-dev.txt
+
+      - name: Construir la imagen de la API
+        run: docker build -f api/Dockerfile -t ecobici-api:ci .
+
+      - name: Pytest
+        run: python -m pytest tests -v -p no:cacheprovider
+
+      - name: Prueba de humo del contenedor
+        run: |
+          docker run -d --name api -p 8000:8000 \
+            -v "$PWD/tests/fixtures/modelo:/modelo:ro" \
+            -e MODELO_URI=/modelo -e MODELO_REFRESCO_S=0 ecobici-api:ci
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:8000/salud && break || sleep 2
+          done
+          curl -sf http://localhost:8000/salud | grep -q '"estado":"ok"'
+          curl -sf http://localhost:8000/modelo
+          docker logs api | tail -20
+          docker rm -f api

@@ -1,0 +1,81 @@
+id: viajes_mensual
+namespace: proyecto.ingesta
+
+description: |
+  Ingesta mensual de los viajes historicos de Ecobici a BRONZE.RAW_VIAJES.
+
+  FRECUENCIA. Ecobici publica el CSV de cada mes durante el mes siguiente
+  (el de agosto aparecio en septiembre). Por eso el trigger corre el dia 10
+  de cada mes y carga el mes ANTERIOR: da margen a que el publicador suba el
+  archivo sin que el flow falle por un 404.
+
+  BACKFILL. El periodo no se calcula con la fecha de hoy sino con
+  {{ trigger.date ?? execution.startDate }}. En una ejecucion programada,
+  trigger.date es la fecha del schedule; en un backfill, Kestra reejecuta el
+  trigger con cada fecha pasada y esa misma expresion resuelve el periodo
+  correcto. Una ejecucion manual cae en execution.startDate.
+
+  Retry y backfill son mecanismos distintos y ambos hacen falta:
+    - retry   -> la descarga fallo por red o timeout; se reintenta ahora
+    - backfill-> la ejecucion nunca ocurrio; se recupera el periodo perdido
+
+  IDEMPOTENCIA. El script borra las filas del periodo antes del COPY, asi que
+  reejecutar un backfill N veces deja exactamente el mismo resultado.
+
+labels:
+  capa: bronze
+  fuente: ecobici_csv
+
+inputs:
+  - id: periodo
+    type: STRING
+    defaults: ""
+    description: "Forzar un periodo YYYY-MM. Vacio = se deriva de la fecha del trigger."
+
+variables:
+  fecha_base: "{{ trigger.date ?? execution.startDate }}"
+  periodo_derivado: "{{ (trigger.date ?? execution.startDate) | dateAdd(-1, 'MONTHS') | date('yyyy-MM') }}"
+
+tasks:
+  - id: resolver_periodo
+    type: io.kestra.plugin.core.debug.Return
+    # render() es obligatorio: desde Kestra 0.14 una variable que contiene una
+    # expresion NO se evalua sola; sin render() el periodo seria el texto
+    # literal "{{ (trigger.date ?? ...) }}" en vez de "2025-09".
+    format: "{{ inputs.periodo != '' ? inputs.periodo : render(vars.periodo_derivado) }}"
+
+  - id: cargar
+    type: io.kestra.plugin.scripts.shell.Commands
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      image: ecobici-ingesta:latest
+      pullPolicy: NEVER
+    env:
+      SNOWFLAKE_ACCOUNT: "{{ envs.snowflake_account }}"
+      SNOWFLAKE_USER: "{{ envs.snowflake_user }}"
+      SNOWFLAKE_PASSWORD: "{{ envs.snowflake_password }}"
+      SNOWFLAKE_ROLE: "{{ envs.snowflake_role }}"
+      SNOWFLAKE_WAREHOUSE: "{{ envs.snowflake_warehouse }}"
+      SNOWFLAKE_DATABASE: "{{ envs.snowflake_database }}"
+      SNOWFLAKE_SCHEMA: BRONZE
+    # El archivo pesa ~95 MB: un corte de red a mitad de descarga es la falla
+    # transitoria mas probable. Backoff exponencial para no golpear el servidor.
+    retry:
+      type: exponential
+      maxAttempt: 4
+      interval: PT30S
+      maxInterval: PT10M
+    commands:
+      # Comillas simples obligatorias: sin ellas, el ": " dentro del echo hace
+      # que YAML lo interprete como una clave de mapa en vez de texto.
+      - 'echo "Periodo a cargar: {{ outputs.resolver_periodo.value }}"'
+      - 'python /app/ingesta_viajes.py --periodo {{ outputs.resolver_periodo.value }}'
+
+triggers:
+  - id: dia_10_de_cada_mes
+    type: io.kestra.plugin.core.trigger.Schedule
+    # Apagado en el proyecto final para no gastar creditos de Snowflake en la laptop:
+    # la simulacion usa noviembre 2026 completo. En operacion real: disabled: false.
+    disabled: true
+    recoverMissedSchedules: NONE
+    cron: "0 5 10 * *"

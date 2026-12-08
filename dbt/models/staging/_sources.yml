@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      Capa Bronze: datos crudos cargados por Kestra, sin ninguna transformacion.
+      Es el UNICO punto donde dbt lee tablas crudas; todo lo demas usa ref().
+    database: ECOBICI
+    schema: BRONZE
+
+    tables:
+      - name: raw_viajes
+        identifier: RAW_VIAJES
+        description: >
+          Un registro por viaje, tal como viene en los CSV mensuales de Ecobici.
+          Todas las columnas son VARCHAR a proposito: Bronze conserva el dato
+          original, incluidos sus errores.
+        loaded_at_field: _INGESTADO_EN
+        columns:
+          - name: _PERIODO
+            description: Mes (YYYY-MM) del archivo de origen.
+            tests:
+              - not_null
+
+      - name: raw_gbfs
+        identifier: RAW_GBFS
+        description: >
+          Una fila por llamada a la API GBFS. PAYLOAD guarda la respuesta JSON
+          completa como VARIANT; se aplana en staging con LATERAL FLATTEN.
+        loaded_at_field: _INGESTADO_EN
+        # El colector corre cada 2 minutos y carga cada hora: si pasan mas de
+        # 3 horas sin datos nuevos, algo se rompio en la ingesta.
+        freshness:
+          warn_after: {count: 3, period: hour}
+          error_after: {count: 12, period: hour}
+        columns:
+          - name: FEED
+            tests:
+              - accepted_values:
+                  values: ['status', 'information']

@@ -1,0 +1,32 @@
+# Proyecto completo (notebooks, src/, scripts). Python 3.12. Versiones fijadas.
+# La API y las tareas de Kestra usan api/requirements.txt (subconjunto) y docker/requirements-tareas.txt.
+# mlflow debe coincidir con el servidor (mlflow/Dockerfile).
+mlflow==3.11.1
+scikit-learn==1.8.0
+lightgbm==4.6.0
+optuna==4.9.0
+pandas==2.3.3
+numpy==2.4.3
+pyarrow==23.0.1
+matplotlib==3.10.8
+seaborn==0.13.2
+scipy==1.17.1
+snowflake-connector-python[pandas]==5.2.0
+python-dotenv==1.2.2
+# Estado del arte (zero-shot) y LLM por prompting
+torch==2.15.0
+chronos-forecasting==2.3.2
+google-genai==3.6.1
+# Ejecucion de notebooks
+ipykernel==7.4.0
+nbconvert==7.17.2
+# Servicio, pruebas y tablero (PSet #4)
+fastapi==0.136.1
+uvicorn==0.46.0
+pydantic==2.13.3
+joblib==1.5.3
+PyYAML==6.0.3
+requests==2.32.5
+streamlit==1.57.0
+pytest==9.0.3
+httpx==0.28.1

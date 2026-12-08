@@ -1,0 +1,45 @@
+flowchart LR
+    subgraph FUENTES["Fuentes"]
+        CSV["CSV mensuales de viajes<br/>ecobici.cdmx.gob.mx<br/>~95 MB por mes"]
+        GBFS["Feed GBFS en vivo<br/>station_status.json<br/>station_information.json"]
+    end
+
+    subgraph LOCAL["Docker Compose (local)"]
+        direction TB
+        subgraph KESTRA["Kestra — ingesta y orquestación"]
+            F1["gbfs_snapshot<br/>cada 2 min"]
+            F2["gbfs_copy<br/>cada hora"]
+            F3["viajes_mensual<br/>día 10 · backfill"]
+            F5["transformacion<br/>diario + tras carga"]
+        end
+        DBT["dbt Core<br/>Silver · Gold · tests"]
+        SPARK["Spark 3.5<br/>master + worker"]
+        PG[("Postgres<br/>metadatos de Kestra")]
+    end
+
+    subgraph SF["Snowflake — ECOBICI"]
+        direction TB
+        STG[/"Stages internos<br/>STG_VIAJES · STG_GBFS"/]
+        BR[("BRONZE<br/>RAW_VIAJES · RAW_GBFS")]
+        SI[("SILVER<br/>stg_* · int_* · rpt_*")]
+        GO[("GOLD<br/>dim_* · fct_*")]
+        OBT[("OBT<br/>OBT_ESTACION_VENTANA")]
+    end
+
+    CSV --> F3
+    GBFS --> F1
+    GBFS --> F2
+    F1 -- "PUT (sin warehouse)" --> STG
+    F3 -- "PUT" --> STG
+    F2 -- "COPY INTO" --> BR
+    F3 -- "COPY INTO" --> BR
+    STG --> BR
+    F5 --> DBT
+    F5 --> SPARK
+    BR -- "source()" --> DBT
+    DBT -- "stg_* · int_*" --> SI
+    SI -- "ref() · dbt" --> GO
+    GO -- "conector spark-snowflake" --> SPARK
+    SPARK --> OBT
+    KESTRA -.-> PG
+    OBT --> ML(["Modelo de predicción<br/>(PSet #3)"])
