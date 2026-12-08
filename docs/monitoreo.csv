@@ -1,0 +1,1651 @@
+lote_id,ts_calculo,tipo,metrica,feature,valor,detalle
+L01,2026-12-08 19:55:12.593715,datos,estaciones_no_vistas_n,,0.0,
+L01,2026-12-08 19:55:12.593715,datos,estaciones_no_vistas_pct,,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,latitud,0.7331378299120235,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,llegadas,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,longitud,0.7331378299120235,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,prediccion,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,salidas,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,salidas_lag_15m,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L01,2026-12-08 19:55:12.593715,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,latitud,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,llegadas,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,longitud,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,salidas,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L01,2026-12-08 19:55:12.593715,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L01,2026-12-08 19:55:12.593715,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L01,2026-12-08 19:55:12.593715,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L01,2026-12-08 19:55:12.593715,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L01,2026-12-08 19:55:12.593715,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,dia_semana,0.377326565143824,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,es_dia_laboral,0.028764805414551564,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,es_fin_de_semana,0.04906937394247046,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,llegadas,0.0406524034972261,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,llegadas_lag_15m,0.03960329785770911,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.0338017053177635,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,llegadas_ultima_hora,0.04672533783974353,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,prediccion,0.03765556818883464,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,salidas,0.04209459392647186,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,salidas_lag_15m,0.040743132599832865,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.07205270701986388,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.03550842972017165,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_estadistico,salidas_ultima_hora,0.049088855304366796,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,dia_semana,0.0,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,es_dia_laboral,1.0828842386113097e-71,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,es_fin_de_semana,7.0841312164025346e-208,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,llegadas,8.654280448535805e-143,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,llegadas_lag_15m,1.567718150382181e-135,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,5.7456494722656057e-98,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,llegadas_ultima_hora,1.618909096125493e-188,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,prediccion,1.4415826188428882e-122,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,salidas,4.5019428895400353e-153,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,salidas_lag_15m,2.0124978242014528e-143,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,salidas_mismo_momento_ayer,0.0,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,4.551411315456592e-108,alerta
+L01,2026-12-08 19:55:12.593715,deriva,ks_p_valor,salidas_ultima_hora,4.893692308076527e-208,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L01,2026-12-08 19:55:12.593715,deriva,psi,dia_semana,4.602161627833637,calendario
+L01,2026-12-08 19:55:12.593715,deriva,psi,es_dia_laboral,0.003811025569853366,calendario
+L01,2026-12-08 19:55:12.593715,deriva,psi,es_feriado,0.10777209942121267,calendario
+L01,2026-12-08 19:55:12.593715,deriva,psi,es_fin_de_semana,0.011298764049761652,calendario
+L01,2026-12-08 19:55:12.593715,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L01,2026-12-08 19:55:12.593715,deriva,psi,hora,2.107557468188022e-05,calendario
+L01,2026-12-08 19:55:12.593715,deriva,psi,latitud,0.000217596827911112,atributo
+L01,2026-12-08 19:55:12.593715,deriva,psi,llegadas,0.007599235626781546,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,llegadas_lag_15m,0.0074306726095295095,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,llegadas_mismo_momento_semana_pasada,0.004935523960198313,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,llegadas_ultima_hora,0.01187286487125581,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,longitud,0.0005161051751046837,atributo
+L01,2026-12-08 19:55:12.593715,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L01,2026-12-08 19:55:12.593715,deriva,psi,prediccion,0.013402554187173222,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,salidas,0.008289312426257115,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,salidas_lag_15m,0.007824994141459617,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,salidas_mismo_momento_ayer,0.026592745169361266,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,salidas_mismo_momento_semana_pasada,0.0054564056193650776,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,salidas_ultima_hora,0.012661159967684767,alerta
+L01,2026-12-08 19:55:12.593715,deriva,psi,tamano,3.246166303100237e-05,categorica
+L01,2026-12-08 19:56:24.694598,desempeno,bicis_no_anticipadas_media,,0.30618489143440036,
+L01,2026-12-08 19:56:24.694598,desempeno,costo_modelo,,2.3647140825795074,
+L01,2026-12-08 19:56:24.694598,desempeno,diagnostico_cae,,0.0,estable | ninguna
+L01,2026-12-08 19:56:24.694598,desempeno,diagnostico_entradas_cambian,,0.0,estable | ninguna
+L01,2026-12-08 19:56:24.694598,desempeno,filas_evaluadas,,196416.0,
+L01,2026-12-08 19:56:24.694598,desempeno,mae,,1.7523442997107068,
+L01,2026-12-08 19:56:24.694598,desempeno,rmse,,2.8385793291431187,
+L01,2026-12-08 19:56:24.694598,desempeno,sesgo_medio,,1.139974516841906,
+L01,2026-12-08 19:55:12.593715,modelo,fraccion_respaldo,,0.0,1
+L01,2026-12-08 19:55:12.593715,modelo,prediccion_media,,3.8501457859849486,1
+L01,2026-12-08 19:55:12.593715,modelo,prediccion_p50,,2.621790554926742,1
+L01,2026-12-08 19:55:12.593715,modelo,prediccion_p90,,9.138181496067428,1
+L01,2026-12-08 19:55:12.593715,modelo,tasa_reponer,,0.71507412838058,1
+L01,2026-12-08 19:55:12.593715,modelo,tasa_sin_accion,,0.2775944933202998,1
+L01,2026-12-08 19:55:12.593715,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L01,2026-12-08 19:56:24.694598,negocio,ahorro_vs_linea_base_pct,,17.06615325667724,
+L01,2026-12-08 19:56:24.694598,negocio,ahorro_vs_no_anticipar_pct,,70.91556402722314,
+L01,2026-12-08 19:56:24.694598,negocio,bicis_no_anticipadas_linea_base,,125326.11738721107,
+L01,2026-12-08 19:56:24.694598,negocio,bicis_no_anticipadas_modelo,,60139.611635979185,
+L01,2026-12-08 19:56:24.694598,negocio,bicis_no_anticipadas_no_anticipar,,532321.0,
+L01,2026-12-08 19:56:24.694598,negocio,costo_linea_base,,2.8513256956453636,
+L01,2026-12-08 19:56:24.694598,negocio,costo_modelo,,2.3647140825795074,
+L01,2026-12-08 19:56:24.694598,negocio,costo_no_anticipar,,8.13051380742913,
+L01,2026-12-08 19:56:24.694598,negocio,filas_con_inventario_pct,,66.36679292929293,
+L01,2026-12-08 19:56:24.694598,negocio,mae_linea_base,,1.5751962826931496,
+L01,2026-12-08 19:56:24.694598,negocio,recall_at_10_linea_base,,0.5836120401337793,
+L01,2026-12-08 19:56:24.694598,negocio,recall_at_10_modelo,,0.5869565217391305,
+L01,2026-12-08 19:55:12.593715,sistema,disponibilidad,,1.0,
+L01,2026-12-08 19:55:12.593715,sistema,filas_predichas,,196416.0,
+L01,2026-12-08 19:55:12.593715,sistema,filas_sin_prediccion_pct,,0.0,
+L01,2026-12-08 19:55:12.593715,sistema,latencia_p50_ms,,305.16999999999996,
+L01,2026-12-08 19:55:12.593715,sistema,latencia_p95_ms,,445.78175,
+L01,2026-12-08 19:55:12.593715,sistema,latencia_p95_ms_por_1000,,81.70486620234604,
+L01,2026-12-08 19:55:12.593715,sistema,solicitudes,,39.0,
+L01,2026-12-08 19:55:12.593715,sistema,tasa_4xx,,0.0,
+L01,2026-12-08 19:55:12.593715,sistema,tasa_5xx,,0.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.309810557186784,
+L01,2026-12-08 19:56:24.694598,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),0.36563556510143275,
+L01,2026-12-08 19:56:24.694598,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.2927722110907833,
+L01,2026-12-08 19:56:24.694598,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,bicis_no_anticipadas_media,zona=centro,0.3963279373214924,
+L01,2026-12-08 19:56:24.694598,subgrupo,bicis_no_anticipadas_media,zona=periferia,0.28874038287594217,
+L01,2026-12-08 19:56:24.694598,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,costo_modelo,tamano=Chica (<20),2.2108027331741713,
+L01,2026-12-08 19:56:24.694598,subgrupo,costo_modelo,tamano=Grande (35+),3.063626268339126,
+L01,2026-12-08 19:56:24.694598,subgrupo,costo_modelo,tamano=Mediana (20-34),2.2524292404367054,
+L01,2026-12-08 19:56:24.694598,subgrupo,costo_modelo,tamano=Sin dato,0.0011645572376170938,
+L01,2026-12-08 19:56:24.694598,subgrupo,costo_modelo,zona=centro,2.8424727439839814,
+L01,2026-12-08 19:56:24.694598,subgrupo,costo_modelo,zona=periferia,2.278955807014507,
+L01,2026-12-08 19:56:24.694598,subgrupo,costo_modelo,zona=sin dato,0.0011645572376170938,
+L01,2026-12-08 19:56:24.694598,subgrupo,filas,tamano=Chica (<20),37728.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,filas,tamano=Grande (35+),33120.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,filas,tamano=Sin dato,1440.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,filas,zona=centro,35712.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,filas,zona=periferia,159264.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,filas,zona=sin dato,1440.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,mae,tamano=Chica (<20),1.5911816188006036,
+L01,2026-12-08 19:56:24.694598,subgrupo,mae,tamano=Grande (35+),2.332355138136261,
+L01,2026-12-08 19:56:24.694598,subgrupo,mae,tamano=Mediana (20-34),1.6668848182551392,
+L01,2026-12-08 19:56:24.694598,subgrupo,mae,tamano=Sin dato,0.0011645572376170938,
+L01,2026-12-08 19:56:24.694598,subgrupo,mae,zona=centro,2.0498168693409964,
+L01,2026-12-08 19:56:24.694598,subgrupo,mae,zona=periferia,1.701475041262623,
+L01,2026-12-08 19:56:24.694598,subgrupo,mae,zona=sin dato,0.0011645572376170938,
+L01,2026-12-08 19:56:24.694598,subgrupo,salidas_media,tamano=Chica (<20),2.3871130195080577,
+L01,2026-12-08 19:56:24.694598,subgrupo,salidas_media,tamano=Grande (35+),3.88786231884058,
+L01,2026-12-08 19:56:24.694598,subgrupo,salidas_media,tamano=Mediana (20-34),2.5255703789636503,
+L01,2026-12-08 19:56:24.694598,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,salidas_media,zona=centro,3.479698700716846,
+L01,2026-12-08 19:56:24.694598,subgrupo,salidas_media,zona=periferia,2.5621232670283303,
+L01,2026-12-08 19:56:24.694598,subgrupo,salidas_media,zona=sin dato,0.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,tasa_reponer,tamano=Chica (<20),0.7074056403731976,
+L01,2026-12-08 19:56:24.694598,subgrupo,tasa_reponer,tamano=Grande (35+),0.763828502415459,
+L01,2026-12-08 19:56:24.694598,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.7126917375612272,
+L01,2026-12-08 19:56:24.694598,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L01,2026-12-08 19:56:24.694598,subgrupo,tasa_reponer,zona=centro,0.6507616487455197,
+L01,2026-12-08 19:56:24.694598,subgrupo,tasa_reponer,zona=periferia,0.7359604179224433,
+L01,2026-12-08 19:56:24.694598,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L02,2026-12-08 19:56:24.694598,datos,estaciones_no_vistas_n,,0.0,
+L02,2026-12-08 19:56:24.694598,datos,estaciones_no_vistas_pct,,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,latitud,0.7331378299120235,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,llegadas,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,longitud,0.7331378299120235,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,prediccion,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,salidas,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,salidas_lag_15m,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L02,2026-12-08 19:56:24.694598,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,latitud,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,llegadas,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,longitud,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,salidas,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L02,2026-12-08 19:56:24.694598,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L02,2026-12-08 19:56:24.694598,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L02,2026-12-08 19:56:24.694598,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L02,2026-12-08 19:56:24.694598,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L02,2026-12-08 19:56:24.694598,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,dia_semana,0.2893401015228426,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,es_dia_laboral,0.30456852791878175,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,es_fin_de_semana,0.2842639593908629,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,llegadas,0.04266565613131734,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,llegadas_lag_15m,0.04323109445248963,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.035836206054018827,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,llegadas_ultima_hora,0.05750601647139153,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,prediccion,0.06152645165138815,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,salidas,0.04142202386433946,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,salidas_lag_15m,0.04214217205966542,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.03965916981298068,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.03434583536274183,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_estadistico,salidas_ultima_hora,0.05524331301338792,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,dia_semana,0.0,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,es_dia_laboral,0.0,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,es_fin_de_semana,0.0,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,llegadas,3.0345829035809664e-157,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,llegadas_lag_15m,1.993689677754977e-161,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,4.583616827636308e-110,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,llegadas_ultima_hora,2.158483009785759e-285,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,prediccion,0.0,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,salidas,3.1186698661944326e-148,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,salidas_lag_15m,2.0469324334697343e-153,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,salidas_mismo_momento_ayer,9.588846845832966e-136,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,3.9173853324556077e-101,alerta
+L02,2026-12-08 19:56:24.694598,deriva,ks_p_valor,salidas_ultima_hora,2.150826446173658e-263,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L02,2026-12-08 19:56:24.694598,deriva,psi,dia_semana,4.655134090671327,calendario
+L02,2026-12-08 19:56:24.694598,deriva,psi,es_dia_laboral,2.552914808743462,calendario
+L02,2026-12-08 19:56:24.694598,deriva,psi,es_feriado,0.10777209942121267,calendario
+L02,2026-12-08 19:56:24.694598,deriva,psi,es_fin_de_semana,2.3548809016775527,calendario
+L02,2026-12-08 19:56:24.694598,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L02,2026-12-08 19:56:24.694598,deriva,psi,hora,2.107557468188022e-05,calendario
+L02,2026-12-08 19:56:24.694598,deriva,psi,latitud,0.000217596827911112,atributo
+L02,2026-12-08 19:56:24.694598,deriva,psi,llegadas,0.01014975131636363,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,llegadas_lag_15m,0.00992993963352009,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,llegadas_mismo_momento_semana_pasada,0.008032236989659236,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,llegadas_ultima_hora,0.01749192004425485,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,longitud,0.0005161051751046837,atributo
+L02,2026-12-08 19:56:24.694598,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L02,2026-12-08 19:56:24.694598,deriva,psi,prediccion,0.027193564568493613,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,salidas,0.008945881334846648,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,salidas_lag_15m,0.009190368143221984,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,salidas_mismo_momento_ayer,0.008348074155198087,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,salidas_mismo_momento_semana_pasada,0.007652420019288321,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,salidas_ultima_hora,0.018725893405561873,alerta
+L02,2026-12-08 19:56:24.694598,deriva,psi,tamano,3.246166303100237e-05,categorica
+L02,2026-12-08 19:57:45.487202,desempeno,bicis_no_anticipadas_media,,0.3945627281418358,
+L02,2026-12-08 19:57:45.487202,desempeno,costo_modelo,,2.596658375244682,
+L02,2026-12-08 19:57:45.487202,desempeno,diagnostico_cae,,0.0,estable | ninguna
+L02,2026-12-08 19:57:45.487202,desempeno,diagnostico_entradas_cambian,,0.0,estable | ninguna
+L02,2026-12-08 19:57:45.487202,desempeno,filas_evaluadas,,196416.0,
+L02,2026-12-08 19:57:45.487202,desempeno,mae,,1.8075329189610108,
+L02,2026-12-08 19:57:45.487202,desempeno,rmse,,2.8547860593327927,
+L02,2026-12-08 19:57:45.487202,desempeno,sesgo_medio,,1.018407462677339,
+L02,2026-12-08 19:56:24.694598,modelo,fraccion_respaldo,,0.0,1
+L02,2026-12-08 19:56:24.694598,modelo,prediccion_media,,4.7220161299956835,1
+L02,2026-12-08 19:56:24.694598,modelo,prediccion_p50,,3.499895053403452,1
+L02,2026-12-08 19:56:24.694598,modelo,prediccion_p90,,10.940484674241084,1
+L02,2026-12-08 19:56:24.694598,modelo,tasa_reponer,,0.7912899152818508,1
+L02,2026-12-08 19:56:24.694598,modelo,tasa_sin_accion,,0.201378706419029,1
+L02,2026-12-08 19:56:24.694598,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L02,2026-12-08 19:57:45.487202,negocio,ahorro_vs_linea_base_pct,,24.808446908545555,
+L02,2026-12-08 19:57:45.487202,negocio,ahorro_vs_no_anticipar_pct,,76.62947493923691,
+L02,2026-12-08 19:57:45.487202,negocio,bicis_no_anticipadas_linea_base,,178376.4804501586,
+L02,2026-12-08 19:57:45.487202,negocio,bicis_no_anticipadas_modelo,,77498.43281070681,
+L02,2026-12-08 19:57:45.487202,negocio,bicis_no_anticipadas_no_anticipar,,727448.0,
+L02,2026-12-08 19:57:45.487202,negocio,costo_linea_base,,3.453391063869106,
+L02,2026-12-08 19:57:45.487202,negocio,costo_modelo,,2.596658375244682,
+L02,2026-12-08 19:57:45.487202,negocio,costo_no_anticipar,,11.110826001955035,
+L02,2026-12-08 19:57:45.487202,negocio,filas_con_inventario_pct,,60.93546350602802,
+L02,2026-12-08 19:57:45.487202,negocio,mae_linea_base,,1.6370779279722483,
+L02,2026-12-08 19:57:45.487202,negocio,recall_at_10_linea_base,,0.6566666666666666,
+L02,2026-12-08 19:57:45.487202,negocio,recall_at_10_modelo,,0.6633333333333333,
+L02,2026-12-08 19:56:24.694598,sistema,disponibilidad,,1.0,
+L02,2026-12-08 19:56:24.694598,sistema,filas_predichas,,196416.0,
+L02,2026-12-08 19:56:24.694598,sistema,filas_sin_prediccion_pct,,0.0,
+L02,2026-12-08 19:56:24.694598,sistema,latencia_p50_ms,,248.5085,
+L02,2026-12-08 19:56:24.694598,sistema,latencia_p95_ms,,387.11625000000004,
+L02,2026-12-08 19:56:24.694598,sistema,latencia_p95_ms_por_1000,,70.95239186217009,
+L02,2026-12-08 19:56:24.694598,sistema,solicitudes,,39.0,
+L02,2026-12-08 19:56:24.694598,sistema,tasa_4xx,,0.0,
+L02,2026-12-08 19:56:24.694598,sistema,tasa_5xx,,0.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.3456534240697086,
+L02,2026-12-08 19:57:45.487202,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),0.5885217879335704,
+L02,2026-12-08 19:57:45.487202,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.36225330957596197,
+L02,2026-12-08 19:57:45.487202,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,bicis_no_anticipadas_media,zona=centro,0.477294921514333,
+L02,2026-12-08 19:57:45.487202,subgrupo,bicis_no_anticipadas_media,zona=periferia,0.3795790421789416,
+L02,2026-12-08 19:57:45.487202,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,costo_modelo,tamano=Chica (<20),2.2978429433298455,
+L02,2026-12-08 19:57:45.487202,subgrupo,costo_modelo,tamano=Grande (35+),3.613905039835394,
+L02,2026-12-08 19:57:45.487202,subgrupo,costo_modelo,tamano=Mediana (20-34),2.446168580948014,
+L02,2026-12-08 19:57:45.487202,subgrupo,costo_modelo,tamano=Sin dato,0.0011696741998508265,
+L02,2026-12-08 19:57:45.487202,subgrupo,costo_modelo,zona=centro,3.0197000445222466,
+L02,2026-12-08 19:57:45.487202,subgrupo,costo_modelo,zona=periferia,2.5252664702081655,
+L02,2026-12-08 19:57:45.487202,subgrupo,costo_modelo,zona=sin dato,0.0011696741998508265,
+L02,2026-12-08 19:57:45.487202,subgrupo,filas,tamano=Chica (<20),37728.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,filas,tamano=Grande (35+),33120.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,filas,tamano=Sin dato,1440.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,filas,zona=centro,35712.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,filas,zona=periferia,159264.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,filas,zona=sin dato,1440.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,mae,tamano=Chica (<20),1.6065360951904286,
+L02,2026-12-08 19:57:45.487202,subgrupo,mae,tamano=Grande (35+),2.4368614639682535,
+L02,2026-12-08 19:57:45.487202,subgrupo,mae,tamano=Mediana (20-34),1.7216619617960895,
+L02,2026-12-08 19:57:45.487202,subgrupo,mae,tamano=Sin dato,0.0011696741998508265,
+L02,2026-12-08 19:57:45.487202,subgrupo,mae,zona=centro,2.0651102014935803,
+L02,2026-12-08 19:57:45.487202,subgrupo,mae,zona=periferia,1.7661083858502824,
+L02,2026-12-08 19:57:45.487202,subgrupo,mae,zona=sin dato,0.0011696741998508265,
+L02,2026-12-08 19:57:45.487202,subgrupo,salidas_media,tamano=Chica (<20),3.1660570398642918,
+L02,2026-12-08 19:57:45.487202,subgrupo,salidas_media,tamano=Grande (35+),5.598037439613527,
+L02,2026-12-08 19:57:45.487202,subgrupo,salidas_media,tamano=Mediana (20-34),3.4044856921887083,
+L02,2026-12-08 19:57:45.487202,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,salidas_media,zona=centro,4.566084229390681,
+L02,2026-12-08 19:57:45.487202,subgrupo,salidas_media,zona=periferia,3.543701024713683,
+L02,2026-12-08 19:57:45.487202,subgrupo,salidas_media,zona=sin dato,0.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,tasa_reponer,tamano=Chica (<20),0.7943172179813401,
+L02,2026-12-08 19:57:45.487202,subgrupo,tasa_reponer,tamano=Grande (35+),0.8219504830917874,
+L02,2026-12-08 19:57:45.487202,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.791368587264759,
+L02,2026-12-08 19:57:45.487202,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L02,2026-12-08 19:57:45.487202,subgrupo,tasa_reponer,zona=centro,0.7611727150537635,
+L02,2026-12-08 19:57:45.487202,subgrupo,tasa_reponer,zona=periferia,0.8051976592324693,
+L02,2026-12-08 19:57:45.487202,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L03,2026-12-08 19:57:45.487202,datos,estaciones_no_vistas_n,,0.0,
+L03,2026-12-08 19:57:45.487202,datos,estaciones_no_vistas_pct,,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,latitud,0.7331378299120235,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,llegadas,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,longitud,0.7331378299120235,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,prediccion,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,salidas,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,salidas_lag_15m,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L03,2026-12-08 19:57:45.487202,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,latitud,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,llegadas,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,longitud,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,salidas,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L03,2026-12-08 19:57:45.487202,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L03,2026-12-08 19:57:45.487202,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L03,2026-12-08 19:57:45.487202,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L03,2026-12-08 19:57:45.487202,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L03,2026-12-08 19:57:45.487202,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,dia_semana,0.3824027072758038,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,es_dia_laboral,0.3620981387478849,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,es_fin_de_semana,0.3824027072758038,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,llegadas,0.04395661496676018,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,llegadas_lag_15m,0.042632582641026096,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.07294311945917764,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,llegadas_ultima_hora,0.05271263011735838,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,prediccion,0.07337030630100072,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,salidas,0.044232912597048646,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,salidas_lag_15m,0.042845812625899926,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.03965208792569641,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.07270499211834691,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_estadistico,salidas_ultima_hora,0.054113904180222105,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,dia_semana,0.0,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,es_dia_laboral,0.0,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,es_fin_de_semana,0.0,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,llegadas,6.996043827335774e-167,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,llegadas_lag_15m,5.3502914041047307e-157,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,0.0,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,llegadas_ultima_hora,7.720934822728739e-240,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,prediccion,0.0,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,salidas,5.557231776100275e-169,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,salidas_lag_15m,1.4376792782527008e-158,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,salidas_mismo_momento_ayer,1.0717771633651332e-135,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,0.0,alerta
+L03,2026-12-08 19:57:45.487202,deriva,ks_p_valor,salidas_ultima_hora,9.587532205719866e-253,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L03,2026-12-08 19:57:45.487202,deriva,psi,dia_semana,4.6286478592524825,calendario
+L03,2026-12-08 19:57:45.487202,deriva,psi,es_dia_laboral,0.5499486945034135,calendario
+L03,2026-12-08 19:57:45.487202,deriva,psi,es_feriado,0.10777209942121267,calendario
+L03,2026-12-08 19:57:45.487202,deriva,psi,es_fin_de_semana,0.6181751538508797,calendario
+L03,2026-12-08 19:57:45.487202,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L03,2026-12-08 19:57:45.487202,deriva,psi,hora,2.107557468188022e-05,calendario
+L03,2026-12-08 19:57:45.487202,deriva,psi,latitud,0.000217596827911112,atributo
+L03,2026-12-08 19:57:45.487202,deriva,psi,llegadas,0.009358658217521559,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,llegadas_lag_15m,0.009153234034284788,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,llegadas_mismo_momento_semana_pasada,0.02721767920214673,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,llegadas_ultima_hora,0.015181729834739446,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,longitud,0.0005161051751046837,atributo
+L03,2026-12-08 19:57:45.487202,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L03,2026-12-08 19:57:45.487202,deriva,psi,prediccion,0.03716976935944903,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,salidas,0.009771195605540486,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,salidas_lag_15m,0.009265482390857357,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,salidas_mismo_momento_ayer,0.007744012361197514,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,salidas_mismo_momento_semana_pasada,0.02686263987733916,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,salidas_ultima_hora,0.01597901261690099,alerta
+L03,2026-12-08 19:57:45.487202,deriva,psi,tamano,3.246166303100237e-05,categorica
+L03,2026-12-08 19:59:16.918007,desempeno,bicis_no_anticipadas_media,,0.32090077786563903,
+L03,2026-12-08 19:59:16.918007,desempeno,costo_modelo,,2.1081503443688137,
+L03,2026-12-08 19:59:16.918007,desempeno,diagnostico_cae,,0.0,estable | ninguna
+L03,2026-12-08 19:59:16.918007,desempeno,diagnostico_entradas_cambian,,0.0,estable | ninguna
+L03,2026-12-08 19:59:16.918007,desempeno,filas_evaluadas,,196416.0,
+L03,2026-12-08 19:59:16.918007,desempeno,mae,,1.4663487886375353,
+L03,2026-12-08 19:59:16.918007,desempeno,rmse,,2.3522976759796954,
+L03,2026-12-08 19:59:16.918007,desempeno,sesgo_medio,,0.8245472329062573,
+L03,2026-12-08 19:57:45.487202,modelo,fraccion_respaldo,,0.0,1
+L03,2026-12-08 19:57:45.487202,modelo,prediccion_media,,3.477019536588239,1
+L03,2026-12-08 19:57:45.487202,modelo,prediccion_p50,,2.343323869839282,1
+L03,2026-12-08 19:57:45.487202,modelo,prediccion_p90,,8.22682027535139,1
+L03,2026-12-08 19:57:45.487202,modelo,tasa_reponer,,0.6877189231019876,1
+L03,2026-12-08 19:57:45.487202,modelo,tasa_sin_accion,,0.30494969859889215,1
+L03,2026-12-08 19:57:45.487202,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L03,2026-12-08 19:59:16.918007,negocio,ahorro_vs_linea_base_pct,,21.149533426520193,
+L03,2026-12-08 19:59:16.918007,negocio,ahorro_vs_no_anticipar_pct,,73.50710201645431,
+L03,2026-12-08 19:59:16.918007,negocio,bicis_no_anticipadas_linea_base,,134918.49036934908,
+L03,2026-12-08 19:59:16.918007,negocio,bicis_no_anticipadas_modelo,,63030.04718525736,
+L03,2026-12-08 19:59:16.918007,negocio,bicis_no_anticipadas_no_anticipar,,520988.0,
+L03,2026-12-08 19:59:16.918007,negocio,costo_linea_base,,2.6736054153899693,
+L03,2026-12-08 19:59:16.918007,negocio,costo_modelo,,2.1081503443688137,
+L03,2026-12-08 19:59:16.918007,negocio,costo_no_anticipar,,7.957416911045943,
+L03,2026-12-08 19:59:16.918007,negocio,filas_con_inventario_pct,,67.14422450309547,
+L03,2026-12-08 19:59:16.918007,negocio,mae_linea_base,,1.2998019536623193,
+L03,2026-12-08 19:59:16.918007,negocio,recall_at_10_linea_base,,0.5864406779661017,
+L03,2026-12-08 19:59:16.918007,negocio,recall_at_10_modelo,,0.5694915254237288,
+L03,2026-12-08 19:57:45.487202,sistema,disponibilidad,,1.0,
+L03,2026-12-08 19:57:45.487202,sistema,filas_predichas,,196416.0,
+L03,2026-12-08 19:57:45.487202,sistema,filas_sin_prediccion_pct,,0.0,
+L03,2026-12-08 19:57:45.487202,sistema,latencia_p50_ms,,329.8165,
+L03,2026-12-08 19:57:45.487202,sistema,latencia_p95_ms,,509.88175,
+L03,2026-12-08 19:57:45.487202,sistema,latencia_p95_ms_por_1000,,93.45339992668622,
+L03,2026-12-08 19:57:45.487202,sistema,solicitudes,,39.0,
+L03,2026-12-08 19:57:45.487202,sistema,tasa_4xx,,0.0,
+L03,2026-12-08 19:57:45.487202,sistema,tasa_5xx,,0.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.29791822277885904,
+L03,2026-12-08 19:59:16.918007,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),0.41940224664818754,
+L03,2026-12-08 19:59:16.918007,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.30532664722921976,
+L03,2026-12-08 19:59:16.918007,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,bicis_no_anticipadas_media,zona=centro,0.39153862526017774,
+L03,2026-12-08 19:59:16.918007,subgrupo,bicis_no_anticipadas_media,zona=periferia,0.3079630035661913,
+L03,2026-12-08 19:59:16.918007,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,costo_modelo,tamano=Chica (<20),1.9382706879333151,
+L03,2026-12-08 19:59:16.918007,subgrupo,costo_modelo,tamano=Grande (35+),2.7466263898548435,
+L03,2026-12-08 19:59:16.918007,subgrupo,costo_modelo,tamano=Mediana (20-34),2.0138638781980616,
+L03,2026-12-08 19:59:16.918007,subgrupo,costo_modelo,tamano=Sin dato,0.0015416807189928235,
+L03,2026-12-08 19:59:16.918007,subgrupo,costo_modelo,zona=centro,2.5269456104304453,
+L03,2026-12-08 19:59:16.918007,subgrupo,costo_modelo,zona=periferia,2.033290363042605,
+L03,2026-12-08 19:59:16.918007,subgrupo,costo_modelo,zona=sin dato,0.0015416807189928235,
+L03,2026-12-08 19:59:16.918007,subgrupo,filas,tamano=Chica (<20),37728.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,filas,tamano=Grande (35+),33120.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,filas,tamano=Sin dato,1440.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,filas,zona=centro,35712.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,filas,zona=periferia,159264.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,filas,zona=sin dato,1440.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,mae,tamano=Chica (<20),1.342434242375597,
+L03,2026-12-08 19:59:16.918007,subgrupo,mae,tamano=Grande (35+),1.907821896558468,
+L03,2026-12-08 19:59:16.918007,subgrupo,mae,tamano=Mediana (20-34),1.403210583739622,
+L03,2026-12-08 19:59:16.918007,subgrupo,mae,tamano=Sin dato,0.0015416807189928235,
+L03,2026-12-08 19:59:16.918007,subgrupo,mae,zona=centro,1.74386835991009,
+L03,2026-12-08 19:59:16.918007,subgrupo,mae,zona=periferia,1.4173643559102225,
+L03,2026-12-08 19:59:16.918007,subgrupo,mae,zona=sin dato,0.0015416807189928235,
+L03,2026-12-08 19:59:16.918007,subgrupo,salidas_media,tamano=Chica (<20),2.227019720101781,
+L03,2026-12-08 19:59:16.918007,subgrupo,salidas_media,tamano=Grande (35+),3.9368961352657004,
+L03,2026-12-08 19:59:16.918007,subgrupo,salidas_media,tamano=Mediana (20-34),2.469845643207012,
+L03,2026-12-08 19:59:16.918007,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,salidas_media,zona=centro,3.4319276433691757,
+L03,2026-12-08 19:59:16.918007,subgrupo,salidas_media,zona=periferia,2.50167646172393,
+L03,2026-12-08 19:59:16.918007,subgrupo,salidas_media,zona=sin dato,0.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,tasa_reponer,tamano=Chica (<20),0.6715966921119593,
+L03,2026-12-08 19:59:16.918007,subgrupo,tasa_reponer,tamano=Grande (35+),0.7251811594202898,
+L03,2026-12-08 19:59:16.918007,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.6906016370198504,
+L03,2026-12-08 19:59:16.918007,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L03,2026-12-08 19:59:16.918007,subgrupo,tasa_reponer,zona=centro,0.6058187724014337,
+L03,2026-12-08 19:59:16.918007,subgrupo,tasa_reponer,zona=periferia,0.7123015873015873,
+L03,2026-12-08 19:59:16.918007,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L04,2026-12-08 19:59:16.918007,datos,estaciones_no_vistas_n,,0.0,
+L04,2026-12-08 19:59:16.918007,datos,estaciones_no_vistas_pct,,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,latitud,0.7331378299120235,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,llegadas,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,longitud,0.7331378299120235,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,prediccion,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,salidas,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,salidas_lag_15m,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L04,2026-12-08 19:59:16.918007,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,latitud,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,llegadas,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,longitud,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,salidas,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L04,2026-12-08 19:59:16.918007,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L04,2026-12-08 19:59:16.918007,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L04,2026-12-08 19:59:16.918007,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L04,2026-12-08 19:59:16.918007,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L04,2026-12-08 19:59:16.918007,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,dia_semana,0.42639593908629436,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,es_dia_laboral,0.30456852791878175,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,es_fin_de_semana,0.2842639593908629,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,llegadas,0.030120853263933878,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,llegadas_lag_15m,0.0307372039344056,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.04038267884645941,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,llegadas_ultima_hora,0.04068098343754545,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,prediccion,0.05497599256139141,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,salidas,0.02738548916248218,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,salidas_lag_15m,0.028288921815286083,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.036573881445434275,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.03900688471449765,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_estadistico,salidas_ultima_hora,0.03680536919872868,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,dia_semana,0.0,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,es_dia_laboral,0.0,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,es_fin_de_semana,0.0,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,llegadas,1.4316907371169163e-78,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,llegadas_lag_15m,8.436605364125902e-82,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,1.1685475925998903e-139,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,llegadas_ultima_hora,5.492859803251476e-143,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,prediccion,7.375922413642673e-261,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,salidas,5.082968478664259e-65,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,salidas_lag_15m,2.3703087046624173e-69,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,salidas_mismo_momento_ayer,1.668587082611771e-115,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,2.4881299407801355e-130,alerta
+L04,2026-12-08 19:59:16.918007,deriva,ks_p_valor,salidas_ultima_hora,4.129129763364729e-117,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L04,2026-12-08 19:59:16.918007,deriva,psi,dia_semana,4.6286478592524825,calendario
+L04,2026-12-08 19:59:16.918007,deriva,psi,es_dia_laboral,2.552914808743462,calendario
+L04,2026-12-08 19:59:16.918007,deriva,psi,es_feriado,0.10777209942121267,calendario
+L04,2026-12-08 19:59:16.918007,deriva,psi,es_fin_de_semana,2.3548809016775527,calendario
+L04,2026-12-08 19:59:16.918007,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L04,2026-12-08 19:59:16.918007,deriva,psi,hora,2.107557468188022e-05,calendario
+L04,2026-12-08 19:59:16.918007,deriva,psi,latitud,0.000217596827911112,atributo
+L04,2026-12-08 19:59:16.918007,deriva,psi,llegadas,0.00462231471017819,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,llegadas_lag_15m,0.004553363011747991,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,llegadas_mismo_momento_semana_pasada,0.008947602541620685,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,llegadas_ultima_hora,0.007839928629366444,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,longitud,0.0005161051751046837,atributo
+L04,2026-12-08 19:59:16.918007,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L04,2026-12-08 19:59:16.918007,deriva,psi,prediccion,0.024649860850512142,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,salidas,0.004123584617191575,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,salidas_lag_15m,0.004328938685655356,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,salidas_mismo_momento_ayer,0.007979008356996442,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,salidas_mismo_momento_semana_pasada,0.00824665806267107,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,salidas_ultima_hora,0.008786156078618596,alerta
+L04,2026-12-08 19:59:16.918007,deriva,psi,tamano,3.246166303100237e-05,categorica
+L04,2026-12-08 20:00:40.747634,desempeno,bicis_no_anticipadas_media,,0.3677206494964889,
+L04,2026-12-08 20:00:40.747634,desempeno,costo_modelo,,2.62715550346656,
+L04,2026-12-08 20:00:40.747634,desempeno,diagnostico_cae,,0.0,estable | ninguna
+L04,2026-12-08 20:00:40.747634,desempeno,diagnostico_entradas_cambian,,0.0,estable | ninguna
+L04,2026-12-08 20:00:40.747634,desempeno,filas_evaluadas,,196416.0,
+L04,2026-12-08 20:00:40.747634,desempeno,mae,,1.8917142044735824,
+L04,2026-12-08 20:00:40.747634,desempeno,rmse,,3.0183743949669446,
+L04,2026-12-08 20:00:40.747634,desempeno,sesgo_medio,,1.1562729054806047,
+L04,2026-12-08 19:59:16.918007,modelo,fraccion_respaldo,,0.0,1
+L04,2026-12-08 19:59:16.918007,modelo,prediccion_media,,4.674346789481908,1
+L04,2026-12-08 19:59:16.918007,modelo,prediccion_p50,,3.4496743732998505,1
+L04,2026-12-08 19:59:16.918007,modelo,prediccion_p90,,10.837673795228664,1
+L04,2026-12-08 19:59:16.918007,modelo,tasa_reponer,,0.7547959433040078,1
+L04,2026-12-08 19:59:16.918007,modelo,tasa_sin_accion,,0.23787267839687196,1
+L04,2026-12-08 19:59:16.918007,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L04,2026-12-08 20:00:40.747634,negocio,ahorro_vs_linea_base_pct,,22.588957040254044,
+L04,2026-12-08 20:00:40.747634,negocio,ahorro_vs_no_anticipar_pct,,75.10801279251372,
+L04,2026-12-08 20:00:40.747634,negocio,bicis_no_anticipadas_linea_base,,163569.72659050446,
+L04,2026-12-08 20:00:40.747634,negocio,bicis_no_anticipadas_modelo,,72226.21909150237,
+L04,2026-12-08 20:00:40.747634,negocio,bicis_no_anticipadas_no_anticipar,,691006.0,
+L04,2026-12-08 20:00:40.747634,negocio,costo_linea_base,,3.393773553513148,
+L04,2026-12-08 20:00:40.747634,negocio,costo_modelo,,2.62715550346656,
+L04,2026-12-08 20:00:40.747634,negocio,costo_no_anticipar,,10.55422165200391,
+L04,2026-12-08 20:00:40.747634,negocio,filas_con_inventario_pct,,62.20419925057022,
+L04,2026-12-08 20:00:40.747634,negocio,mae_linea_base,,1.7282297425150168,
+L04,2026-12-08 20:00:40.747634,negocio,recall_at_10_linea_base,,0.6455906821963394,
+L04,2026-12-08 20:00:40.747634,negocio,recall_at_10_modelo,,0.6356073211314476,
+L04,2026-12-08 19:59:16.918007,sistema,disponibilidad,,1.0,
+L04,2026-12-08 19:59:16.918007,sistema,filas_predichas,,196416.0,
+L04,2026-12-08 19:59:16.918007,sistema,filas_sin_prediccion_pct,,0.0,
+L04,2026-12-08 19:59:16.918007,sistema,latencia_p50_ms,,249.66649999999998,
+L04,2026-12-08 19:59:16.918007,sistema,latencia_p95_ms,,348.50600000000003,
+L04,2026-12-08 19:59:16.918007,sistema,latencia_p95_ms_por_1000,,63.87573313782992,
+L04,2026-12-08 19:59:16.918007,sistema,solicitudes,,39.0,
+L04,2026-12-08 19:59:16.918007,sistema,tasa_4xx,,0.0,
+L04,2026-12-08 19:59:16.918007,sistema,tasa_5xx,,0.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.32820948817119466,
+L04,2026-12-08 20:00:40.747634,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),0.5345691799535341,
+L04,2026-12-08 20:00:40.747634,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.33947699376223317,
+L04,2026-12-08 20:00:40.747634,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,bicis_no_anticipadas_media,zona=centro,0.45980534148555097,
+L04,2026-12-08 20:00:40.747634,subgrupo,bicis_no_anticipadas_media,zona=periferia,0.35039714396455174,
+L04,2026-12-08 20:00:40.747634,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,costo_modelo,tamano=Chica (<20),2.3673392268112012,
+L04,2026-12-08 20:00:40.747634,subgrupo,costo_modelo,tamano=Grande (35+),3.605712115664612,
+L04,2026-12-08 20:00:40.747634,subgrupo,costo_modelo,tamano=Mediana (20-34),2.475491047890253,
+L04,2026-12-08 20:00:40.747634,subgrupo,costo_modelo,tamano=Sin dato,0.0010159419594218753,
+L04,2026-12-08 20:00:40.747634,subgrupo,costo_modelo,zona=centro,3.0716142662136954,
+L04,2026-12-08 20:00:40.747634,subgrupo,costo_modelo,zona=periferia,2.551238344744844,
+L04,2026-12-08 20:00:40.747634,subgrupo,costo_modelo,zona=sin dato,0.0010159419594218753,
+L04,2026-12-08 20:00:40.747634,subgrupo,filas,tamano=Chica (<20),37728.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,filas,tamano=Grande (35+),33120.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,filas,tamano=Sin dato,1440.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,filas,zona=centro,35712.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,filas,zona=periferia,159264.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,filas,zona=sin dato,1440.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,mae,tamano=Chica (<20),1.7109202504688121,
+L04,2026-12-08 20:00:40.747634,subgrupo,mae,tamano=Grande (35+),2.5365737557575434,
+L04,2026-12-08 20:00:40.747634,subgrupo,mae,tamano=Mediana (20-34),1.7965370603657869,
+L04,2026-12-08 20:00:40.747634,subgrupo,mae,tamano=Sin dato,0.0010159419594218753,
+L04,2026-12-08 20:00:40.747634,subgrupo,mae,zona=centro,2.1520035832425934,
+L04,2026-12-08 20:00:40.747634,subgrupo,mae,zona=periferia,1.8504440568157405,
+L04,2026-12-08 20:00:40.747634,subgrupo,mae,zona=sin dato,0.0010159419594218753,
+L04,2026-12-08 20:00:40.747634,subgrupo,salidas_media,tamano=Chica (<20),2.9138835877862594,
+L04,2026-12-08 20:00:40.747634,subgrupo,salidas_media,tamano=Grande (35+),5.352958937198068,
+L04,2026-12-08 20:00:40.747634,subgrupo,salidas_media,tamano=Mediana (20-34),3.252940513018819,
+L04,2026-12-08 20:00:40.747634,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,salidas_media,zona=centro,4.204581093189964,
+L04,2026-12-08 20:00:40.747634,subgrupo,salidas_media,zona=periferia,3.395946353224834,
+L04,2026-12-08 20:00:40.747634,subgrupo,salidas_media,zona=sin dato,0.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,tasa_reponer,tamano=Chica (<20),0.746315733672604,
+L04,2026-12-08 20:00:40.747634,subgrupo,tasa_reponer,tamano=Grande (35+),0.7827596618357487,
+L04,2026-12-08 20:00:40.747634,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.7586684712554782,
+L04,2026-12-08 20:00:40.747634,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L04,2026-12-08 20:00:40.747634,subgrupo,tasa_reponer,zona=centro,0.7302867383512545,
+L04,2026-12-08 20:00:40.747634,subgrupo,tasa_reponer,zona=periferia,0.7671162346795258,
+L04,2026-12-08 20:00:40.747634,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L05,2026-12-08 20:00:40.747634,datos,estaciones_no_vistas_n,,0.0,
+L05,2026-12-08 20:00:40.747634,datos,estaciones_no_vistas_pct,,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,latitud,0.7331378299120235,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,llegadas,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,longitud,0.7331378299120235,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,prediccion,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,salidas,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,salidas_lag_15m,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L05,2026-12-08 20:00:40.747634,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,latitud,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,llegadas,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,longitud,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,salidas,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L05,2026-12-08 20:00:40.747634,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L05,2026-12-08 20:00:40.747634,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L05,2026-12-08 20:00:40.747634,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L05,2026-12-08 20:00:40.747634,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L05,2026-12-08 20:00:40.747634,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,dia_semana,0.5736040609137056,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,es_dia_laboral,0.3620981387478849,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,es_fin_de_semana,0.3824027072758038,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,llegadas,0.046680425654280544,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,llegadas_lag_15m,0.04558040766546412,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.041071988797724335,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,llegadas_ultima_hora,0.05758134912000634,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,prediccion,0.06923457177107151,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,salidas,0.046167581870427576,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,salidas_lag_15m,0.04500449623619651,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.013526166018327901,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.04030437302417944,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_estadistico,salidas_ultima_hora,0.057799958269502016,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,dia_semana,0.0,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,es_dia_laboral,0.0,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,es_fin_de_semana,0.0,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,llegadas,3.6898590321786675e-188,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,llegadas_lag_15m,2.0794974741227978e-179,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,1.8715807066737976e-144,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,llegadas_ultima_hora,3.859388749978319e-286,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,prediccion,0.0,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,salidas,4.68968651700615e-184,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,salidas_lag_15m,6.518864498116144e-175,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,salidas_mismo_momento_ayer,3.653379110545257e-16,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,4.048261563113598e-139,alerta
+L05,2026-12-08 20:00:40.747634,deriva,ks_p_valor,salidas_ultima_hora,2.5786948098551495e-288,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L05,2026-12-08 20:00:40.747634,deriva,psi,dia_semana,4.655134090671327,calendario
+L05,2026-12-08 20:00:40.747634,deriva,psi,es_dia_laboral,0.5499486945034135,calendario
+L05,2026-12-08 20:00:40.747634,deriva,psi,es_feriado,0.10777209942121267,calendario
+L05,2026-12-08 20:00:40.747634,deriva,psi,es_fin_de_semana,0.6181751538508797,calendario
+L05,2026-12-08 20:00:40.747634,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L05,2026-12-08 20:00:40.747634,deriva,psi,hora,2.107557468188022e-05,calendario
+L05,2026-12-08 20:00:40.747634,deriva,psi,latitud,0.000217596827911112,atributo
+L05,2026-12-08 20:00:40.747634,deriva,psi,llegadas,0.011552434296133944,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,llegadas_lag_15m,0.011522255328243794,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,llegadas_mismo_momento_semana_pasada,0.007986958754614963,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,llegadas_ultima_hora,0.020132527614991104,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,longitud,0.0005161051751046837,atributo
+L05,2026-12-08 20:00:40.747634,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L05,2026-12-08 20:00:40.747634,deriva,psi,prediccion,0.035881081827996736,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,salidas,0.011656590638320393,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,salidas_lag_15m,0.011212072243557867,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,salidas_mismo_momento_ayer,0.0012272163975948322,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,salidas_mismo_momento_semana_pasada,0.007894608084858664,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,salidas_ultima_hora,0.02053163820794649,alerta
+L05,2026-12-08 20:00:40.747634,deriva,psi,tamano,3.246166303100237e-05,categorica
+L05,2026-12-08 20:02:18.818382,desempeno,bicis_no_anticipadas_media,,0.2851777538144128,
+L05,2026-12-08 20:02:18.818382,desempeno,costo_modelo,,2.054864754809671,
+L05,2026-12-08 20:02:18.818382,desempeno,diagnostico_cae,,0.0,estable | ninguna
+L05,2026-12-08 20:02:18.818382,desempeno,diagnostico_entradas_cambian,,0.0,estable | ninguna
+L05,2026-12-08 20:02:18.818382,desempeno,filas_evaluadas,,196416.0,
+L05,2026-12-08 20:02:18.818382,desempeno,mae,,1.4845092471808454,
+L05,2026-12-08 20:02:18.818382,desempeno,rmse,,2.3380156237054073,
+L05,2026-12-08 20:02:18.818382,desempeno,sesgo_medio,,0.9141537395520197,
+L05,2026-12-08 20:00:40.747634,modelo,fraccion_respaldo,,0.0,1
+L05,2026-12-08 20:00:40.747634,modelo,prediccion_media,,3.472993141637389,1
+L05,2026-12-08 20:00:40.747634,modelo,prediccion_p50,,2.374697472596642,1
+L05,2026-12-08 20:00:40.747634,modelo,prediccion_p90,,8.204769045317942,1
+L05,2026-12-08 20:00:40.747634,modelo,tasa_reponer,,0.650008145975888,1
+L05,2026-12-08 20:00:40.747634,modelo,tasa_sin_accion,,0.34266047572499186,1
+L05,2026-12-08 20:00:40.747634,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L05,2026-12-08 20:02:18.818382,negocio,ahorro_vs_linea_base_pct,,16.675442351172308,
+L05,2026-12-08 20:02:18.818382,negocio,ahorro_vs_no_anticipar_pct,,73.23181291832248,
+L05,2026-12-08 20:02:18.818382,negocio,bicis_no_anticipadas_linea_base,,118496.78672961248,
+L05,2026-12-08 20:02:18.818382,negocio,bicis_no_anticipadas_modelo,,56013.47369321171,
+L05,2026-12-08 20:02:18.818382,negocio,bicis_no_anticipadas_no_anticipar,,502597.0,
+L05,2026-12-08 20:02:18.818382,negocio,costo_linea_base,,2.466097406085157,
+L05,2026-12-08 20:02:18.818382,negocio,costo_modelo,,2.054864754809671,
+L05,2026-12-08 20:02:18.818382,negocio,costo_no_anticipar,,7.67651820625611,
+L05,2026-12-08 20:02:18.818382,negocio,filas_con_inventario_pct,,69.63892961876833,
+L05,2026-12-08 20:02:18.818382,negocio,mae_linea_base,,1.2595074467171576,
+L05,2026-12-08 20:02:18.818382,negocio,recall_at_10_linea_base,,0.561344537815126,
+L05,2026-12-08 20:02:18.818382,negocio,recall_at_10_modelo,,0.5428571428571428,
+L05,2026-12-08 20:00:40.747634,sistema,disponibilidad,,1.0,
+L05,2026-12-08 20:00:40.747634,sistema,filas_predichas,,196416.0,
+L05,2026-12-08 20:00:40.747634,sistema,filas_sin_prediccion_pct,,0.0,
+L05,2026-12-08 20:00:40.747634,sistema,latencia_p50_ms,,337.7935,
+L05,2026-12-08 20:00:40.747634,sistema,latencia_p95_ms,,527.09325,
+L05,2026-12-08 20:00:40.747634,sistema,latencia_p95_ms_por_1000,,96.60800036656892,
+L05,2026-12-08 20:00:40.747634,sistema,solicitudes,,39.0,
+L05,2026-12-08 20:00:40.747634,sistema,tasa_4xx,,0.0,
+L05,2026-12-08 20:00:40.747634,sistema,tasa_5xx,,0.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.2626044956058126,
+L05,2026-12-08 20:02:18.818382,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),0.3662380751369676,
+L05,2026-12-08 20:02:18.818382,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.27371846992184873,
+L05,2026-12-08 20:02:18.818382,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,bicis_no_anticipadas_media,zona=centro,0.34218980810758276,
+L05,2026-12-08 20:02:18.818382,subgrupo,bicis_no_anticipadas_media,zona=periferia,0.27497231807611083,
+L05,2026-12-08 20:02:18.818382,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,costo_modelo,tamano=Chica (<20),1.8803475350016676,
+L05,2026-12-08 20:02:18.818382,subgrupo,costo_modelo,tamano=Grande (35+),2.618785935267927,
+L05,2026-12-08 20:02:18.818382,subgrupo,costo_modelo,tamano=Mediana (20-34),1.9812619690660231,
+L05,2026-12-08 20:02:18.818382,subgrupo,costo_modelo,tamano=Sin dato,0.001588894341892483,
+L05,2026-12-08 20:02:18.818382,subgrupo,costo_modelo,zona=centro,2.455663791483547,
+L05,2026-12-08 20:02:18.818382,subgrupo,costo_modelo,zona=periferia,1.9835578809485104,
+L05,2026-12-08 20:02:18.818382,subgrupo,costo_modelo,zona=sin dato,0.001588894341892483,
+L05,2026-12-08 20:02:18.818382,subgrupo,filas,tamano=Chica (<20),37728.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,filas,tamano=Grande (35+),33120.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,filas,tamano=Sin dato,1440.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,filas,zona=centro,35712.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,filas,zona=periferia,159264.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,filas,zona=sin dato,1440.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,mae,tamano=Chica (<20),1.3551385437900425,
+L05,2026-12-08 20:02:18.818382,subgrupo,mae,tamano=Grande (35+),1.8863097849939914,
+L05,2026-12-08 20:02:18.818382,subgrupo,mae,tamano=Mediana (20-34),1.433825029222326,
+L05,2026-12-08 20:02:18.818382,subgrupo,mae,tamano=Sin dato,0.001588894341892483,
+L05,2026-12-08 20:02:18.818382,subgrupo,mae,zona=centro,1.7712841752683812,
+L05,2026-12-08 20:02:18.818382,subgrupo,mae,zona=periferia,1.4336132447962888,
+L05,2026-12-08 20:02:18.818382,subgrupo,mae,zona=sin dato,0.001588894341892483,
+L05,2026-12-08 20:02:18.818382,subgrupo,salidas_media,tamano=Chica (<20),2.167435326547922,
+L05,2026-12-08 20:02:18.818382,subgrupo,salidas_media,tamano=Grande (35+),3.84951690821256,
+L05,2026-12-08 20:02:18.818382,subgrupo,salidas_media,tamano=Mediana (20-34),2.363109048723898,
+L05,2026-12-08 20:02:18.818382,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,salidas_media,zona=centro,3.328181003584229,
+L05,2026-12-08 20:02:18.818382,subgrupo,salidas_media,zona=periferia,2.4094647880249145,
+L05,2026-12-08 20:02:18.818382,subgrupo,salidas_media,zona=sin dato,0.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,tasa_reponer,tamano=Chica (<20),0.6436068702290076,
+L05,2026-12-08 20:02:18.818382,subgrupo,tasa_reponer,tamano=Grande (35+),0.6683272946859904,
+L05,2026-12-08 20:02:18.818382,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.6546065351894819,
+L05,2026-12-08 20:02:18.818382,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L05,2026-12-08 20:02:18.818382,subgrupo,tasa_reponer,zona=centro,0.5617999551971327,
+L05,2026-12-08 20:02:18.818382,subgrupo,tasa_reponer,zona=periferia,0.6756643058067109,
+L05,2026-12-08 20:02:18.818382,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L06,2026-12-08 20:02:18.818382,datos,estaciones_no_vistas_n,,0.0,
+L06,2026-12-08 20:02:18.818382,datos,estaciones_no_vistas_pct,,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,latitud,0.7331378299120235,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,llegadas,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,longitud,0.7331378299120235,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,prediccion,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,salidas,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,salidas_lag_15m,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L06,2026-12-08 20:02:18.818382,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,latitud,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,llegadas,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,longitud,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,salidas,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L06,2026-12-08 20:02:18.818382,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L06,2026-12-08 20:02:18.818382,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L06,2026-12-08 20:02:18.818382,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L06,2026-12-08 20:02:18.818382,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L06,2026-12-08 20:02:18.818382,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,dia_semana,0.5685279187817258,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,es_dia_laboral,0.028764805414551564,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,es_feriado,0.31302876480541464,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,es_fin_de_semana,0.2842639593908629,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,llegadas,0.02124461594427729,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,llegadas_lag_15m,0.02040934217181789,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.03776578409246789,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,llegadas_ultima_hora,0.028612222368621487,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,prediccion,0.022385887100518476,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,salidas,0.024779303929730268,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,salidas_lag_15m,0.023830050162556904,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.06483842712413235,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.035921596346951246,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_estadistico,salidas_ultima_hora,0.034650113043043884,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,dia_semana,0.0,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,es_dia_laboral,1.0828842386113097e-71,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,es_feriado,0.0,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,es_fin_de_semana,0.0,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,llegadas,2.6828926244994812e-39,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,llegadas_lag_15m,2.6666971247515624e-36,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,3.4127569257621133e-122,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,llegadas_ultima_hora,6.168206678028751e-71,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,prediccion,1.379750582286883e-43,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,salidas,2.6096352455844144e-53,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,salidas_lag_15m,2.4661781770767556e-49,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,salidas_mismo_momento_ayer,0.0,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,1.373922472599527e-110,alerta
+L06,2026-12-08 20:02:18.818382,deriva,ks_p_valor,salidas_ultima_hora,7.663734206832108e-104,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L06,2026-12-08 20:02:18.818382,deriva,psi,dia_semana,4.602161627833637,calendario
+L06,2026-12-08 20:02:18.818382,deriva,psi,es_dia_laboral,0.003811025569853366,calendario
+L06,2026-12-08 20:02:18.818382,deriva,psi,es_feriado,0.9964483921093641,calendario
+L06,2026-12-08 20:02:18.818382,deriva,psi,es_fin_de_semana,2.3548809016775527,calendario
+L06,2026-12-08 20:02:18.818382,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L06,2026-12-08 20:02:18.818382,deriva,psi,hora,2.107557468188022e-05,calendario
+L06,2026-12-08 20:02:18.818382,deriva,psi,latitud,0.000217596827911112,atributo
+L06,2026-12-08 20:02:18.818382,deriva,psi,llegadas,0.002786854640831793,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,llegadas_lag_15m,0.002909143379116482,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,llegadas_mismo_momento_semana_pasada,0.008332406449820744,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,llegadas_ultima_hora,0.005051807526925334,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,longitud,0.0005161051751046837,atributo
+L06,2026-12-08 20:02:18.818382,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L06,2026-12-08 20:02:18.818382,deriva,psi,prediccion,0.010163442672879431,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,salidas,0.003383421343093459,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,salidas_lag_15m,0.003191070062568329,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,salidas_mismo_momento_ayer,0.02232865766492883,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,salidas_mismo_momento_semana_pasada,0.007912048071996039,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,salidas_ultima_hora,0.005871123556865828,alerta
+L06,2026-12-08 20:02:18.818382,deriva,psi,tamano,3.246166303100237e-05,categorica
+L06,2026-12-08 20:03:36.524835,desempeno,bicis_no_anticipadas_media,,0.2983483785909321,
+L06,2026-12-08 20:03:36.524835,desempeno,costo_modelo,,2.2967194976432923,
+L06,2026-12-08 20:03:36.524835,desempeno,diagnostico_cae,,0.0,estable | ninguna
+L06,2026-12-08 20:03:36.524835,desempeno,diagnostico_entradas_cambian,,0.0,estable | ninguna
+L06,2026-12-08 20:03:36.524835,desempeno,filas_evaluadas,,196416.0,
+L06,2026-12-08 20:03:36.524835,desempeno,mae,,1.700022740461428,
+L06,2026-12-08 20:03:36.524835,desempeno,rmse,,2.7737123965899375,
+L06,2026-12-08 20:03:36.524835,desempeno,sesgo_medio,,1.1033259832795639,
+L06,2026-12-08 20:02:18.818382,modelo,fraccion_respaldo,,0.0,1
+L06,2026-12-08 20:02:18.818382,modelo,prediccion_media,,3.9376062863098666,1
+L06,2026-12-08 20:02:18.818382,modelo,prediccion_p50,,2.755945545893359,1
+L06,2026-12-08 20:02:18.818382,modelo,prediccion_p90,,9.363040345192331,1
+L06,2026-12-08 20:02:18.818382,modelo,tasa_reponer,,0.7537776963180189,1
+L06,2026-12-08 20:02:18.818382,modelo,tasa_sin_accion,,0.23889092538286086,1
+L06,2026-12-08 20:02:18.818382,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L06,2026-12-08 20:03:36.524835,negocio,ahorro_vs_linea_base_pct,,19.058749093159623,
+L06,2026-12-08 20:03:36.524835,negocio,ahorro_vs_no_anticipar_pct,,72.98879842397464,
+L06,2026-12-08 20:03:36.524835,negocio,bicis_no_anticipadas_linea_base,,107637.60053584492,
+L06,2026-12-08 20:03:36.524835,negocio,bicis_no_anticipadas_modelo,,58600.39512931652,
+L06,2026-12-08 20:03:36.524835,negocio,bicis_no_anticipadas_no_anticipar,,556698.0,
+L06,2026-12-08 20:03:36.524835,negocio,costo_linea_base,,2.8375142117419334,
+L06,2026-12-08 20:03:36.524835,negocio,costo_modelo,,2.2967194976432923,
+L06,2026-12-08 20:03:36.524835,negocio,costo_no_anticipar,,8.502840909090908,
+L06,2026-12-08 20:03:36.524835,negocio,filas_con_inventario_pct,,60.58009530791789,
+L06,2026-12-08 20:03:36.524835,negocio,mae_linea_base,,1.741497588494897,
+L06,2026-12-08 20:03:36.524835,negocio,recall_at_10_linea_base,,0.6266891891891891,
+L06,2026-12-08 20:03:36.524835,negocio,recall_at_10_modelo,,0.6368243243243243,
+L06,2026-12-08 20:02:18.818382,sistema,disponibilidad,,1.0,
+L06,2026-12-08 20:02:18.818382,sistema,filas_predichas,,196416.0,
+L06,2026-12-08 20:02:18.818382,sistema,filas_sin_prediccion_pct,,0.0,
+L06,2026-12-08 20:02:18.818382,sistema,latencia_p50_ms,,267.11850000000004,
+L06,2026-12-08 20:02:18.818382,sistema,latencia_p95_ms,,468.79225,
+L06,2026-12-08 20:02:18.818382,sistema,latencia_p95_ms_por_1000,,85.92233321114371,
+L06,2026-12-08 20:02:18.818382,sistema,solicitudes,,39.0,
+L06,2026-12-08 20:02:18.818382,sistema,tasa_4xx,,0.0,
+L06,2026-12-08 20:02:18.818382,sistema,tasa_5xx,,0.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.2636453170128921,
+L06,2026-12-08 20:03:36.524835,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),0.4274720144726558,
+L06,2026-12-08 20:03:36.524835,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.2779043526820682,
+L06,2026-12-08 20:03:36.524835,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,bicis_no_anticipadas_media,zona=centro,0.3569031388944712,
+L06,2026-12-08 20:03:36.524835,subgrupo,bicis_no_anticipadas_media,zona=periferia,0.2879161030309246,
+L06,2026-12-08 20:03:36.524835,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,costo_modelo,tamano=Chica (<20),2.0580907736131198,
+L06,2026-12-08 20:03:36.524835,subgrupo,costo_modelo,tamano=Grande (35+),3.10838660488855,
+L06,2026-12-08 20:03:36.524835,subgrupo,costo_modelo,tamano=Mediana (20-34),2.1792481911884036,
+L06,2026-12-08 20:03:36.524835,subgrupo,costo_modelo,tamano=Sin dato,0.006475217004321074,
+L06,2026-12-08 20:03:36.524835,subgrupo,costo_modelo,zona=centro,2.6358982337153467,
+L06,2026-12-08 20:03:36.524835,subgrupo,costo_modelo,zona=periferia,2.2413724056546123,
+L06,2026-12-08 20:03:36.524835,subgrupo,costo_modelo,zona=sin dato,0.006475217004321074,
+L06,2026-12-08 20:03:36.524835,subgrupo,filas,tamano=Chica (<20),37728.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,filas,tamano=Grande (35+),33120.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,filas,tamano=Sin dato,1440.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,filas,zona=centro,35712.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,filas,zona=periferia,159264.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,filas,zona=sin dato,1440.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,mae,tamano=Chica (<20),1.5308001395873354,
+L06,2026-12-08 20:03:36.524835,subgrupo,mae,tamano=Grande (35+),2.2534425759432386,
+L06,2026-12-08 20:03:36.524835,subgrupo,mae,tamano=Mediana (20-34),1.623439485824267,
+L06,2026-12-08 20:03:36.524835,subgrupo,mae,tamano=Sin dato,0.006475217004321074,
+L06,2026-12-08 20:03:36.524835,subgrupo,mae,zona=centro,1.9220919559264045,
+L06,2026-12-08 20:03:36.524835,subgrupo,mae,zona=periferia,1.6655401995927637,
+L06,2026-12-08 20:03:36.524835,subgrupo,mae,zona=sin dato,0.006475217004321074,
+L06,2026-12-08 20:03:36.524835,subgrupo,salidas_media,tamano=Chica (<20),2.3868214588634435,
+L06,2026-12-08 20:03:36.524835,subgrupo,salidas_media,tamano=Grande (35+),4.284812801932367,
+L06,2026-12-08 20:03:36.524835,subgrupo,salidas_media,tamano=Mediana (20-34),2.6161301237432326,
+L06,2026-12-08 20:03:36.524835,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,salidas_media,zona=centro,3.502576164874552,
+L06,2026-12-08 20:03:36.524835,subgrupo,salidas_media,zona=periferia,2.7100537472372914,
+L06,2026-12-08 20:03:36.524835,subgrupo,salidas_media,zona=sin dato,0.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,tasa_reponer,tamano=Chica (<20),0.7307039864291772,
+L06,2026-12-08 20:03:36.524835,subgrupo,tasa_reponer,tamano=Grande (35+),0.7810688405797102,
+L06,2026-12-08 20:03:36.524835,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.7622534802784223,
+L06,2026-12-08 20:03:36.524835,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L06,2026-12-08 20:03:36.524835,subgrupo,tasa_reponer,zona=centro,0.6876400089605734,
+L06,2026-12-08 20:03:36.524835,subgrupo,tasa_reponer,zona=periferia,0.7754231967048423,
+L06,2026-12-08 20:03:36.524835,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L07,2026-12-08 20:03:36.524835,datos,estaciones_no_vistas_n,,0.0,
+L07,2026-12-08 20:03:36.524835,datos,estaciones_no_vistas_pct,,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,latitud,0.7331378299120235,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,llegadas,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,longitud,0.7331378299120235,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,prediccion,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,salidas,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,salidas_lag_15m,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L07,2026-12-08 20:03:36.524835,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,latitud,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,llegadas,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,longitud,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,salidas,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L07,2026-12-08 20:03:36.524835,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L07,2026-12-08 20:03:36.524835,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L07,2026-12-08 20:03:36.524835,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L07,2026-12-08 20:03:36.524835,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L07,2026-12-08 20:03:36.524835,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,dia_semana,0.43147208121827413,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,es_dia_laboral,0.028764805414551564,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,es_fin_de_semana,0.04906937394247046,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,llegadas,0.00669099703514997,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,llegadas_lag_15m,0.006809045296998439,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.014372741732915917,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,llegadas_ultima_hora,0.010456411037481739,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,prediccion,0.01998481154322715,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,salidas,0.1868508448567684,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,salidas_lag_15m,0.18722211594846416,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.14985665411852456,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.0134557693945081,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_estadistico,salidas_ultima_hora,0.14827176624232385,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,dia_semana,0.0,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,es_dia_laboral,1.0828842386113097e-71,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,es_fin_de_semana,7.0841312164025346e-208,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,llegadas,0.00027806935175804656,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,llegadas_lag_15m,0.0002027560849455978,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,4.6411355886632945e-18,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,llegadas_ultima_hora,7.64666297314159e-10,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,prediccion,7.98413899605718e-35,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,salidas,0.0,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,salidas_lag_15m,0.0,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,salidas_mismo_momento_ayer,0.0,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,6.995423637821921e-16,alerta
+L07,2026-12-08 20:03:36.524835,deriva,ks_p_valor,salidas_ultima_hora,0.0,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L07,2026-12-08 20:03:36.524835,deriva,psi,dia_semana,4.655134090671327,calendario
+L07,2026-12-08 20:03:36.524835,deriva,psi,es_dia_laboral,0.003811025569853366,calendario
+L07,2026-12-08 20:03:36.524835,deriva,psi,es_feriado,0.10777209942121267,calendario
+L07,2026-12-08 20:03:36.524835,deriva,psi,es_fin_de_semana,0.011298764049761652,calendario
+L07,2026-12-08 20:03:36.524835,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L07,2026-12-08 20:03:36.524835,deriva,psi,hora,2.107557468188022e-05,calendario
+L07,2026-12-08 20:03:36.524835,deriva,psi,latitud,0.000217596827911112,atributo
+L07,2026-12-08 20:03:36.524835,deriva,psi,llegadas,0.00030060598916388005,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,llegadas_lag_15m,0.0004598483347250926,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,llegadas_mismo_momento_semana_pasada,0.0013913990101249527,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,llegadas_ultima_hora,0.0018652580827694248,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,longitud,0.0005161051751046837,atributo
+L07,2026-12-08 20:03:36.524835,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L07,2026-12-08 20:03:36.524835,deriva,psi,prediccion,0.0059666227267573865,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,salidas,1.572135673638834,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,salidas_lag_15m,1.5678905563700773,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,salidas_mismo_momento_ayer,0.2226392570081333,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,salidas_mismo_momento_semana_pasada,0.0012145110843812378,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,salidas_ultima_hora,1.5014827002790347,alerta
+L07,2026-12-08 20:03:36.524835,deriva,psi,tamano,3.246166303100237e-05,categorica
+L07,2026-12-08 20:04:56.989810,desempeno,bicis_no_anticipadas_media,,1.2602350864703928,
+L07,2026-12-08 20:04:56.989810,desempeno,costo_modelo,,4.553780645975303,
+L07,2026-12-08 20:04:56.989810,desempeno,diagnostico_cae,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L07,2026-12-08 20:04:56.989810,desempeno,diagnostico_entradas_cambian,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L07,2026-12-08 20:04:56.989810,desempeno,filas_evaluadas,,196416.0,
+L07,2026-12-08 20:04:56.989810,desempeno,mae,,2.0333104730345175,
+L07,2026-12-08 20:04:56.989810,desempeno,rmse,,3.4386433797956273,
+L07,2026-12-08 20:04:56.989810,desempeno,sesgo_medio,,-0.48715969990626784,
+L07,2026-12-08 20:03:36.524835,modelo,fraccion_respaldo,,0.0,1
+L07,2026-12-08 20:03:36.524835,modelo,prediccion_media,,4.208944487125338,1
+L07,2026-12-08 20:03:36.524835,modelo,prediccion_p50,,3.076851482777533,1
+L07,2026-12-08 20:03:36.524835,modelo,prediccion_p90,,9.77327169236952,1
+L07,2026-12-08 20:03:36.524835,modelo,tasa_reponer,,0.7436308651026393,1
+L07,2026-12-08 20:03:36.524835,modelo,tasa_sin_accion,,0.24903775659824046,1
+L07,2026-12-08 20:03:36.524835,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L07,2026-12-08 20:04:56.989810,negocio,ahorro_vs_linea_base_pct,,29.096958959542196,
+L07,2026-12-08 20:04:56.989810,negocio,ahorro_vs_no_anticipar_pct,,67.67689085383677,
+L07,2026-12-08 20:04:56.989810,negocio,bicis_no_anticipadas_linea_base,,393659.37823095336,
+L07,2026-12-08 20:04:56.989810,negocio,bicis_no_anticipadas_modelo,,247530.33474416868,
+L07,2026-12-08 20:04:56.989810,negocio,bicis_no_anticipadas_no_anticipar,,922390.0,
+L07,2026-12-08 20:04:56.989810,negocio,costo_linea_base,,6.4225463099345514,
+L07,2026-12-08 20:04:56.989810,negocio,costo_modelo,,4.553780645975303,
+L07,2026-12-08 20:04:56.989810,negocio,costo_no_anticipar,,14.088312561094819,
+L07,2026-12-08 20:04:56.989810,negocio,filas_con_inventario_pct,,65.29916096448355,
+L07,2026-12-08 20:04:56.989810,negocio,mae_linea_base,,2.414121556035141,
+L07,2026-12-08 20:04:56.989810,negocio,recall_at_10_linea_base,,0.64,
+L07,2026-12-08 20:04:56.989810,negocio,recall_at_10_modelo,,0.5866666666666667,
+L07,2026-12-08 20:03:36.524835,sistema,disponibilidad,,1.0,
+L07,2026-12-08 20:03:36.524835,sistema,filas_predichas,,196416.0,
+L07,2026-12-08 20:03:36.524835,sistema,filas_sin_prediccion_pct,,0.0,
+L07,2026-12-08 20:03:36.524835,sistema,latencia_p50_ms,,288.545,
+L07,2026-12-08 20:03:36.524835,sistema,latencia_p95_ms,,407.529,
+L07,2026-12-08 20:03:36.524835,sistema,latencia_p95_ms_por_1000,,74.69373167155426,
+L07,2026-12-08 20:03:36.524835,sistema,solicitudes,,39.0,
+L07,2026-12-08 20:03:36.524835,sistema,tasa_4xx,,0.0,
+L07,2026-12-08 20:03:36.524835,sistema,tasa_5xx,,0.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),1.1447497552264094,
+L07,2026-12-08 20:04:56.989810,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),1.7762896490389888,
+L07,2026-12-08 20:04:56.989810,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),1.1722617201825165,
+L07,2026-12-08 20:04:56.989810,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,bicis_no_anticipadas_media,zona=centro,1.5200419760425319,
+L07,2026-12-08 20:04:56.989810,subgrupo,bicis_no_anticipadas_media,zona=periferia,1.213372737691743,
+L07,2026-12-08 20:04:56.989810,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,costo_modelo,tamano=Chica (<20),4.127759537480588,
+L07,2026-12-08 20:04:56.989810,subgrupo,costo_modelo,tamano=Grande (35+),6.298450465640538,
+L07,2026-12-08 20:04:56.989810,subgrupo,costo_modelo,tamano=Mediana (20-34),4.270563124552443,
+L07,2026-12-08 20:04:56.989810,subgrupo,costo_modelo,tamano=Sin dato,0.0014781828870148801,
+L07,2026-12-08 20:04:56.989810,subgrupo,costo_modelo,zona=centro,5.446428829061336,
+L07,2026-12-08 20:04:56.989810,subgrupo,costo_modelo,zona=periferia,4.394780894822994,
+L07,2026-12-08 20:04:56.989810,subgrupo,costo_modelo,zona=sin dato,0.0014781828870148801,
+L07,2026-12-08 20:04:56.989810,subgrupo,filas,tamano=Chica (<20),37728.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,filas,tamano=Grande (35+),33120.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,filas,tamano=Sin dato,1440.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,filas,zona=centro,35712.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,filas,zona=periferia,159264.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,filas,zona=sin dato,1440.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,mae,tamano=Chica (<20),1.838260027027768,
+L07,2026-12-08 20:04:56.989810,subgrupo,mae,tamano=Grande (35+),2.74587116756256,
+L07,2026-12-08 20:04:56.989810,subgrupo,mae,tamano=Mediana (20-34),1.9260396841874106,
+L07,2026-12-08 20:04:56.989810,subgrupo,mae,tamano=Sin dato,0.0014781828870148801,
+L07,2026-12-08 20:04:56.989810,subgrupo,mae,zona=centro,2.406344876976272,
+L07,2026-12-08 20:04:56.989810,subgrupo,mae,zona=periferia,1.9680354194395087,
+L07,2026-12-08 20:04:56.989810,subgrupo,mae,zona=sin dato,0.0014781828870148801,
+L07,2026-12-08 20:04:56.989810,subgrupo,salidas_media,tamano=Chica (<20),4.057437446988974,
+L07,2026-12-08 20:04:56.989810,subgrupo,salidas_media,tamano=Grande (35+),7.016998792270531,
+L07,2026-12-08 20:04:56.989810,subgrupo,salidas_media,tamano=Mediana (20-34),4.325438257282805,
+L07,2026-12-08 20:04:56.989810,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,salidas_media,zona=centro,5.836889560931899,
+L07,2026-12-08 20:04:56.989810,subgrupo,salidas_media,zona=periferia,4.482764466546112,
+L07,2026-12-08 20:04:56.989810,subgrupo,salidas_media,zona=sin dato,0.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,tasa_reponer,tamano=Chica (<20),0.7294052162849872,
+L07,2026-12-08 20:04:56.989810,subgrupo,tasa_reponer,tamano=Grande (35+),0.7821557971014492,
+L07,2026-12-08 20:04:56.989810,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.7463022041763341,
+L07,2026-12-08 20:04:56.989810,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L07,2026-12-08 20:04:56.989810,subgrupo,tasa_reponer,zona=centro,0.6626064068100358,
+L07,2026-12-08 20:04:56.989810,subgrupo,tasa_reponer,zona=periferia,0.7685227044404259,
+L07,2026-12-08 20:04:56.989810,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L08,2026-12-08 20:04:56.989810,datos,estaciones_no_vistas_n,,0.0,
+L08,2026-12-08 20:04:56.989810,datos,estaciones_no_vistas_pct,,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,latitud,0.7331378299120235,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,llegadas,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,longitud,0.7331378299120235,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,prediccion,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,salidas,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,salidas_lag_15m,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L08,2026-12-08 20:04:56.989810,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,latitud,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,llegadas,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,longitud,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,salidas,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L08,2026-12-08 20:04:56.989810,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L08,2026-12-08 20:04:56.989810,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L08,2026-12-08 20:04:56.989810,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L08,2026-12-08 20:04:56.989810,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L08,2026-12-08 20:04:56.989810,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,dia_semana,0.377326565143824,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,es_dia_laboral,0.028764805414551564,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,es_fin_de_semana,0.04906937394247046,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,llegadas,0.029197124904850713,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,llegadas_lag_15m,0.028280391373512348,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.06513316507664257,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,llegadas_ultima_hora,0.036929801834530096,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,prediccion,0.01998481154322715,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,salidas,0.15910361448857024,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,salidas_lag_15m,0.1596530788028142,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.13405855213090645,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.06549071222261538,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_estadistico,salidas_ultima_hora,0.11537220612502175,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,dia_semana,0.0,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,es_dia_laboral,1.0828842386113097e-71,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,es_fin_de_semana,7.0841312164025346e-208,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,llegadas,7.516393328599688e-74,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,llegadas_lag_15m,2.6083902627983444e-69,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,0.0,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,llegadas_ultima_hora,6.688613581388476e-118,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,prediccion,7.98413899605718e-35,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,salidas,0.0,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,salidas_lag_15m,0.0,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,salidas_mismo_momento_ayer,0.0,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,0.0,alerta
+L08,2026-12-08 20:04:56.989810,deriva,ks_p_valor,salidas_ultima_hora,0.0,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L08,2026-12-08 20:04:56.989810,deriva,psi,dia_semana,4.602161627833637,calendario
+L08,2026-12-08 20:04:56.989810,deriva,psi,es_dia_laboral,0.003811025569853366,calendario
+L08,2026-12-08 20:04:56.989810,deriva,psi,es_feriado,0.10777209942121267,calendario
+L08,2026-12-08 20:04:56.989810,deriva,psi,es_fin_de_semana,0.011298764049761652,calendario
+L08,2026-12-08 20:04:56.989810,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L08,2026-12-08 20:04:56.989810,deriva,psi,hora,2.107557468188022e-05,calendario
+L08,2026-12-08 20:04:56.989810,deriva,psi,latitud,0.000217596827911112,atributo
+L08,2026-12-08 20:04:56.989810,deriva,psi,llegadas,0.004529830644603401,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,llegadas_lag_15m,0.004572885293898833,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,llegadas_mismo_momento_semana_pasada,0.022784764692571693,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,llegadas_ultima_hora,0.008373784380720284,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,longitud,0.0005161051751046837,atributo
+L08,2026-12-08 20:04:56.989810,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L08,2026-12-08 20:04:56.989810,deriva,psi,prediccion,0.007098805350702956,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,salidas,1.542579996836409,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,salidas_lag_15m,1.5383312356102605,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,salidas_mismo_momento_ayer,1.5187278177770196,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,salidas_mismo_momento_semana_pasada,0.022551548527263786,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,salidas_ultima_hora,1.4748740950056733,alerta
+L08,2026-12-08 20:04:56.989810,deriva,psi,tamano,3.246166303100237e-05,categorica
+L08,2026-12-08 20:06:28.845857,desempeno,bicis_no_anticipadas_media,,1.1316623193794688,
+L08,2026-12-08 20:06:28.845857,desempeno,costo_modelo,,4.240228410803467,
+L08,2026-12-08 20:06:28.845857,desempeno,diagnostico_cae,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L08,2026-12-08 20:06:28.845857,desempeno,diagnostico_entradas_cambian,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L08,2026-12-08 20:06:28.845857,desempeno,filas_evaluadas,,196416.0,
+L08,2026-12-08 20:06:28.845857,desempeno,mae,,1.976903772044529,
+L08,2026-12-08 20:06:28.845857,desempeno,rmse,,3.4393347534593097,
+L08,2026-12-08 20:06:28.845857,desempeno,sesgo_medio,,-0.2864208667144084,
+L08,2026-12-08 20:04:56.989810,modelo,fraccion_respaldo,,0.0,1
+L08,2026-12-08 20:04:56.989810,modelo,prediccion_media,,4.058097909760014,1
+L08,2026-12-08 20:04:56.989810,modelo,prediccion_p50,,2.7632452011181057,1
+L08,2026-12-08 20:04:56.989810,modelo,prediccion_p90,,9.591142429528997,1
+L08,2026-12-08 20:04:56.989810,modelo,tasa_reponer,,0.7106803926360378,1
+L08,2026-12-08 20:04:56.989810,modelo,tasa_sin_accion,,0.28198822906484194,1
+L08,2026-12-08 20:04:56.989810,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L08,2026-12-08 20:06:28.845857,negocio,ahorro_vs_linea_base_pct,,27.67775303930593,
+L08,2026-12-08 20:06:28.845857,negocio,ahorro_vs_no_anticipar_pct,,67.46683480984275,
+L08,2026-12-08 20:06:28.845857,negocio,bicis_no_anticipadas_linea_base,,353462.67987966177,
+L08,2026-12-08 20:06:28.845857,negocio,bicis_no_anticipadas_modelo,,222276.58612323774,
+L08,2026-12-08 20:06:28.845857,negocio,bicis_no_anticipadas_no_anticipar,,853333.0,
+L08,2026-12-08 20:06:28.845857,negocio,costo_linea_base,,5.862965531350208,
+L08,2026-12-08 20:06:28.845857,negocio,costo_modelo,,4.240228410803467,
+L08,2026-12-08 20:06:28.845857,negocio,costo_no_anticipar,,13.033556329423265,
+L08,2026-12-08 20:06:28.845857,negocio,filas_con_inventario_pct,,66.53225806451613,
+L08,2026-12-08 20:06:28.845857,negocio,mae_linea_base,,2.2638424468798823,
+L08,2026-12-08 20:06:28.845857,negocio,recall_at_10_linea_base,,0.5738255033557047,
+L08,2026-12-08 20:06:28.845857,negocio,recall_at_10_modelo,,0.5654362416107382,
+L08,2026-12-08 20:04:56.989810,sistema,disponibilidad,,1.0,
+L08,2026-12-08 20:04:56.989810,sistema,filas_predichas,,196416.0,
+L08,2026-12-08 20:04:56.989810,sistema,filas_sin_prediccion_pct,,0.0,
+L08,2026-12-08 20:04:56.989810,sistema,latencia_p50_ms,,246.6275,
+L08,2026-12-08 20:04:56.989810,sistema,latencia_p95_ms,,347.66925000000003,
+L08,2026-12-08 20:04:56.989810,sistema,latencia_p95_ms_por_1000,,63.7223698680352,
+L08,2026-12-08 20:04:56.989810,sistema,solicitudes,,39.0,
+L08,2026-12-08 20:04:56.989810,sistema,tasa_4xx,,0.0,
+L08,2026-12-08 20:04:56.989810,sistema,tasa_5xx,,0.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),1.0139383305619334,
+L08,2026-12-08 20:06:28.845857,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),1.5839888620787803,
+L08,2026-12-08 20:06:28.845857,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),1.0598818129330039,
+L08,2026-12-08 20:06:28.845857,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,bicis_no_anticipadas_media,zona=centro,1.2761127473335787,
+L08,2026-12-08 20:06:28.845857,subgrupo,bicis_no_anticipadas_media,zona=periferia,1.109504016541472,
+L08,2026-12-08 20:06:28.845857,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,costo_modelo,tamano=Chica (<20),3.7870026047395817,
+L08,2026-12-08 20:06:28.845857,subgrupo,costo_modelo,tamano=Grande (35+),5.866121990841269,
+L08,2026-12-08 20:06:28.845857,subgrupo,costo_modelo,tamano=Mediana (20-34),3.9933377800792225,
+L08,2026-12-08 20:06:28.845857,subgrupo,costo_modelo,tamano=Sin dato,0.0011645572376170938,
+L08,2026-12-08 20:06:28.845857,subgrupo,costo_modelo,zona=centro,4.861506049726601,
+L08,2026-12-08 20:06:28.845857,subgrupo,costo_modelo,zona=periferia,4.139246298762527,
+L08,2026-12-08 20:06:28.845857,subgrupo,costo_modelo,zona=sin dato,0.0011645572376170938,
+L08,2026-12-08 20:06:28.845857,subgrupo,filas,tamano=Chica (<20),37728.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,filas,tamano=Grande (35+),33120.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,filas,tamano=Sin dato,1440.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,filas,zona=centro,35712.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,filas,zona=periferia,159264.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,filas,zona=sin dato,1440.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,mae,tamano=Chica (<20),1.759125943615715,
+L08,2026-12-08 20:06:28.845857,subgrupo,mae,tamano=Grande (35+),2.6981442666837085,
+L08,2026-12-08 20:06:28.845857,subgrupo,mae,tamano=Mediana (20-34),1.873574154213215,
+L08,2026-12-08 20:06:28.845857,subgrupo,mae,tamano=Sin dato,0.0011645572376170938,
+L08,2026-12-08 20:06:28.845857,subgrupo,mae,zona=centro,2.3092805550594435,
+L08,2026-12-08 20:06:28.845857,subgrupo,mae,zona=periferia,1.9202382656795838,
+L08,2026-12-08 20:06:28.845857,subgrupo,mae,zona=sin dato,0.0011645572376170938,
+L08,2026-12-08 20:06:28.845857,subgrupo,salidas_media,tamano=Chica (<20),3.7238125530110264,
+L08,2026-12-08 20:06:28.845857,subgrupo,salidas_media,tamano=Grande (35+),6.4905193236714975,
+L08,2026-12-08 20:06:28.845857,subgrupo,salidas_media,tamano=Mediana (20-34),4.010980600670276,
+L08,2026-12-08 20:06:28.845857,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,salidas_media,zona=centro,5.164874551971326,
+L08,2026-12-08 20:06:28.845857,subgrupo,salidas_media,zona=periferia,4.199850562587905,
+L08,2026-12-08 20:06:28.845857,subgrupo,salidas_media,zona=sin dato,0.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,tasa_reponer,tamano=Chica (<20),0.6828615351993215,
+L08,2026-12-08 20:06:28.845857,subgrupo,tasa_reponer,tamano=Grande (35+),0.7643115942028985,
+L08,2026-12-08 20:06:28.845857,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.7130703789636504,
+L08,2026-12-08 20:06:28.845857,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L08,2026-12-08 20:06:28.845857,subgrupo,tasa_reponer,zona=centro,0.6333165322580645,
+L08,2026-12-08 20:06:28.845857,subgrupo,tasa_reponer,zona=periferia,0.7344534860357645,
+L08,2026-12-08 20:06:28.845857,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L09,2026-12-08 20:06:28.845857,datos,estaciones_no_vistas_n,,0.0,
+L09,2026-12-08 20:06:28.845857,datos,estaciones_no_vistas_pct,,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,latitud,0.7331378299120235,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,llegadas,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,longitud,0.7331378299120235,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,prediccion,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,salidas,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,salidas_lag_15m,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L09,2026-12-08 20:06:28.845857,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,latitud,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,llegadas,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,longitud,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,salidas,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L09,2026-12-08 20:06:28.845857,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L09,2026-12-08 20:06:28.845857,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L09,2026-12-08 20:06:28.845857,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L09,2026-12-08 20:06:28.845857,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L09,2026-12-08 20:06:28.845857,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,dia_semana,0.2893401015228426,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,es_dia_laboral,0.30456852791878175,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,es_fin_de_semana,0.2842639593908629,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,llegadas,0.015752797342901692,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,llegadas_lag_15m,0.016551714724566624,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.0271658329683232,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,llegadas_ultima_hora,0.02423226191924832,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,prediccion,0.04921340914824579,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,salidas,0.17137349066973673,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,salidas_lag_15m,0.17216224302568806,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.21255521228079233,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.14992705074234436,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_estadistico,salidas_ultima_hora,0.1296072989891469,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,dia_semana,0.0,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,es_dia_laboral,0.0,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,es_fin_de_semana,0.0,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,llegadas,8.474670115984195e-22,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,llegadas_lag_15m,5.079727728675526e-24,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,2.0066048793443162e-63,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,llegadas_ultima_hora,5.3331827310397533e-51,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,prediccion,4.265864429818614e-209,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,salidas,0.0,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,salidas_lag_15m,0.0,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,salidas_mismo_momento_ayer,0.0,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,0.0,alerta
+L09,2026-12-08 20:06:28.845857,deriva,ks_p_valor,salidas_ultima_hora,0.0,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L09,2026-12-08 20:06:28.845857,deriva,psi,dia_semana,4.655134090671327,calendario
+L09,2026-12-08 20:06:28.845857,deriva,psi,es_dia_laboral,2.552914808743462,calendario
+L09,2026-12-08 20:06:28.845857,deriva,psi,es_feriado,0.10777209942121267,calendario
+L09,2026-12-08 20:06:28.845857,deriva,psi,es_fin_de_semana,2.3548809016775527,calendario
+L09,2026-12-08 20:06:28.845857,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L09,2026-12-08 20:06:28.845857,deriva,psi,hora,2.107557468188022e-05,calendario
+L09,2026-12-08 20:06:28.845857,deriva,psi,latitud,0.000217596827911112,atributo
+L09,2026-12-08 20:06:28.845857,deriva,psi,llegadas,0.0017435848458658618,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,llegadas_lag_15m,0.0018595485198999915,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,llegadas_mismo_momento_semana_pasada,0.003264171026361884,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,llegadas_ultima_hora,0.0034172824220481306,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,longitud,0.0005161051751046837,atributo
+L09,2026-12-08 20:06:28.845857,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L09,2026-12-08 20:06:28.845857,deriva,psi,prediccion,0.018809913301113982,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,salidas,1.5549566246320976,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,salidas_lag_15m,1.5510562424516432,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,salidas_mismo_momento_ayer,1.602699457753565,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,salidas_mismo_momento_semana_pasada,0.22393501725319298,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,salidas_ultima_hora,1.485570511048105,alerta
+L09,2026-12-08 20:06:28.845857,deriva,psi,tamano,3.246166303100237e-05,categorica
+L09,2026-12-08 20:28:45.483921,desempeno,bicis_no_anticipadas_media,,1.0499614348876918,
+L09,2026-12-08 20:28:45.483921,desempeno,costo_modelo,,4.307254747263113,
+L09,2026-12-08 20:28:45.483921,desempeno,diagnostico_cae,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L09,2026-12-08 20:28:45.483921,desempeno,diagnostico_entradas_cambian,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L09,2026-12-08 20:28:45.483921,desempeno,filas_evaluadas,,196416.0,
+L09,2026-12-08 20:28:45.483921,desempeno,mae,,2.20733187748773,
+L09,2026-12-08 20:28:45.483921,desempeno,rmse,,3.6868677596355552,
+L09,2026-12-08 20:28:45.483921,desempeno,sesgo_medio,,0.10740900771234639,
+L09,2026-12-08 20:06:28.845857,modelo,fraccion_respaldo,,0.0,1
+L09,2026-12-08 20:06:28.845857,modelo,prediccion_media,,4.6040029715442135,1
+L09,2026-12-08 20:06:28.845857,modelo,prediccion_p50,,3.3919459905741234,1
+L09,2026-12-08 20:06:28.845857,modelo,prediccion_p90,,10.627640391344741,1
+L09,2026-12-08 20:06:28.845857,modelo,tasa_reponer,,0.7567407950472467,1
+L09,2026-12-08 20:06:28.845857,modelo,tasa_sin_accion,,0.2359278266536331,1
+L09,2026-12-08 20:06:28.845857,modelo,tasa_sin_inventario,,0.007331378299120235,1
+L09,2026-12-08 20:28:45.483921,negocio,ahorro_vs_linea_base_pct,,27.600311564081515,
+L09,2026-12-08 20:28:45.483921,negocio,ahorro_vs_no_anticipar_pct,,68.0702417436523,
+L09,2026-12-08 20:28:45.483921,negocio,bicis_no_anticipadas_linea_base,,339872.9920191898,
+L09,2026-12-08 20:28:45.483921,negocio,bicis_no_anticipadas_modelo,,206229.22519490088,
+L09,2026-12-08 20:28:45.483921,negocio,bicis_no_anticipadas_no_anticipar,,883203.0,
+L09,2026-12-08 20:28:45.483921,negocio,costo_linea_base,,5.949272490413404,
+L09,2026-12-08 20:28:45.483921,negocio,costo_modelo,,4.307254747263113,
+L09,2026-12-08 20:28:45.483921,negocio,costo_no_anticipar,,13.489781891495602,
+L09,2026-12-08 20:28:45.483921,negocio,filas_con_inventario_pct,,64.29618768328446,
+L09,2026-12-08 20:28:45.483921,negocio,mae_linea_base,,2.488525992987636,
+L09,2026-12-08 20:28:45.483921,negocio,recall_at_10_linea_base,,0.5207986688851913,
+L09,2026-12-08 20:28:45.483921,negocio,recall_at_10_modelo,,0.5041597337770383,
+L09,2026-12-08 20:06:28.845857,sistema,disponibilidad,,1.0,
+L09,2026-12-08 20:06:28.845857,sistema,filas_predichas,,196416.0,
+L09,2026-12-08 20:06:28.845857,sistema,filas_sin_prediccion_pct,,0.0,
+L09,2026-12-08 20:06:28.845857,sistema,latencia_p50_ms,,301.996,
+L09,2026-12-08 20:06:28.845857,sistema,latencia_p95_ms,,395.8155,
+L09,2026-12-08 20:06:28.845857,sistema,latencia_p95_ms_por_1000,,72.54682917888562,
+L09,2026-12-08 20:06:28.845857,sistema,solicitudes,,39.0,
+L09,2026-12-08 20:06:28.845857,sistema,tasa_4xx,,0.0,
+L09,2026-12-08 20:06:28.845857,sistema,tasa_5xx,,0.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.9343230776375444,
+L09,2026-12-08 20:28:45.483921,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),1.44783913003668,
+L09,2026-12-08 20:28:45.483921,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.9911273212730147,
+L09,2026-12-08 20:28:45.483921,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,bicis_no_anticipadas_media,zona=centro,1.2921613517786008,
+L09,2026-12-08 20:28:45.483921,subgrupo,bicis_no_anticipadas_media,zona=periferia,1.0051459149599626,
+L09,2026-12-08 20:28:45.483921,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,costo_modelo,tamano=Chica (<20),3.83905611243184,
+L09,2026-12-08 20:28:45.483921,subgrupo,costo_modelo,tamano=Grande (35+),5.872678154210689,
+L09,2026-12-08 20:28:45.483921,subgrupo,costo_modelo,tamano=Mediana (20-34),4.081827264036297,
+L09,2026-12-08 20:28:45.483921,subgrupo,costo_modelo,tamano=Sin dato,0.0011696741998508265,
+L09,2026-12-08 20:28:45.483921,subgrupo,costo_modelo,zona=centro,5.175205823147008,
+L09,2026-12-08 20:28:45.483921,subgrupo,costo_modelo,zona=periferia,4.1515666676170255,
+L09,2026-12-08 20:28:45.483921,subgrupo,costo_modelo,zona=sin dato,0.0011696741998508265,
+L09,2026-12-08 20:28:45.483921,subgrupo,filas,tamano=Chica (<20),37728.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,filas,tamano=Grande (35+),33120.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,filas,tamano=Mediana (20-34),124128.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,filas,tamano=Sin dato,1440.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,filas,zona=centro,35712.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,filas,zona=periferia,159264.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,filas,zona=sin dato,1440.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,mae,tamano=Chica (<20),1.9704099571567513,
+L09,2026-12-08 20:28:45.483921,subgrupo,mae,tamano=Grande (35+),2.9769998941373297,
+L09,2026-12-08 20:28:45.483921,subgrupo,mae,tamano=Mediana (20-34),2.0995726214902675,
+L09,2026-12-08 20:28:45.483921,subgrupo,mae,tamano=Sin dato,0.0011696741998508265,
+L09,2026-12-08 20:28:45.483921,subgrupo,mae,zona=centro,2.5908831195898068,
+L09,2026-12-08 20:28:45.483921,subgrupo,mae,zona=periferia,2.1412748376971007,
+L09,2026-12-08 20:28:45.483921,subgrupo,mae,zona=sin dato,0.0011696741998508265,
+L09,2026-12-08 20:28:45.483921,subgrupo,salidas_media,tamano=Chica (<20),3.868294105173876,
+L09,2026-12-08 20:28:45.483921,subgrupo,salidas_media,tamano=Grande (35+),6.705917874396135,
+L09,2026-12-08 20:28:45.483921,subgrupo,salidas_media,tamano=Mediana (20-34),4.150232018561485,
+L09,2026-12-08 20:28:45.483921,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,salidas_media,zona=centro,5.561519937275985,
+L09,2026-12-08 20:28:45.483921,subgrupo,salidas_media,zona=periferia,4.298460417922443,
+L09,2026-12-08 20:28:45.483921,subgrupo,salidas_media,zona=sin dato,0.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,tasa_reponer,tamano=Chica (<20),0.7423664122137404,
+L09,2026-12-08 20:28:45.483921,subgrupo,tasa_reponer,tamano=Grande (35+),0.7847524154589371,
+L09,2026-12-08 20:28:45.483921,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.7624146042794535,
+L09,2026-12-08 20:28:45.483921,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L09,2026-12-08 20:28:45.483921,subgrupo,tasa_reponer,zona=centro,0.7166218637992832,
+L09,2026-12-08 20:28:45.483921,subgrupo,tasa_reponer,zona=periferia,0.7725788627687362,
+L09,2026-12-08 20:28:45.483921,subgrupo,tasa_reponer,zona=sin dato,0.0,
+L10,2026-12-08 20:28:45.483921,datos,estaciones_no_vistas_n,,0.0,
+L10,2026-12-08 20:28:45.483921,datos,estaciones_no_vistas_pct,,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,capacidad_actual,0.7331378299120235,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,latitud,0.7331378299120235,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,llegadas,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,llegadas_lag_15m,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,llegadas_mismo_momento_semana_pasada,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,llegadas_ultima_hora,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,longitud,0.7331378299120235,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,prediccion,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,salidas,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,salidas_lag_15m,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,salidas_mismo_momento_ayer,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,salidas_mismo_momento_semana_pasada,0.0,
+L10,2026-12-08 20:28:45.483921,datos,faltantes_pct,salidas_ultima_hora,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,capacidad_actual,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,latitud,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,llegadas,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,llegadas_lag_15m,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,llegadas_ultima_hora,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,longitud,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,salidas,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,salidas_lag_15m,0.0,
+L10,2026-12-08 20:28:45.483921,datos,fuera_de_rango_pct,salidas_ultima_hora,0.0,
+L10,2026-12-08 20:28:45.483921,deriva,chi2_estadistico,periodo_del_dia,0.0017613653588415311,categorica
+L10,2026-12-08 20:28:45.483921,deriva,chi2_estadistico,tamano,0.002848531974069278,categorica
+L10,2026-12-08 20:28:45.483921,deriva,chi2_p_valor,periodo_del_dia,0.8730825579789645,categorica
+L10,2026-12-08 20:28:45.483921,deriva,chi2_p_valor,tamano,0.3592473133734638,categorica
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,capacidad_actual,0.0020460463833521236,atributo
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,dia_semana,0.3824027072758038,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,es_dia_laboral,0.3620981387478849,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,es_feriado,0.02030456852791873,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,es_fin_de_semana,0.3824027072758038,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,es_hora_pico,1.498860865745133e-05,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,hora,0.0015904579186484802,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,latitud,0.0034922919512585526,atributo
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,llegadas,0.09237425915053332,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,llegadas_lag_15m,0.09180882082936115,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,llegadas_mismo_momento_semana_pasada,0.05691591189971201,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,llegadas_ultima_hora,0.11885988840886064,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,longitud,0.004991994761264662,atributo
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,prediccion,0.05988391006770988,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,salidas,0.0979731566847254,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,salidas_lag_15m,0.09849716482431958,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,salidas_mismo_momento_ayer,0.1314826923571073,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,salidas_mismo_momento_semana_pasada,0.13412894875472625,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_estadistico,salidas_ultima_hora,0.09532855145073588,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,capacidad_actual,0.803777653259589,atributo
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,dia_semana,0.0,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,es_dia_laboral,0.0,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,es_feriado,6.203727457248806e-36,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,es_fin_de_semana,0.0,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,es_hora_pico,1.0,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,hora,0.9631142023563056,calendario
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,latitud,0.18086235372196524,atributo
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,llegadas,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,llegadas_lag_15m,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,llegadas_mismo_momento_semana_pasada,4.2544677666593253e-277,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,llegadas_ultima_hora,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,longitud,0.01478331849711192,atributo
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,prediccion,1.799688811244895e-309,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,salidas,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,salidas_lag_15m,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,salidas_mismo_momento_ayer,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,salidas_mismo_momento_semana_pasada,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,ks_p_valor,salidas_ultima_hora,0.0,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,capacidad_actual,0.0002715007861907894,atributo
+L10,2026-12-08 20:28:45.483921,deriva,psi,dia_semana,4.6286478592524825,calendario
+L10,2026-12-08 20:28:45.483921,deriva,psi,es_dia_laboral,0.5499486945034135,calendario
+L10,2026-12-08 20:28:45.483921,deriva,psi,es_feriado,0.10777209942121267,calendario
+L10,2026-12-08 20:28:45.483921,deriva,psi,es_fin_de_semana,0.6181751538508797,calendario
+L10,2026-12-08 20:28:45.483921,deriva,psi,es_hora_pico,1.198154133006563e-09,calendario
+L10,2026-12-08 20:28:45.483921,deriva,psi,hora,2.107557468188022e-05,calendario
+L10,2026-12-08 20:28:45.483921,deriva,psi,latitud,0.000217596827911112,atributo
+L10,2026-12-08 20:28:45.483921,deriva,psi,llegadas,0.04494118393584955,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,llegadas_lag_15m,0.04510356265218527,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,llegadas_mismo_momento_semana_pasada,0.01817517248047761,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,llegadas_ultima_hora,0.07856085315155151,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,longitud,0.0005161051751046837,atributo
+L10,2026-12-08 20:28:45.483921,deriva,psi,periodo_del_dia,1.2410738553846843e-05,categorica
+L10,2026-12-08 20:28:45.483921,deriva,psi,prediccion,0.027596636203423536,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,salidas,1.4980371239590187,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,salidas_lag_15m,1.4932999086763723,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,salidas_mismo_momento_ayer,1.4835167611582627,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,salidas_mismo_momento_semana_pasada,1.5251166275703434,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,salidas_ultima_hora,1.4538894407074345,alerta
+L10,2026-12-08 20:28:45.483921,deriva,psi,tamano,3.246166303100237e-05,categorica
+L10,2026-12-08 20:29:23.703931,desempeno,bicis_no_anticipadas_media,,0.7775535853936976,
+L10,2026-12-08 20:29:23.703931,desempeno,costo_modelo,,3.375555291271687,
+L10,2026-12-08 20:29:23.703931,desempeno,diagnostico_cae,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L10,2026-12-08 20:29:23.703931,desempeno,diagnostico_entradas_cambian,,1.0,"deriva de datos con impacto | revisar la fuente; si los datos son correctos, reentrenar con ventana reciente"
+L10,2026-12-08 20:29:23.703931,desempeno,filas_evaluadas,,195734.0,
+L10,2026-12-08 20:29:23.703931,desempeno,mae,,1.8204481204842917,
+L10,2026-12-08 20:29:23.703931,desempeno,rmse,,3.024553961434844,
+L10,2026-12-08 20:29:23.703931,desempeno,sesgo_medio,,0.2653409496968967,
+L10,2026-12-08 20:28:45.483921,modelo,fraccion_respaldo,,0.0,3
+L10,2026-12-08 20:28:45.483921,modelo,prediccion_media,,3.58098356255136,3
+L10,2026-12-08 20:28:45.483921,modelo,prediccion_p50,,2.463384014081126,3
+L10,2026-12-08 20:28:45.483921,modelo,prediccion_p90,,8.535478636354778,3
+L10,2026-12-08 20:28:45.483921,modelo,tasa_reponer,,0.6193385467579016,3
+L10,2026-12-08 20:28:45.483921,modelo,tasa_sin_accion,,0.37333007494297815,3
+L10,2026-12-08 20:28:45.483921,modelo,tasa_sin_inventario,,0.007331378299120235,3
+L10,2026-12-08 20:29:23.703931,negocio,ahorro_vs_linea_base_pct,,24.98808643772181,
+L10,2026-12-08 20:29:23.703931,negocio,ahorro_vs_no_anticipar_pct,,66.1807597772291,
+L10,2026-12-08 20:29:23.703931,negocio,bicis_no_anticipadas_linea_base,,256472.13660564926,
+L10,2026-12-08 20:29:23.703931,negocio,bicis_no_anticipadas_modelo,,152193.67348345,
+L10,2026-12-08 20:29:23.703931,negocio,bicis_no_anticipadas_no_anticipar,,651218.0,
+L10,2026-12-08 20:29:23.703931,negocio,costo_linea_base,,4.500025570563738,
+L10,2026-12-08 20:29:23.703931,negocio,costo_modelo,,3.375555291271687,
+L10,2026-12-08 20:29:23.703931,negocio,costo_no_anticipar,,9.981168320271388,
+L10,2026-12-08 20:29:23.703931,negocio,filas_con_inventario_pct,,71.46995412140967,
+L10,2026-12-08 20:29:23.703931,negocio,mae_linea_base,,1.8794063975467952,
+L10,2026-12-08 20:29:23.703931,negocio,recall_at_10_linea_base,,0.5095986038394416,
+L10,2026-12-08 20:29:23.703931,negocio,recall_at_10_modelo,,0.4869109947643979,
+L10,2026-12-08 20:28:45.483921,sistema,disponibilidad,,1.0,
+L10,2026-12-08 20:28:45.483921,sistema,filas_predichas,,196416.0,
+L10,2026-12-08 20:28:45.483921,sistema,filas_sin_prediccion_pct,,0.0,
+L10,2026-12-08 20:28:45.483921,sistema,latencia_p50_ms,,399.7765,
+L10,2026-12-08 20:28:45.483921,sistema,latencia_p95_ms,,825.64475,
+L10,2026-12-08 20:28:45.483921,sistema,latencia_p95_ms_por_1000,,151.32785007331378,
+L10,2026-12-08 20:28:45.483921,sistema,solicitudes,,39.0,
+L10,2026-12-08 20:28:45.483921,sistema,tasa_4xx,,0.0,
+L10,2026-12-08 20:28:45.483921,sistema,tasa_5xx,,0.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,bicis_no_anticipadas_media,tamano=Chica (<20),0.7116397302298728,
+L10,2026-12-08 20:29:23.703931,subgrupo,bicis_no_anticipadas_media,tamano=Grande (35+),1.0296718153652322,
+L10,2026-12-08 20:29:23.703931,subgrupo,bicis_no_anticipadas_media,tamano=Mediana (20-34),0.7393375448060018,
+L10,2026-12-08 20:29:23.703931,subgrupo,bicis_no_anticipadas_media,tamano=Sin dato,0.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,bicis_no_anticipadas_media,zona=centro,0.8767936199264217,
+L10,2026-12-08 20:29:23.703931,subgrupo,bicis_no_anticipadas_media,zona=periferia,0.7623311688383826,
+L10,2026-12-08 20:29:23.703931,subgrupo,bicis_no_anticipadas_media,zona=sin dato,0.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,costo_modelo,tamano=Chica (<20),3.094326794897396,
+L10,2026-12-08 20:29:23.703931,subgrupo,costo_modelo,tamano=Grande (35+),4.387583298488246,
+L10,2026-12-08 20:29:23.703931,subgrupo,costo_modelo,tamano=Mediana (20-34),3.2301323186108184,
+L10,2026-12-08 20:29:23.703931,subgrupo,costo_modelo,tamano=Sin dato,0.0025579736641626904,
+L10,2026-12-08 20:29:23.703931,subgrupo,costo_modelo,zona=centro,3.9102558827735696,
+L10,2026-12-08 20:29:23.703931,subgrupo,costo_modelo,zona=periferia,3.2861558577125627,
+L10,2026-12-08 20:29:23.703931,subgrupo,costo_modelo,zona=sin dato,0.0025579736641626904,
+L10,2026-12-08 20:29:23.703931,subgrupo,filas,tamano=Chica (<20),37597.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,filas,tamano=Grande (35+),33005.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,filas,tamano=Mediana (20-34),123697.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,filas,tamano=Sin dato,1435.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,filas,zona=centro,35588.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,filas,zona=periferia,158711.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,filas,zona=sin dato,1435.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,mae,tamano=Chica (<20),1.67104733443765,
+L10,2026-12-08 20:29:23.703931,subgrupo,mae,tamano=Grande (35+),2.3282396677577806,
+L10,2026-12-08 20:29:23.703931,subgrupo,mae,tamano=Mediana (20-34),1.7514572289988153,
+L10,2026-12-08 20:29:23.703931,subgrupo,mae,tamano=Sin dato,0.0025579736641626904,
+L10,2026-12-08 20:29:23.703931,subgrupo,mae,zona=centro,2.1566686429207267,
+L10,2026-12-08 20:29:23.703931,subgrupo,mae,zona=periferia,1.7614935200357977,
+L10,2026-12-08 20:29:23.703931,subgrupo,mae,zona=sin dato,0.0025579736641626904,
+L10,2026-12-08 20:29:23.703931,subgrupo,salidas_media,tamano=Chica (<20),2.8823310370508284,
+L10,2026-12-08 20:29:23.703931,subgrupo,salidas_media,tamano=Grande (35+),4.864293288895622,
+L10,2026-12-08 20:29:23.703931,subgrupo,salidas_media,tamano=Mediana (20-34),3.0906570086582534,
+L10,2026-12-08 20:29:23.703931,subgrupo,salidas_media,tamano=Sin dato,0.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,salidas_media,zona=centro,4.147662133303361,
+L10,2026-12-08 20:29:23.703931,subgrupo,salidas_media,zona=periferia,3.173132297068256,
+L10,2026-12-08 20:29:23.703931,subgrupo,salidas_media,zona=sin dato,0.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,tasa_reponer,tamano=Chica (<20),0.5946219113227119,
+L10,2026-12-08 20:29:23.703931,subgrupo,tasa_reponer,tamano=Grande (35+),0.6582336009695501,
+L10,2026-12-08 20:29:23.703931,subgrupo,tasa_reponer,tamano=Mediana (20-34),0.6248170933814078,
+L10,2026-12-08 20:29:23.703931,subgrupo,tasa_reponer,tamano=Sin dato,0.0,
+L10,2026-12-08 20:29:23.703931,subgrupo,tasa_reponer,zona=centro,0.6153197707092278,
+L10,2026-12-08 20:29:23.703931,subgrupo,tasa_reponer,zona=periferia,0.6267429478738084,
+L10,2026-12-08 20:29:23.703931,subgrupo,tasa_reponer,zona=sin dato,0.0,

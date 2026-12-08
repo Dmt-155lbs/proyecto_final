@@ -80,6 +80,16 @@ def main():
         lat.append(d["latencia_ms"])
         resp.append((d["version_modelo"], d["respaldo"], d["n"]))
     salud1 = requests.get(f"{a.api}/salud", headers=cab, timeout=30).json()
+    # la API registra en Snowflake de forma asincrona: se espera a que vacie su
+    # cola para que el monitoreo (paso siguiente) lea el lote completo
+    for _ in range(60):
+        pend = requests.get(f"{a.api}/metricas", timeout=30).json().get("filas_pendientes", {})
+        if not pend.get("PREDICCIONES"):
+            time.sleep(10)  # un ciclo mas para las SOLICITUDES del lote
+            break
+        time.sleep(5)
+    else:
+        raise RuntimeError(f"la API no termino de registrar el lote: {pend}")
     vers = pd.DataFrame(resp, columns=["version", "respaldo", "n"]).groupby(["version", "respaldo"])["n"].sum()
     resumen = {"lote": a.lote, "filas": len(filas), "solicitudes": len(lat), "reintentos_5xx": n_err, "filas_rechazadas_422": len(rechazadas),
                "segundos": round(time.time() - t0, 1),

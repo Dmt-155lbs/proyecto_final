@@ -62,8 +62,8 @@ tasks:
         type: io.kestra.plugin.core.log.Log
         message: |
           Challenger v{{ outputs.entrenar.vars.version_challenger }} vs champion v{{ outputs.entrenar.vars.version_champion }}
-          en {{ outputs.entrenar.vars.lote_evaluacion }}: costo 3:1 {{ outputs.entrenar.vars.costo_challenger | number('0.000') }}
-          vs {{ outputs.entrenar.vars.costo_champion | number('0.000') }} (la regla pide bajar mas de {{ outputs.entrenar.vars.umbral_sd_cv | number('0.000') }}).
+          en {{ outputs.entrenar.vars.lote_evaluacion }}: costo 3:1 {{ outputs.entrenar.vars.costo_challenger | numberFormat('0.000') }}
+          vs {{ outputs.entrenar.vars.costo_champion | numberFormat('0.000') }} (la regla pide bajar mas de {{ outputs.entrenar.vars.umbral_sd_cv | numberFormat('0.000') }}).
           La regla RECOMIENDA promover. Esperando aprobacion humana.
       - id: aprobacion
         type: io.kestra.plugin.core.flow.Pause

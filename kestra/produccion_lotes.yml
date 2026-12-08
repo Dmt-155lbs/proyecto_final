@@ -63,7 +63,7 @@ tasks:
           PSET_HILOS: "{{ envs.pset_hilos ?? 8 }}"
           PYTHONUNBUFFERED: "1"
         commands:
-          - python scripts/produccion/preparar_lotes.py
+          - python /app/scripts/produccion/preparar_lotes.py
 
   - id: por_lote
     type: io.kestra.plugin.core.flow.ForEach
@@ -93,7 +93,7 @@ tasks:
           maxAttempt: 2
           interval: PT30S
         commands:
-          - python scripts/produccion/predecir_lote.py --lote {{ taskrun.value }}
+          - python /app/scripts/produccion/predecir_lote.py --lote {{ taskrun.value }}
 
       - id: monitorear
         type: io.kestra.plugin.core.flow.Subflow

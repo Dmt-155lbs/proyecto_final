@@ -72,6 +72,16 @@ def params_champion(cliente) -> tuple[dict, object]:
     return params, v
 
 
+def _booleanos_a_numero(df: pd.DataFrame) -> pd.DataFrame:
+    """Booleanos de Snowflake -> 0/1 (dtype bool sin nulos, u object con nulos)."""
+    for c in df.columns:
+        if df[c].dtype == bool or (df[c].dtype == object and c not in
+                                   ("estacion_codigo", "tamano", "periodo_del_dia", "origen", "lote_id")):
+            df[c] = pd.to_numeric(df[c].map({True: 1, False: 0}).where(df[c].notna(), None),
+                                  errors="coerce")
+    return df
+
+
 def armar_ventana(lote_fin: str) -> tuple[pd.DataFrame, np.ndarray, dict]:
     """Train = [fin - VENTANA_DIAS + 1, fin], historico de la OBT + lotes etiquetados."""
     fin = pd.Timestamp(POR_ID[lote_fin].fin)
@@ -94,10 +104,7 @@ def armar_ventana(lote_fin: str) -> tuple[pd.DataFrame, np.ndarray, dict]:
     df = df[df[TARGET].notna()]
     # purga: las ultimas franjas del ultimo dia miran 60 min hacia el lote de evaluacion
     df = df[~((df["fecha"] == fin) & (df["franja_key"] > 91))]
-    for c in df.columns:
-        if df[c].dtype == object and c not in ("estacion_codigo", "tamano", "periodo_del_dia", "origen"):
-            df[c] = pd.to_numeric(df[c].map({True: 1, False: 0}).where(df[c].notna(), None),
-                                  errors="coerce")
+    df = _booleanos_a_numero(df)
     w = np.where(df["origen"] == "produccion", PESO_PRODUCCION, 1.0)
     meta = {"datos_tabla_origen": f"{TABLA_OBT} + ECOBICI.PRODUCCION.LOTES_*",
             "datos_fecha_inicio": str(inicio.date()), "datos_fecha_corte": str(fin.date()),
@@ -113,7 +120,7 @@ def lote_etiquetado(lote: str) -> pd.DataFrame:
                         JOIN LOTES_TARGET t USING (lote_id, estacion_codigo, fecha, franja_key)
                         WHERE e.lote_id = '{lote}'""")
     d["fecha"] = pd.to_datetime(d["fecha"])
-    return d[d[TARGET].notna()]
+    return _booleanos_a_numero(d[d[TARGET].notna()].copy())
 
 
 def continuar(champion, X: pd.DataFrame, y: np.ndarray, w: np.ndarray):

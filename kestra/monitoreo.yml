@@ -38,7 +38,7 @@ tasks:
       PSET_HILOS: "{{ envs.pset_hilos ?? 8 }}"
       PYTHONUNBUFFERED: "1"
     commands:
-      - python scripts/produccion/monitorear_lote.py --lote "{{ inputs.lote }}" --lote-target "{{ inputs.lote_target }}"
+      - python /app/scripts/produccion/monitorear_lote.py --lote "{{ inputs.lote }}" --lote-target "{{ inputs.lote_target }}"
 
   - id: disparar_reentrenamiento
     type: io.kestra.plugin.core.flow.If
