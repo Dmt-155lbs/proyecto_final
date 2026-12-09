@@ -1,11 +1,16 @@
-"""Restaura el almacen de MLflow del PSet #3 (v2) en ./mlflow_data para un clon limpio.
+"""Restaura el almacen de MLflow en ./mlflow_data para un clon limpio.
 
-El backend SQLite y los artefactos (~78 MB) no viven en git: se publican como
-archivo adjunto de un release del repositorio. Asi el registry que sirve la API
-es el MISMO del PSet #3 (champion = v1, run c9d52966980d491491e389ef3b7cf5fa).
+El backend SQLite y los artefactos no viven en git: se publican como adjuntos
+del release `mlflow-estado` del repositorio. Hay dos estados:
 
-    python scripts/restaurar_mlflow.py                 # descarga y extrae
-    python scripts/restaurar_mlflow.py --archivo x.tgz # usa un .tgz local
+  final    (por defecto) cierre de la simulacion de noviembre: champion = v4
+           (reentrenamiento aprobado), anterior = v3; v1 y v2 son los del PSet #3.
+  inicial  el registry del PSet #3 (v2): champion = v1, run
+           c9d52966980d491491e389ef3b7cf5fa. Para repetir la simulacion.
+
+    python scripts/restaurar_mlflow.py                    # estado final
+    python scripts/restaurar_mlflow.py --estado inicial   # estado de partida
+    python scripts/restaurar_mlflow.py --archivo x.tgz    # usa un .tgz local
 
 Despues: docker compose up -d mlflow  ->  http://localhost:5000
 """
@@ -21,8 +26,11 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 DESTINO = RAIZ / "mlflow_data"
-URL = ("https://github.com/Dmt-155lbs/proyecto_final/releases/download/"
-       "mlflow-pset3-v2/mlflow_data.tgz")
+URL = "https://github.com/Dmt-155lbs/proyecto_final/releases/download/mlflow-estado/mlflow_data_{estado}.tgz"
+SHA256 = {
+    "final": "8b9bf0f8176f7131a27b2be7ca182ff6732d8c54d8abde1de61de3f166c970f4",
+    "inicial": "2698f6328d17700b310e5274dd7b4ecfe11f2f9c1aeb0b5598d93f3abe1669e5",
+}
 
 
 def extraer(archivo: Path) -> None:
@@ -36,6 +44,7 @@ def extraer(archivo: Path) -> None:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--archivo", help="mlflow_data.tgz ya descargado")
+    ap.add_argument("--estado", choices=sorted(SHA256), default="final")
     ap.add_argument("--forzar", action="store_true", help="reemplaza ./mlflow_data si existe")
     a = ap.parse_args()
     if (DESTINO / "mlflow-db" / "mlflow.db").exists() and not a.forzar:
@@ -48,9 +57,13 @@ def main():
     else:
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "mlflow_data.tgz"
-            print(f"descargando {URL} ...")
-            urllib.request.urlretrieve(URL, f)
-            print("sha256:", hashlib.sha256(f.read_bytes()).hexdigest())
+            url = URL.format(estado=a.estado)
+            print(f"descargando {url} ...")
+            urllib.request.urlretrieve(url, f)
+            h = hashlib.sha256(f.read_bytes()).hexdigest()
+            if h != SHA256[a.estado]:
+                raise SystemExit(f"sha256 no coincide: {h}")
+            print("sha256 verificado:", h)
             extraer(f)
     print("listo:", sorted(p.name for p in DESTINO.iterdir()))
 

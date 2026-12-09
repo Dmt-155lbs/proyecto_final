@@ -3,8 +3,8 @@
     python scripts/produccion/exportar_evidencia.py --dir docs [--con-entradas]
 
 Snowflake (ECOBICI.PRODUCCION):
-    PREDICCIONES      -> predicciones.csv   (sin la columna ENTRADAS salvo --con-entradas;
-                                             si pesa mas de ~95 MB se escribe .csv.gz)
+    PREDICCIONES      -> predicciones.csv (columnas esenciales, va al repo) y
+                         predicciones_completo.csv.gz (tabla completa; ENTRADAS solo con --con-entradas)
     MONITOREO         -> monitoreo.csv
     ALERTAS           -> alertas.csv
     REENTRENAMIENTOS  -> reentrenamientos_snowflake.csv
@@ -40,24 +40,27 @@ def _mb(ruta: Path) -> float:
 
 
 def exportar_predicciones(destino: Path, con_entradas: bool) -> None:
+    """predicciones.csv (va al repo) lleva una fila por prediccion con las columnas que
+    usan los notebooks; nombre/alias/run_id salen de modelo_version (corridas.csv) y la
+    latencia por solicitud esta en MONITOREO. La tabla completa va a
+    predicciones_completo.csv.gz (no va a git; vive en Snowflake)."""
     cols = ("ID_PREDICCION, TS_PREDICCION, LOTE_ID, ESTACION_CODIGO, FECHA, FRANJA_KEY, "
             + ("ENTRADAS, " if con_entradas else "")
             + "PREDICCION, DECISION, BICIS_A_REPONER, MODELO_NOMBRE, MODELO_VERSION, MODELO_ALIAS, "
               "RUN_ID, RESPALDO, LATENCIA_MS, N_SOLICITUD")
     df = consulta_en(f"SELECT {cols} FROM ECOBICI.PRODUCCION.PREDICCIONES ORDER BY LOTE_ID, TS_PREDICCION, ESTACION_CODIGO")
+    completo = destino / "predicciones_completo.csv.gz"
+    df.to_csv(completo, index=False, compression="gzip")
+    c = df[["lote_id", "estacion_codigo", "fecha", "franja_key", "prediccion", "decision",
+            "bicis_a_reponer", "modelo_version", "respaldo"]].copy()
+    c["prediccion"] = c["prediccion"].round(3)
+    c["respaldo"] = c["respaldo"].astype(int)
     csv = destino / "predicciones.csv"
-    gz = destino / "predicciones.csv.gz"
-    df.to_csv(csv, index=False)
-    print(f"  predicciones: {len(df):,} filas, {_mb(csv):.1f} MB")
+    c.to_csv(csv, index=False)
+    print(f"  predicciones: {len(df):,} filas -> {csv.name} ({_mb(csv):.1f} MB) "
+          f"y {completo.name} ({_mb(completo):.1f} MB)")
     if _mb(csv) > LIMITE_MB:
-        df.to_csv(gz, index=False, compression="gzip")
-        csv.unlink()
-        print(f"  NOTA: el CSV superaba {LIMITE_MB} MB; se escribio {gz.name} ({_mb(gz):.1f} MB) "
-              f"y se borro predicciones.csv (el tablero modo demo no la necesita).")
-        if _mb(gz) > LIMITE_MB:
-            print(f"  AVISO: {gz.name} sigue sobre {LIMITE_MB} MB; no subir a GitHub tal cual.")
-    elif gz.exists():
-        gz.unlink()
+        print(f"  AVISO: {csv.name} supera {LIMITE_MB} MB; GitHub rechaza archivos de mas de 100 MB.")
 
 
 def exportar_tabla(tabla: str, archivo: str, destino: Path) -> None:
@@ -71,6 +74,9 @@ def exportar_mlflow(destino: Path) -> None:
 
     mlflow.set_tracking_uri(os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000"))
     runs = mlflow.search_runs(experiment_names=[EXPERIMENTO], output_format="pandas")
+    # orden de columnas fijo (search_runs no lo garantiza) para que los diffs sean legibles
+    fijas = [c for c in runs.columns if "." not in c]
+    runs = runs[fijas + sorted(c for c in runs.columns if "." in c)]
     runs.to_csv(destino / "corridas.csv", index=False)
     print(f"  MLflow: {len(runs):,} corridas -> corridas.csv")
     if "tags.fase" in runs.columns:

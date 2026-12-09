@@ -45,5 +45,5 @@ Thumbs.db
 .idea/
 .vscode/
 
-# log completo de predicciones (68 MB): vive en ECOBICI.PRODUCCION.PREDICCIONES; se regenera con scripts/produccion/exportar_evidencia.py
-docs/predicciones.csv.gz
+# tabla completa de predicciones (68 MB): no va a git (vive en ECOBICI.PRODUCCION.PREDICCIONES); se regenera con scripts/produccion/exportar_evidencia.py
+docs/predicciones_completo.csv.gz
