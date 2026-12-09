@@ -85,7 +85,8 @@ proyecto_final/
 
 La evidencia exportada a `docs/` consta de los siguientes archivos:
 
-- `predicciones.csv`: una fila por predicción, 1.96 M filas.
+- `predicciones.csv`: una fila por predicción, 1.96 M filas. Incluye las 6 de las demos de respaldo y rollback, sin `lote_id`.
+- `trazabilidad_ejemplo.csv`: 1 107 filas con todas las columnas de `PREDICCIONES` (`id_prediccion`, `run_id`, latencia…), para rastrear una predicción hasta su modelo.
 - `monitoreo.csv`.
 - `alertas.csv`.
 - `corridas.csv`: todas las corridas de MLflow.

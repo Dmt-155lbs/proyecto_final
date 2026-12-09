@@ -57,7 +57,7 @@ El modelo que se sirvió primero es el elegido en el PSet #3: v1, run `c9d529669
 
 | Tipo | Métrica | Dónde | Por qué esta |
 |---|---|---|---|
-| Sistema | Latencia p50/p95 (por solicitud y por cada 1 000 filas) | `GET /metricas`, `MONITOREO` (`tipo = sistema`) | El batch tiene 15 min de margen. Lo que importa es detectar un servicio degradado antes de que la lista llegue tarde al despachador. La alerta del servicio salta con p95 > 300 ms por fila. |
+| Sistema | Latencia p50/p95 (por solicitud y por cada 1 000 filas) | `GET /metricas`, `MONITOREO` (`tipo = sistema`) | El batch tiene 15 min de margen. Lo que importa es detectar un servicio degradado antes de que la lista llegue tarde al despachador. Hay dos alertas. La del servicio salta con p95 > 300 ms en `POST /predecir`, una sola fila, y se calcula en `GET /metricas`. La del lote salta con p95 > 2 000 ms por cada 1 000 filas de `POST /predecir_lote` (`monitoreo/umbrales.json`). |
 | Sistema | Disponibilidad (fracción de solicitudes sin 5xx) y tasas 4xx/5xx | `GET /metricas`, `MONITOREO` | Un 5xx significa una franja sin lista. Un 4xx significa entradas que el pipeline de datos dejó de producir bien. Alertas: 5xx > 1 %, 4xx > 5 %. |
 | Datos | Fracción de estaciones no vistas en el entrenamiento | `GET /metricas` | La red cambia (altas y bajas de estaciones) y el modelo no tiene historia de una estación nueva. Alerta: > 1 %. |
 | Modelo (al instante) | Distribución de las predicciones y tasa de cada decisión (`reponer`, `sin_accion`, `sin_inventario`) | `MONITOREO` (`tipo = modelo`) | El target llega una hora después. Un cambio brusco en cuántas estaciones se mandan a reponer es la señal temprana disponible. |
