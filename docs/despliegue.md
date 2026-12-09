@@ -40,3 +40,27 @@ Puntuar la red completa cuesta ~0,13 s de los 900 s que dura una franja. El marg
 - **El modelo no.** Lo promueve una persona moviendo el alias `champion` en MLflow, después de la regla de promoción y la pausa de aprobación de `reentrenamiento.yml`. La API revisa el alias cada 30 s y recarga sin reconstruir la imagen.
 
 **Por qué.** Un cambio de código se valida con pruebas deterministas. Un modelo nuevo cambia decisiones operativas (a dónde van los camiones) y su calidad solo se valida con datos recientes, con un criterio de negocio y con alguien que responda por el cambio.
+
+## Cómo se pasa a una versión nueva y cómo se vuelve a la anterior
+
+La API carga `models:/ecobici-modelo@champion`, nunca un archivo copiado a mano. Revisa a qué versión apunta el alias cada 30 s (`MODELO_REFRESCO_S`). `POST /recargar`, con el header `X-Token`, fuerza la recarga al instante. `GET /modelo` dice qué versión y qué `run_id` está sirviendo.
+
+| Acción | Cómo | Evidencia |
+|---|---|---|
+| Versión nueva | `kestra/reentrenamiento.yml` registra el challenger con el alias `challenger`. Si la regla de promoción lo recomienda, el flujo se pausa hasta que una persona aprueba. `python -m src.reentrenar promover` mueve entonces `champion` a la versión nueva y deja la anterior con el alias `anterior`. | v1 → v3 y v3 → v4 en la simulación de noviembre (`docs/reentrenamientos_snowflake.csv`, con el comentario de quien aprobó) |
+| Volver a la anterior | `python -m src.reentrenar rollback --version <n>` mueve el alias `champion` de vuelta. La API lo toma en ≤ 30 s, o al instante con `POST /recargar`. No se reconstruye ni se reinicia la imagen. | `scripts/demo_respaldo_rollback.py rollback --a 1`: v4 → v1 → v4, y `GET /modelo` devuelve el `run_id` de cada versión |
+| Sin modelo | El interruptor `POST /respaldo` (o `MODO_RESPALDO=1`) responde con la línea base, el perfil estacional. También entra solo si el modelo no carga. | `scripts/demo_respaldo_rollback.py respaldo` |
+
+El modelo que se sirvió primero es el elegido en el PSet #3: v1, run `c9d52966980d491491e389ef3b7cf5fa` (ver `docs/decision_modelo.md`).
+
+## Métricas del servicio y por qué esas
+
+| Tipo | Métrica | Dónde | Por qué esta |
+|---|---|---|---|
+| Sistema | Latencia p50/p95 (por solicitud y por cada 1 000 filas) | `GET /metricas`, `MONITOREO` (`tipo = sistema`) | El batch tiene 15 min de margen. Lo que importa es detectar un servicio degradado antes de que la lista llegue tarde al despachador. La alerta del servicio salta con p95 > 300 ms por fila. |
+| Sistema | Disponibilidad (fracción de solicitudes sin 5xx) y tasas 4xx/5xx | `GET /metricas`, `MONITOREO` | Un 5xx significa una franja sin lista. Un 4xx significa entradas que el pipeline de datos dejó de producir bien. Alertas: 5xx > 1 %, 4xx > 5 %. |
+| Datos | Fracción de estaciones no vistas en el entrenamiento | `GET /metricas` | La red cambia (altas y bajas de estaciones) y el modelo no tiene historia de una estación nueva. Alerta: > 1 %. |
+| Modelo (al instante) | Distribución de las predicciones y tasa de cada decisión (`reponer`, `sin_accion`, `sin_inventario`) | `MONITOREO` (`tipo = modelo`) | El target llega una hora después. Un cambio brusco en cuántas estaciones se mandan a reponer es la señal temprana disponible. |
+| Modelo (con retraso) | Costo 3:1, MAE, bicis no anticipadas y recall@10 del lote anterior | `MONITOREO` (`tipo = desempeno` y `negocio`) | Es la métrica con la que se eligió el modelo (PSet #3) y la que dispara el reentrenamiento: costo > 2.898 en 2 lotes seguidos. |
+
+Las alertas del servicio se calculan dentro de la API, en cada `GET /metricas`, y se registran en su log. Las de datos y desempeño las calcula `monitoreo.yml` por lote y quedan en `ALERTAS`. El catálogo completo está en `monitoreo/alertas.py`; los umbrales, en `monitoreo/umbrales.json`.

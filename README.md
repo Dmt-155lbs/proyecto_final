@@ -27,7 +27,7 @@ Documentos: `docs/PSet4_memo_*.pdf`, `docs/PSet4_presentacion_*.pdf`, `docs/camb
 3. [Variables de entorno y Snowflake](#3-variables-de-entorno-y-snowflake)
 4. [Levantar la infraestructura](#4-levantar-la-infraestructura)
 5. [Orden de ejecución completo (desde cero)](#5-orden-de-ejecución-completo-desde-cero)
-6. [La API](#6-la-api)
+6. [La API](#6-la-api-cómo-correr-el-servicio)
 7. [Pruebas, CI y CD](#7-pruebas-ci-y-cd)
 8. [Problemas conocidos](#8-problemas-conocidos)
 
@@ -43,6 +43,12 @@ La estructura sigue la sección *Repositorio* del enunciado. Algunos documentos 
 | `modelado/pipeline_proyecto.py` | `src/pipeline.py` (la API lo **importa**, no lo copia) |
 | `dbt/`, `spark/` | `dbt/` (Silver, Gold y tests) y `spark/` (job de la OBT), ambos del PSet #2 |
 | `kestra/ingesta.yml` | `kestra/ingesta.yml` orquesta los flujos del PSet #2, que están en `kestra/flows/` |
+| `modelado/test_pipeline_proyecto.py` | `tests/test_pipeline.py` |
+| `servicio/` (`api.py`, `test_api.py`, `Dockerfile`, `requirements.txt`, script que exporta el modelo) | `api/` (`main.py`, `Dockerfile`, `requirements.txt`), `tests/test_contrato.py` y `tests/test_comportamiento.py`, y `scripts/preparar_fixtures.py`, que exporta el modelo de prueba desde MLflow |
+| Sección "Cómo correr el servicio" | [Sección 6](#6-la-api-cómo-correr-el-servicio) más los pasos 4 y 5 |
+| Notebook de `monitoreo/` (simulación de deriva y umbral) | `notebooks/07_analisis_monitoreo.ipynb` y `monitoreo/calibrar_umbrales.py`; ver `monitoreo/README.md` |
+| `docs/resultados_tecnico.pdf`, `docs/resultados_ejecutivo.pdf` | Mismos nombres |
+| `docs/decision_modelo.md` | Mismo nombre: versión y `run_id` servidos |
 
 ```
 proyecto_final/
@@ -232,7 +238,7 @@ curl http://localhost:8000/salud
 curl http://localhost:8000/modelo          # versión, alias y run_id del modelo cargado
 ```
 
-La API carga `models:/ecobici-modelo@champion` y revisa el alias cada 30 s, así que una promoción o un rollback no requieren reconstruir la imagen. Ver la [sección 6](#6-la-api).
+La API carga `models:/ecobici-modelo@champion` y revisa el alias cada 30 s, así que una promoción o un rollback no requieren reconstruir la imagen. Ver la [sección 6](#6-la-api-cómo-correr-el-servicio).
 
 ### Paso 6 — Simulación de producción (Kestra)
 
@@ -260,7 +266,13 @@ python scripts/simulacion_octubre.py              # elección de la estrategia d
 
 Después ejecuta `notebooks/06_simulacion_produccion.ipynb` y `notebooks/07_analisis_monitoreo.ipynb` (Restart → Run All). Solo leen los CSV de `docs/` y `monitoreo/`. El tablero (http://localhost:8501) muestra lo mismo lote a lote, leyendo de `ECOBICI.PRODUCCION`.
 
-## 6. La API
+## 6. La API (cómo correr el servicio)
+
+**Contenedor.**
+- `docker compose up -d api` baja la imagen publicada en GHCR.
+- `docker compose build api && docker compose up -d api` la construye desde `api/Dockerfile`.
+- Con MLflow arriba (paso 4), el servicio carga `models:/ecobici-modelo@champion`. Con el almacén final es la v4; con `--estado inicial`, la v1 del PSet #3.
+- `GET /modelo` muestra la versión y el `run_id` servidos.
 
 | Endpoint | Qué hace |
 |---|---|

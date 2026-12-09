@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Presentación ejecutiva — Ecobici CDMX</title>
+<link rel="stylesheet" href="estilo.css"></head><body>
+<section class="slide portada"><div class="banda"></div>
+<h1>Anticipar las bicis que faltan en Ecobici CDMX</h1>
+<p>Qué construimos, qué valor generó y qué recomendamos hacer a continuación</p>
+<p style="margin-top:40px;font-size:20px">Informe ejecutivo para el patrocinador del proyecto · Diciembre 2026</p>
+<p style="font-size:18px">Parra · Changotasig · Aguiar · López · Martínez — Ciencia de datos, USFQ</p>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>1</span></div>
+<aside class="notas">Presentación de 12 diapositivas principales y 4 anexos. Todas las cifras de resultado salen de la simulación de producción de noviembre 2026 (10 lotes de 3 días), no de la propuesta del pitch. La demanda alta desde el 19-nov es un escenario simulado.</aside></section><section class="slide"><div class="banda"></div>
+<p class="etiqueta">1 · El problema y para quién</p><h1>Hoy se manda el camión cuando la estación ya está vacía</h1>
+<div class="fila"><div class="col">
+<div class="paso"><div class="n">1</div><div class="t"><b>Usuarios:</b> llegan a una estación sin bicis y pierden el viaje.</div></div>
+<div class="paso"><div class="n">2</div><div class="t"><b>Despachador:</b> reacciona al panel en vivo; con 10 camiones, llega tarde a donde ya falló el servicio.</div></div>
+<div class="paso"><div class="n">3</div><div class="t"><b>Ciudad:</b> cada viaje fallido resta confianza en el sistema.</div></div>
+</div><div class="col"><div class="tarjeta azul">
+<h2>La idea que usted respaldó</h2>
+<p>Con la misma flota, cambiar el <b>orden</b> de atención: ir primero a las estaciones que se van a quedar sin bicis en la próxima hora.</p>
+<p class="sub">No buscamos mover más bicicletas. Buscamos moverlas antes de que hagan falta.</p></div>
+</div></div>
+<div class="fila" style="margin-top:34px"><div class="col tarjeta"><div class="cifra med">682</div><p class="sub">estaciones, la red completa</p></div>
+<div class="col tarjeta"><div class="cifra med">10</div><p class="sub">camiones para repartir cada vez</p></div>
+<div class="col tarjeta"><div class="cifra med">15 min</div><p class="sub">entre un reparto y el siguiente</p></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>2</span></div><aside class='notas'>Fuente: pitch y memo del PSet 1 (docs/historial). La red completa de 682 estaciones y k=10 camiones salen de docs/cambios.md y docs/despliegue.md. El pitch proponía 50-80 estaciones si el volumen era excesivo; no hizo falta.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">2 · Qué cambió en la decisión</p><h1>De reaccionar a anticipar, con la última palabra en una persona</h1>
+<div class="fila"><div class="col"><div class="tarjeta"><h2>Antes</h2>
+<ul><li>El despachador mira el panel en vivo.</li><li>Envía camiones a estaciones ya vacías o llenas.</li><li>Mover una bici 40 min antes cuesta lo mismo que 20 min después, pero evita el viaje fallido.</li></ul></div></div>
+<div class="col"><div class="tarjeta azul"><h2>Ahora</h2>
+<ul><li>Cada 15 minutos recibe una lista priorizada: estaciones que se quedarían sin bicis en la próxima hora y cuántas bicis llevar.</li><li>Atiende las 10 primeras, una por camión.</li><li>Puede sobrescribir la lista (obras, bloqueos, eventos que el sistema no ve).</li></ul></div></div></div>
+<div class="tarjeta naranja" style="margin-top:22px"><p class="consecuencia" style="margin:0">Lo que ajustamos desde el pitch: predecimos las salidas a 60 minutos (lo que define una estación vacía) y medimos el costo de quedarse corto como 3 veces el de pasarse.</p></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>3</span></div><aside class='notas'>Cambios de decisión respecto del PSet 1 (docs/cambios.md): target solo salidas, horizonte 60 min, costo asimétrico 3:1, umbral de reposición 10 % de la capacidad, línea base perfil estacional, red completa. El despachador conserva la decisión final.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">3 · Cómo funciona</p><h1>Un sistema simple: datos, modelo, lista, y una vigilancia que lo cuida</h1>
+<div style="margin-top:6px"><svg viewBox="0 0 1150 380" width="1150" height="380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="p" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#55606d"/></marker></defs>
+<rect x="0" y="30" width="240" height="110" rx="12" fill="#55606d"/><text x="120.0" y="79.0" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Datos</text><text x="120.0" y="105.0" text-anchor="middle" font-size="16" fill="#eef4fb">viajes y bicis por estación</text>
+<rect x="300" y="30" width="240" height="110" rx="12" fill="#55606d"/><text x="420.0" y="79.0" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Preparación</text><text x="420.0" y="105.0" text-anchor="middle" font-size="16" fill="#eef4fb">ordenar los datos cada 15 min</text>
+<rect x="600" y="30" width="240" height="110" rx="12" fill="#1f5fa8"/><text x="720.0" y="79.0" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Modelo</text><text x="720.0" y="105.0" text-anchor="middle" font-size="16" fill="#eef4fb">predice salidas a 60 min</text>
+<rect x="900" y="30" width="250" height="110" rx="12" fill="#2e8b57"/><text x="1025.0" y="79.0" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Lista</text><text x="1025.0" y="105.0" text-anchor="middle" font-size="16" fill="#eef4fb">10 estaciones para el despachador</text>
+<line x1="242" y1="85" x2="296" y2="85" stroke="#55606d" stroke-width="3"  marker-end="url(#p)"/><line x1="542" y1="85" x2="596" y2="85" stroke="#55606d" stroke-width="3"  marker-end="url(#p)"/><line x1="842" y1="85" x2="896" y2="85" stroke="#55606d" stroke-width="3"  marker-end="url(#p)"/>
+<rect x="300" y="240" width="240" height="100" rx="12" fill="#e08a1e"/><text x="420.0" y="284.0" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Reentrenar</text><text x="420.0" y="310.0" text-anchor="middle" font-size="16" fill="#eef4fb">con aprobación humana</text>
+<rect x="600" y="240" width="240" height="100" rx="12" fill="#e08a1e"/><text x="720.0" y="284.0" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Vigilancia</text><text x="720.0" y="310.0" text-anchor="middle" font-size="16" fill="#eef4fb">compara con la regla y avisa</text>
+<rect x="900" y="240" width="250" height="100" rx="12" fill="#c0392b"/><text x="1025.0" y="284.0" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Respaldo</text><text x="1025.0" y="310.0" text-anchor="middle" font-size="16" fill="#eef4fb">vuelve a la regla de referencia</text>
+<line x1="780" y1="142" x2="780" y2="236" stroke="#e08a1e" stroke-width="3"  marker-end="url(#p)"/>
+<line x1="598" y1="290" x2="544" y2="290" stroke="#e08a1e" stroke-width="3"  marker-end="url(#p)"/>
+<polyline points="360,238 360,190 650,190 650,144" fill="none" stroke="#e08a1e" stroke-width="3" marker-end="url(#p)"/>
+<line x1="842" y1="290" x2="896" y2="290" stroke="#c0392b" stroke-width="3"  marker-end="url(#p)"/>
+<line x1="1025" y1="238" x2="1025" y2="144" stroke="#c0392b" stroke-width="3" stroke-dasharray='8 6' marker-end="url(#p)"/>
+<text x="792" y="195" font-size="15" fill="#8a5a10">mide cada lote</text>
+<text x="380" y="182" font-size="15" fill="#8a5a10">modelo nuevo si lo aprueban</text>
+<text x="1037" y="200" font-size="15" fill="#9c2b20">si algo falla</text>
+</svg></div>
+<p class="pequeno" style="margin-top:4px">Arriba, el camino de la información hasta el despachador. Abajo, lo que lo protege: se mide cada lote de 3 días, si el modelo se desajusta se entrena uno nuevo que solo entra si una persona lo aprueba, y si algo falla se vuelve a la regla de referencia.</p>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>4</span></div><aside class='notas'>Arquitectura detallada (Kestra, dbt, Spark, Snowflake, MLflow, API, tablero) en docs/arquitectura.png y el memo técnico. Aquí solo el flujo de negocio.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">4 · Cuánto valor generó</p><h1>44 % menos salidas de bicis que nadie anticipó</h1>
+<div class="fila"><div class="col" style="flex:.8">
+<div class="cifra">44 %</div>
+<p class="sub">menos salidas sin anticipar que con la regla de referencia, en los 30 días de noviembre simulados (10 lotes de 3 días).</p>
+<div class="tarjeta verde"><p class="consecuencia" style="margin:0">Por cada 100 salidas que la regla dejaba sin anticipar, el modelo deja 56: menos usuarios sin bici.</p></div>
+<p class="muy-pequeno" style="margin-top:10px">Regla de referencia: promedio histórico por estación, día y franja, lo que haría un operador sin modelo.</p></div>
+<div class="col"><img class="grafico" src="img/no_anticipadas_por_lote.png"><p class="muy-pequeno">Ahorro por lote. Zona naranja: demanda +50 % (simulada).</p></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>5</span></div><aside class='notas'>DE DÓNDE SALE LA CIFRA: docs/monitoreo.csv, tipo=negocio, métricas bicis_no_anticipadas_modelo y bicis_no_anticipadas_linea_base, sumadas en L01-L10. Modelo 1 215 738 vs regla 2 171 792 -> 1 - 1 215 738 / 2 171 792 = 44,0 %. Sin deriva (L01-L06): 53 %; con deriva (L07-L10): 38 %. Se reporta como porcentaje porque cada fila cuenta las salidas de una ventana de 60 min y las ventanas de franjas contiguas se traslapan: el conteo absoluto no son bicis únicas, pero la razón sí es válida.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">4 · Cuánto valor generó (costo)</p><h1>El costo baja 24 %, y sigue más bajo cuando la demanda sube</h1>
+<div class="fila"><div class="col" style="flex:1.25"><img class="grafico" src="img/costo_por_lote.png"></div>
+<div class="col"><div class="tarjeta azul"><p class="consecuencia" style="margin:0">Costo medio: 3,05 con el modelo contra 4,04 con la regla (24 % menos). El modelo gana en los 10 lotes.</p></div>
+<ul class="medio" style="margin-top:14px"><li>Con la demanda +50 % el costo de ambos se duplica, pero el modelo ahorra entre 25 % y 29 %.</li><li>El costo pesa 3 veces más una bici que se pierde que un viaje de camión de más.</li><li>Operar el sistema es barato: puntuar toda la red tarda 0,13 s y cada reentrenamiento ~3 min de cómputo.</li></ul></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>6</span></div><aside class='notas'>Fuente: docs/monitoreo.csv tipo=negocio, costo_modelo y costo_linea_base (costo 3:1 por estación-hora). Medias de 10 lotes: 3,05 vs 4,04; 1 - sum(modelo)/sum(regla) = 24,5 %. Ahorro por lote 16,7-29,1 %; en L07-L10, 25,0-29,1 %. Latencia 0,13 s para 682 filas: docs/despliegue.md. 169 s y 188 s por reentrenamiento: docs/reentrenamientos.csv (seg_entrenamiento). No se midió el gasto en créditos de Snowflake.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">5 · Lo que el modelo no mejora</p><h1>Elegir las 10 estaciones: el modelo casi empata con la regla</h1>
+<div class="fila"><div class="col" style="flex:1.2"><img class="grafico" src="img/recall10_por_lote.png"></div>
+<div class="col"><div class="tarjeta roja"><p class="consecuencia" style="margin:0">Con demanda normal, la lista de 10 acierta lo mismo que la regla (61 de cada 100 estaciones críticas). Con demanda alta, la regla acierta un poco más (56 contra 54).</p></div>
+<ul class="medio" style="margin-top:14px"><li><b>Qué significa:</b> el modelo ayuda a saber cuántas bicis llevar, no a mandar los camiones a mejores estaciones.</li><li>Un camión puede ir a una estación menos urgente que la que habría elegido la regla en 2 o 3 casos de cada 100.</li><li>Es nuestro punto débil y el reentrenamiento no lo corrigió.</li></ul></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>7</span></div><aside class='notas'>Fuente: docs/monitoreo.csv, recall_at_10_modelo y recall_at_10_linea_base. Promedio L01-L06: 0,606 vs 0,610; L07-L10: 0,536 vs 0,561; los 10 lotes: 0,578 vs 0,590. El modelo gana en 3 de 10 lotes (L01, L02, L06). Recall@10 = fracción de estaciones que entran en estado crítico la hora siguiente que quedan entre las 10 más urgentes de cada hora.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">6 · Qué pasó cuando la demanda cambió</p><h1>El sistema se dio cuenta, reentrenó y una persona aprobó cada cambio</h1>
+<div class="fila cuatro" style="gap:20px">
+<div class="col tarjeta"><h2>19-nov</h2><p>Simulamos +50 % de demanda (por ejemplo, el cierre de una línea del Metro).</p></div>
+<div class="col tarjeta naranja"><h2>Lote L07</h2><p>Alerta inmediata: las entradas cambiaron. Aviso al equipo de datos, sin cambiar nada solo.</p></div>
+<div class="col tarjeta naranja"><h2>Lote L08</h2><p>Costo sobre el umbral 2 lotes seguidos: se entrena un modelo nuevo (v3). Costo 4,24 a 4,11.</p></div>
+<div class="col tarjeta verde"><h2>Lote L10</h2><p>Segundo reentrenamiento (v4). Costo 3,38 a 3,06.</p></div></div>
+<div class="fila" style="margin-top:24px"><div class="col"><div class="tarjeta verde"><p class="consecuencia" style="margin:0">Cada modelo nuevo entró solo después de que una persona lo aprobó: dos aprobaciones, ~3 min de cómputo cada una.</p></div></div>
+<div class="col"><div class="tarjeta roja"><p style="margin:0"><b>Límite honesto:</b> aun con v4 el costo (3,06) sigue sobre el umbral de 2,90. Corrige parte de la deriva, no toda. Y la demanda +50 % es supuesta, no medida.</p></div></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>8</span></div><aside class='notas'>Fuentes: docs/alertas.csv (psi_alto desde L07; costo_sobre_umbral en L08 y L10), docs/reentrenamientos_snowflake.csv (decisión promovido con comentario; costos champion vs challenger), docs/contrafactual_modelos.csv. v4 solo fue evaluado fuera de muestra en L10. Aprobaciones: v1->v3 y v3->v4.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">7 · Qué riesgos quedan y cómo se vigilan</p><h1>Cada riesgo tiene una señal y una respuesta definidas de antemano</h1>
+<table class='t20'><tr><th>Riesgo</th><th>Cómo se vigila</th><th>Qué se hace</th></tr><tr><td>La demanda cambia y el modelo se desajusta</td><td>Alerta de cambio en los datos; costo sobre 2,90 en 2 lotes seguidos</td><td>Reentrenar, con aprobación de una persona</td></tr><tr><td>El modelo deja de ganarle a la regla</td><td>Costo del modelo igual o mayor que el de la regla en 2 lotes seguidos, aun después de reentrenar</td><td><b>Retirarlo</b>: se vuelve a la regla</td></tr><tr><td>Datos faltantes o servicio caído</td><td>Más de 5 % de faltantes; disponibilidad bajo 99 %</td><td>Respaldo con la regla hasta corregir</td></tr><tr><td>Algunas zonas quedan peor atendidas</td><td>Peor grupo con más del doble del error del mejor, 3 lotes seguidos (hoy: 1,15 a 1,37 por zona)</td><td>Reservar camiones para esa zona</td></tr><tr><td>La lista de 10 no mejora a la regla</td><td>Seguimiento de aciertos de la lista (58 contra 59 de cada 100)</td><td>Mejorar el modelo antes de ampliar</td></tr></table>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>9</span></div><aside class='notas'>Fuente: docs/criterio_retirada.md (criterios 1-5) y docs/monitoreo.csv (subgrupo, zona 1,15-1,37 y tamaño 1,25-1,70 según notebook 07). Hoy ningún criterio de retirada se activó.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">8 · Quién decide y cómo se frena</p><h1>Tres palancas para frenar el sistema, todas en manos de personas</h1>
+<div class="fila"><div class="col"><div class="tarjeta azul"><h2>1. El despachador</h2><p>Puede ignorar o cambiar la lista en cualquier momento por obras, bloqueos o eventos.</p></div></div>
+<div class="col"><div class="tarjeta azul"><h2>2. Aprobar o rechazar</h2><p>Ningún modelo nuevo se activa solo: el flujo se detiene hasta que el responsable de operación decide.</p></div></div>
+<div class="col"><div class="tarjeta azul"><h2>3. Volver atrás</h2><p>Regresar a la versión anterior o activar el respaldo con la regla de referencia toma menos de 30 segundos y no requiere reinstalar nada.</p></div></div></div>
+<div class="tarjeta naranja" style="margin-top:26px"><p class="consecuencia" style="margin:0">Por qué: un modelo nuevo cambia a qué estaciones va cada camión. Esa decisión operativa la firma una persona, no un algoritmo.</p></div>
+<p class="muy-pequeno" style="margin-top:14px">Lo demostramos en video: versión anterior, interruptor de respaldo y aprobación del modelo nuevo.</p>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>10</span></div><aside class='notas'>Fuentes: docs/despliegue.md (el código se despliega solo, el modelo no), docs/criterio_retirada.md (supervisión humana, respaldo). La API revisa el alias champion cada 30 s; con POST /recargar el cambio es inmediato.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">9 · Qué recomendamos</p><h1>Ajustar y pilotear: seguir con el modelo, sin escalar todavía</h1>
+<div class="fila"><div class="col"><div class="tarjeta verde"><h2>Por qué no retirarlo</h2><p>Gana a la regla en costo y en salidas anticipadas en los 10 lotes: 24 % menos costo, 44 % menos salidas sin anticipar.</p></div></div>
+<div class="col"><div class="tarjeta naranja"><h2>Por qué no escalar aún</h2><p>La lista de 10 no mejora a la regla, la demanda alta fue simulada y el último modelo (v4) se probó en un solo lote.</p></div></div></div>
+<div class="tarjeta azul" style="margin-top:24px"><p class="consecuencia" style="margin:0 0 6px 0">Recomendación: AJUSTAR</p><p style="margin:0">Pasar a un piloto con el despachador, con el respaldo siempre disponible, y decidir si escalar con evidencia de demanda real.</p></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>11</span></div><aside class='notas'>Criterio: si el modelo costara más que la regla en 2 lotes seguidos se retiraría (criterio 1 de docs/criterio_retirada.md); no ocurrió. Escalar exige evidencia con demanda real.</aside></section>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">10 · Qué necesitamos para hacerlo</p><h1>Cuatro cosas para pasar de la simulación a la operación</h1>
+<div class="paso"><div class="n">1</div><div class="t"><b>Un piloto de 4 semanas</b> en que el despachador use la lista y se compare el uso de camiones con y sin ella.</div></div>
+<div class="paso"><div class="n">2</div><div class="t"><b>Un responsable de operación</b> con nombre, que apruebe o rechace cada modelo nuevo.</div></div>
+<div class="paso"><div class="n">3</div><div class="t"><b>Inventario en vivo completo:</b> en la simulación solo 61 % a 71 % de las filas tenían el inventario real de bicis.</div></div>
+<div class="paso"><div class="n">4</div><div class="t"><b>Mejorar la lista de 10:</b> es el siguiente trabajo del equipo; hoy el modelo no supera a la regla ahí.</div></div>
+<div class="tarjeta azul" style="margin-top:12px"><p class="consecuencia" style="margin:0">Decisión que le pedimos: autorizar el piloto y nombrar al responsable de aprobaciones.</p></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>12</span></div><aside class='notas'>Fuentes: filas_con_inventario_pct en docs/monitoreo.csv (60,6 % a 71,5 %); recall@10 en monitoreo.csv. No se estimaron costos monetarios: el proyecto no los mide; el costo operativo conocido es ~3 min de cómputo por reentrenamiento y 0,13 s por lote de la red.</aside></section>
+<section class="slide anexo"><div class="banda"></div>
+<p class="etiqueta">Anexo A · Resultado, versión técnica</p><h1>El modelo baja el costo 3:1 un 24,5 % y las salidas no anticipadas un 44 %; recall@10 casi empata</h1>
+<div class="fila" style="gap:28px"><div class="col" style="flex:1.15">
+<table class="t16"><tr><th>Métrica (media de 10 lotes, nov-2026)</th><th class="num">Modelo</th><th class="num">Perfil estacional</th></tr>
+<tr><td>Costo 3:1 por estación-hora</td><td class="num"><b>3,05</b></td><td class="num">4,04</td></tr>
+<tr><td>Salidas no anticipadas (suma, 10 lotes)</td><td class="num"><b>1 215 738</b></td><td class="num">2 171 792</td></tr>
+<tr><td>Reducción de salidas no anticipadas</td><td class="num" colspan="2"><b>44,0 %</b> (53 % sin deriva, 38 % con deriva)</td></tr>
+<tr><td>MAE</td><td class="num">1,814</td><td class="num">1,829</td></tr>
+<tr><td>Recall@10 (10 camiones)</td><td class="num">0,578</td><td class="num"><b>0,590</b></td></tr>
+<tr><td>Recall@10, L07-L10 (deriva)</td><td class="num">0,536</td><td class="num"><b>0,561</b></td></tr></table>
+<p class="diminuto" style="margin-top:12px"><b>Validación.</b> 10 lotes de 3 días de nov-2026 (~196 000 predicciones cada uno), evaluados solo cuando llega su etiqueta (la del lote <i>k</i> se completa en la iteración <i>k+1</i>). Modelo: LightGBM, cuantil 0,75 (óptimo del costo 3:1), servido v1 en L01-L09 y v3 en L10. Umbral de alerta 2,90 calibrado con octubre.</p>
+<p class="diminuto"><b>Limitaciones.</b> Deriva ×1,5 inducida, no observada. Recall@10 queda bajo la regla con deriva. v4 solo probada fuera de muestra en L10. Salidas no anticipadas = suma por estación-ventana de 60 min con traslape (la razón es válida, el conteo absoluto no son bicis únicas). Costo 3:1 es un supuesto; la regla es un perfil, no el proceso real de Ecobici.</p></div>
+<div class="col"><img class="grafico" src="img/costo_por_lote.png"></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>A1</span></div><aside class='notas'>Misma conclusión que las diapositivas 5 a 7, con métrica, validación y limitaciones. Fuente: docs/monitoreo.csv.</aside></section>
+<section class="slide anexo"><div class="banda"></div>
+<p class="etiqueta">Anexo B · Detección de la deriva</p><h1>El cambio de demanda se ve donde se indujo y en ningún otro lado</h1>
+<div class="fila"><div class="col"><img class="grafico" src="img/psi_por_lote.png"></div>
+<div class="col"><ul class="pequeno"><li>PSI mide cuánto cambia la distribución de una variable frente al entrenamiento; arriba de 0,25 es alerta.</li><li>Salidas, rezagos y última hora saltan a PSI mayor que 1,4 desde L07; llegadas (no alteradas) quedan en verde: control negativo.</li><li>Alertas de PSI avisan al equipo de datos y no reentrenan por sí solas.</li><li>Reentrenar exige costo mayor que 2,90 en 2 lotes seguidos: ocurrió en L08 y L10.</li><li>Falsa alarma en L04: el MAE de un lote de 3 días superó el umbral de la CV (1,89 vs 1,81) con costo normal (2,63); por eso es solo advertencia.</li></ul></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>A2</span></div><aside class='notas'>Fuentes: docs/alertas.csv y docs/monitoreo.csv (tipo deriva, métrica psi); notebook 07.</aside></section>
+<section class="slide anexo"><div class="banda"></div>
+<p class="etiqueta">Anexo C · Reentrenamientos y contrafactual</p><h1>Solo cuentan los lotes sin rayado: el modelo no los vio al entrenar</h1>
+<div class="fila"><div class="col"><img class="grafico" src="img/contrafactual.png"></div>
+<div class="col"><table class='t16'><tr><th>Cambio</th><th>Lote de disparo</th><th>Costo 3:1</th><th>Decisión humana</th></tr><tr><td>v1 a v3</td><td>L08</td><td>4,241 a 4,109</td><td>promovido</td></tr><tr><td>v3 a v4</td><td>L10</td><td>3,376 a 3,055</td><td>promovido</td></tr></table>
+<ul class="pequeno" style="margin-top:12px"><li>Regla de promoción: bajar el costo en el lote de evaluación más de 0,049 (sd de la CV). Mejoras: 0,13 y 0,32.</li><li>Continuación del boosting, ventana de 28 días, peso 5 a días de producción, +300 árboles.</li><li>En L10, v3 apenas empata con v1 (3,40 vs 3,38): la deriva de la semana pasada empezó el 26-nov, después de entrenar v3.</li><li>El MAE de v4 es algo peor (1,899 vs 1,821): se decide por costo.</li></ul></div></div>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>A3</span></div><aside class='notas'>Fuentes: docs/contrafactual_modelos.csv, docs/reentrenamientos_snowflake.csv, notebooks 06 y 07.</aside></section>
+<section class="slide anexo"><div class="banda"></div>
+<p class="etiqueta">Anexo D · De dónde sale cada cifra</p><h1>Cada número de la presentación se puede rastrear a un archivo</h1>
+<table class='t15'><tr><th>Cifra</th><th>Archivo y métrica</th><th>Cálculo</th></tr><tr><td>44 % menos salidas sin anticipar</td><td>monitoreo.csv · negocio · bicis_no_anticipadas_modelo / _linea_base</td><td>1 - 1 215 738 / 2 171 792, suma L01-L10</td></tr><tr><td>24 % menos costo (3,05 vs 4,04)</td><td>monitoreo.csv · negocio · costo_modelo / costo_linea_base</td><td>1 - suma(modelo) / suma(regla), 10 lotes iguales</td></tr><tr><td>Recall@10: 58 vs 59 por 100</td><td>monitoreo.csv · recall_at_10_modelo / _linea_base</td><td>media de 10 lotes (0,578 vs 0,590)</td></tr><tr><td>Alertas, umbral 2,90</td><td>alertas.csv · criterio_retirada.md</td><td>media + 2 sd del costo en 10 lotes de octubre</td></tr><tr><td>Reentrenos 4,24 a 4,11 y 3,38 a 3,06</td><td>reentrenamientos_snowflake.csv</td><td>costo champion vs challenger en el lote de evaluación</td></tr><tr><td>0,13 s; ~3 min</td><td>despliegue.md; reentrenamientos.csv</td><td>latencia de 682 filas; seg_entrenamiento 169 s y 188 s</td></tr><tr><td>682 estaciones, 10 camiones</td><td>cambios.md; despliegue.md</td><td>red completa; k = 10</td></tr></table><p class="muy-pequeno" style="margin-top:10px">Pitch del PSet 1 (50-80 estaciones, MAE como único criterio, sin cifras de resultado): sustituido por estas cifras de simulación. No verificable: el valor en dinero (el proyecto no lo estima).</p>
+<div class="pie"><span>Ecobici CDMX · Informe ejecutivo del proyecto final</span><span>A4</span></div></section>
+</body></html>

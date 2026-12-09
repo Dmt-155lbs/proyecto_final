@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Arquitectura end-to-end</title><style>body{margin:0;background:#fff}</style></head><body><svg id="svg" xmlns="http://www.w3.org/2000/svg" width="1600" height="1085" viewBox="0 0 1600 1085" font-family="Segoe UI, Arial, sans-serif">
+<defs><marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
+<marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5651d"/></marker></defs>
+<style>.t{font-size:14px;font-weight:700;fill:#1d1d1d}.b{font-size:11.5px;fill:#2b2b2b}.z{font-size:13px;font-weight:700;fill:#555}.h1{font-size:19px;font-weight:700;fill:#111}
+.l{font-size:11px;fill:#444;font-style:italic}.a{fill:none;stroke:#444;stroke-width:1.8}.a2{fill:none;stroke:#b5651d;stroke-width:1.8;stroke-dasharray:7 5}</style>
+<rect width="1600" height="1085" fill="#ffffff"/>
+<text x="24" y="30" class="h1">Arquitectura end-to-end: Ecobici CDMX, de la fuente al reentrenamiento (PSets #1 a #4)</text>
+<rect x="12" y="44" width="1576" height="196" rx="10" fill="none" stroke="#c9c9c9" stroke-dasharray="6 5"/>
+<text x="24" y="63" class="z">A. Datos: fuente a OBT (Kestra + dbt + Spark sobre Snowflake)</text>
+<rect x="30" y="80" width="200" height="140" rx="8" fill="#e8eef7" stroke="#5b7aa6" stroke-width="1.6"/>
+<text x="40" y="102" class="t">Fuentes</text>
+<text x="40" y="122" class="b">CSV mensuales de viajes</text>
+<text x="40" y="137" class="b">(portal de datos abiertos de</text>
+<text x="40" y="152" class="b">Ecobici, ~1,6 M viajes/mes).</text>
+<text x="40" y="167" class="b">Feed GBFS en vivo (inventario</text>
+<text x="40" y="182" class="b">por estación, cada 2 min).</text>
+<rect x="290" y="80" width="200" height="140" rx="8" fill="#efe8f7" stroke="#7a5ba6" stroke-width="1.6"/>
+<text x="300" y="102" class="t">Kestra: ingesta.yml</text>
+<text x="300" y="122" class="b">Retries por tipo de falla,</text>
+<text x="300" y="137" class="b">backfill idempotente (período</text>
+<text x="300" y="152" class="b">desde trigger.date). PUT a</text>
+<text x="300" y="167" class="b">stage + COPY INTO.</text>
+<rect x="550" y="80" width="170" height="140" rx="8" fill="#e3f3fb" stroke="#2b8cbe" stroke-width="1.6"/>
+<text x="560" y="102" class="t">Bronze</text>
+<text x="560" y="122" class="b">Dato crudo, sin tocar</text>
+<text x="560" y="137" class="b">(VARCHAR / VARIANT) más</text>
+<text x="560" y="152" class="b">metadatos de ingesta.</text>
+<rect x="770" y="80" width="170" height="140" rx="8" fill="#e3f3fb" stroke="#2b8cbe" stroke-width="1.6"/>
+<text x="780" y="102" class="t">Silver (dbt)</text>
+<text x="780" y="122" class="b">stg_* e int_*: tipado,</text>
+<text x="780" y="137" class="b">calidad (2.616 viajes</text>
+<text x="780" y="152" class="b">eliminados de 20,26 M) y</text>
+<text x="780" y="167" class="b">tests.</text>
+<rect x="990" y="80" width="170" height="140" rx="8" fill="#e3f3fb" stroke="#2b8cbe" stroke-width="1.6"/>
+<text x="1000" y="102" class="t">Gold (dbt)</text>
+<text x="1000" y="122" class="b">Star schema. Hecho</text>
+<text x="1000" y="137" class="b">central</text>
+<text x="1000" y="152" class="b">fct_flujo_estacion:</text>
+<text x="1000" y="167" class="b">estación × día × 15 min.</text>
+<rect x="1210" y="80" width="170" height="140" rx="8" fill="#e8eef7" stroke="#5b7aa6" stroke-width="1.6"/>
+<text x="1220" y="102" class="t">Spark</text>
+<text x="1220" y="122" class="b">Lee Gold, valida joins</text>
+<text x="1220" y="137" class="b">antes y después, calcula</text>
+<text x="1220" y="152" class="b">rezagos y objetivos.</text>
+<rect x="1420" y="80" width="150" height="140" rx="8" fill="#e3f3fb" stroke="#2b8cbe" stroke-width="1.6"/>
+<text x="1430" y="102" class="t">OBT</text>
+<text x="1430" y="122" class="b">OBT_ESTACION_VENTANA,</text>
+<text x="1430" y="137" class="b">682 estaciones, grano</text>
+<text x="1430" y="152" class="b">estación × día × 15</text>
+<text x="1430" y="167" class="b">min.</text>
+<path d="M230,150 H290" class="a" marker-end="url(#h)"/>
+<path d="M490,150 H550" class="a" marker-end="url(#h)"/>
+<path d="M720,150 H770" class="a" marker-end="url(#h)"/>
+<path d="M940,150 H990" class="a" marker-end="url(#h)"/>
+<path d="M1160,150 H1210" class="a" marker-end="url(#h)"/>
+<path d="M1380,150 H1420" class="a" marker-end="url(#h)"/>
+<rect x="12" y="250" width="1576" height="206" rx="10" fill="none" stroke="#c9c9c9" stroke-dasharray="6 5"/>
+<text x="24" y="269" class="z">B. Modelo (PSet #3): experimentación, registro</text>
+<rect x="30" y="290" width="610" height="150" rx="8" fill="#ffffff" stroke="#999999" stroke-width="1.6"/>
+<text x="40" y="312" class="t">Decisión de modelo (PSet #3)</text>
+<text x="40" y="332" class="b">Pérdida: costo asimétrico 3:1; métrica técnica MAE. Ganador: LightGBM con pérdida cuantil 0,75,</text>
+<text x="40" y="347" class="b">versión 1 (run c9d52966…), CV costo 2,389 ± 0,049; test 2,419 (23 % menos que el perfil estacional).</text>
+<text x="40" y="362" class="b">El challenger MLP queda como versión 2. Línea base de negocio = perfil estacional (también es el</text>
+<text x="40" y="377" class="b">respaldo de la API).</text>
+<rect x="700" y="290" width="270" height="150" rx="8" fill="#e6f4e6" stroke="#4f9a4f" stroke-width="1.6"/>
+<text x="710" y="312" class="t">MLflow: Model Registry</text>
+<text x="710" y="332" class="b">Modelo ecobici-modelo. Aliases: champion</text>
+<text x="710" y="347" class="b">(hoy v4), anterior (v3), challenger</text>
+<text x="710" y="362" class="b">durante un reentrenamiento. Es la fuente</text>
+<text x="710" y="377" class="b">de verdad del modelo en producción.</text>
+<rect x="1030" y="290" width="240" height="150" rx="8" fill="#e6f4e6" stroke="#4f9a4f" stroke-width="1.6"/>
+<text x="1040" y="312" class="t">MLflow: experimento</text>
+<text x="1040" y="332" class="b">ecobici-rebalanceo: 119 corridas con</text>
+<text x="1040" y="347" class="b">parámetros, métricas, datos_hash y</text>
+<text x="1040" y="362" class="b">tags (fase, motivo).</text>
+<rect x="1330" y="290" width="240" height="150" rx="8" fill="#e6f4e6" stroke="#4f9a4f" stroke-width="1.6"/>
+<text x="1340" y="312" class="t">Notebooks 01 a 05 + src/</text>
+<text x="1340" y="332" class="b">EDA, features sin fuga, CV temporal</text>
+<text x="1340" y="347" class="b">por días, líneas base, candidatos,</text>
+<text x="1340" y="362" class="b">tuning Optuna, selección.</text>
+<path d="M1495,220 V290" class="a" marker-end="url(#h)"/>
+<text x="1490" y="262" class="l" text-anchor="end">train hasta 29-sep-2026; test oct-2026</text>
+<path d="M1330,350 H1270" class="a" marker-end="url(#h)"/>
+<path d="M1030,350 H970" class="a" marker-end="url(#h)"/>
+<rect x="12" y="466" width="1576" height="262" rx="10" fill="none" stroke="#c9c9c9" stroke-dasharray="6 5"/>
+<text x="24" y="485" class="z">C. Servicio y simulación de producción (PSet #4)</text>
+<rect x="30" y="510" width="230" height="130" rx="8" fill="#efe8f7" stroke="#7a5ba6" stroke-width="1.6"/>
+<text x="40" y="532" class="t">Kestra: produccion_lotes.yml</text>
+<text x="40" y="552" class="b">10 lotes de 3 días de nov-2026;</text>
+<text x="40" y="567" class="b">deriva desde L07. Iteración k</text>
+<text x="40" y="582" class="b">predice el lote k y evalúa el k−1.</text>
+<rect x="330" y="510" width="330" height="130" rx="8" fill="#fdf0dc" stroke="#d08a1f" stroke-width="1.6"/>
+<text x="340" y="532" class="t">API (FastAPI en Docker)</text>
+<text x="340" y="552" class="b">Carga models:/ecobici-modelo@champion y vigila el</text>
+<text x="340" y="567" class="b">alias cada 30 s. /predecir, /predecir_lote, /modelo,</text>
+<text x="340" y="582" class="b">/salud, /metricas. Respaldo (perfil estacional) si</text>
+<text x="340" y="597" class="b">el modelo no carga o con el interruptor POST</text>
+<text x="340" y="612" class="b">/respaldo.</text>
+<rect x="730" y="510" width="240" height="130" rx="8" fill="#e3f3fb" stroke="#2b8cbe" stroke-width="1.6"/>
+<text x="740" y="532" class="t">Snowflake: PRODUCCION</text>
+<text x="740" y="552" class="b">LOTES_ENTRADA y LOTES_TARGET.</text>
+<text x="740" y="567" class="b">PREDICCIONES con id, versión del</text>
+<text x="740" y="582" class="b">modelo, run_id, latencia y respaldo.</text>
+<path d="M260,575 H330" class="a" marker-end="url(#h)"/>
+<text x="295" y="566" class="l" text-anchor="middle">lotes</text>
+<path d="M660,575 H730" class="a" marker-end="url(#h)"/>
+<text x="695" y="566" class="l" text-anchor="middle">registra</text>
+<path d="M780,440 V480 H560 V510" class="a" marker-end="url(#h)"/>
+<text x="790" y="474" class="l" text-anchor="start">carga @champion y vigila el alias</text>
+<rect x="1030" y="510" width="250" height="90" rx="8" fill="#eeeeee" stroke="#777777" stroke-width="1.6"/>
+<text x="1040" y="532" class="t">Repositorio GitHub</text>
+<text x="1040" y="552" class="b">push y pull request a main.</text>
+<rect x="1330" y="510" width="240" height="90" rx="8" fill="#eeeeee" stroke="#777777" stroke-width="1.6"/>
+<text x="1340" y="532" class="t">CI: ci.yml</text>
+<text x="1340" y="552" class="b">pytest (68 pruebas con copia del</text>
+<text x="1340" y="567" class="b">modelo en fixtures), build de la</text>
+<text x="1340" y="582" class="b">imagen y prueba de humo.</text>
+<rect x="1330" y="630" width="240" height="80" rx="8" fill="#eeeeee" stroke="#777777" stroke-width="1.6"/>
+<text x="1340" y="652" class="t">CD: cd.yml</text>
+<text x="1340" y="672" class="b">En cada merge a main con CI en verde.</text>
+<rect x="1030" y="630" width="250" height="80" rx="8" fill="#eeeeee" stroke="#777777" stroke-width="1.6"/>
+<text x="1040" y="652" class="t">GHCR</text>
+<text x="1040" y="672" class="b">proyecto-final-api:&lt;sha&gt; y :latest.</text>
+<path d="M1280,555 H1330" class="a" marker-end="url(#h)"/>
+<path d="M1450,600 V630" class="a" marker-end="url(#h)"/>
+<path d="M1330,670 H1280" class="a" marker-end="url(#h)"/>
+<path d="M1030,670 H495 V640" class="a" marker-end="url(#h)"/>
+<text x="760" y="664" class="l" text-anchor="middle">código: imagen nueva (el modelo no se despliega solo)</text>
+<rect x="12" y="738" width="1576" height="310" rx="10" fill="none" stroke="#c9c9c9" stroke-dasharray="6 5"/>
+<text x="190" y="757" class="z">D. Monitoreo, alertas y reentrenamiento con aprobación humana</text>
+<rect x="30" y="790" width="240" height="120" rx="8" fill="#efe8f7" stroke="#7a5ba6" stroke-width="1.6"/>
+<text x="40" y="812" class="t">Kestra: monitoreo.yml</text>
+<text x="40" y="832" class="b">Tras cada lote: sistema, modelo,</text>
+<text x="40" y="847" class="b">datos (PSI, KS, χ²) y desempeño del</text>
+<text x="40" y="862" class="b">lote anterior, cuyo target ya llegó.</text>
+<rect x="330" y="790" width="250" height="120" rx="8" fill="#e3f3fb" stroke="#2b8cbe" stroke-width="1.6"/>
+<text x="340" y="812" class="t">Snowflake: PRODUCCION</text>
+<text x="340" y="832" class="b">MONITOREO (formato largo), ALERTAS y</text>
+<text x="340" y="847" class="b">REENTRENAMIENTOS.</text>
+<rect x="330" y="930" width="250" height="100" rx="8" fill="#fbe9e7" stroke="#c0584b" stroke-width="1.6"/>
+<text x="340" y="952" class="t">Tablero (Streamlit)</text>
+<text x="340" y="972" class="b">Lote a lote: sistema, modelo, deriva,</text>
+<text x="340" y="987" class="b">alertas y reentrenamientos marcados.</text>
+<rect x="640" y="790" width="250" height="120" rx="8" fill="#fbe9e7" stroke="#c0584b" stroke-width="1.6"/>
+<text x="650" y="812" class="t">Regla de disparo</text>
+<text x="650" y="832" class="b">Costo 3:1 &gt; 2,898 en 2 lotes seguidos.</text>
+<text x="650" y="847" class="b">PSI alto sin caída de desempeño solo</text>
+<text x="650" y="862" class="b">avisa, no reentrena.</text>
+<rect x="950" y="790" width="290" height="120" rx="8" fill="#efe8f7" stroke="#7a5ba6" stroke-width="1.6"/>
+<text x="960" y="812" class="t">Kestra: reentrenamiento.yml</text>
+<text x="960" y="832" class="b">Continúa el champion: +300 árboles, ventana</text>
+<text x="960" y="847" class="b">28 días, peso 5 a producción. Registra</text>
+<text x="960" y="862" class="b">challenger y evalúa ambos en el último lote</text>
+<text x="960" y="877" class="b">etiquetado.</text>
+<rect x="1290" y="790" width="280" height="120" rx="8" fill="#fbe9e7" stroke="#c0584b" stroke-width="1.6"/>
+<text x="1300" y="812" class="t">Pausa humana</text>
+<text x="1300" y="832" class="b">Si mejora &gt; sd de la CV (0,049), una persona</text>
+<text x="1300" y="847" class="b">aprueba o rechaza. Aprobar mueve el alias</text>
+<text x="1300" y="862" class="b">champion.</text>
+<path d="M145,640 V790" class="a" marker-end="url(#h)"/>
+<text x="155" y="690" class="l" text-anchor="start">subflujo tras cada lote</text>
+<path d="M270,850 H330" class="a" marker-end="url(#h)"/>
+<path d="M580,850 H640" class="a" marker-end="url(#h)"/>
+<path d="M890,850 H950" class="a" marker-end="url(#h)"/>
+<path d="M1240,850 H1290" class="a" marker-end="url(#h)"/>
+<path d="M455,910 V930" class="a" marker-end="url(#h)"/>
+<path d="M1430,910 V975 H920 V752 H1000 V410 H970" class="a2" marker-end="url(#h2)"/>
+<text x="1410" y="995" class="l" text-anchor="end">aprobado: alias champion apunta a la versión nueva (la API la toma sin reconstruir la imagen)</text>
+<line x1="30" y1="1068" x2="70" y2="1068" class="a"/><text x="78" y="1072" class="l">flujo de datos o ejecución</text>
+<line x1="270" y1="1068" x2="310" y2="1068" class="a2"/><text x="318" y="1072" class="l">promoción del modelo</text>
+</svg></body></html>

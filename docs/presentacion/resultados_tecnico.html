@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Resultado — versión técnica</title>
+<link rel="stylesheet" href="estilo.css"></head><body>
+<section class="slide"><div class="banda"></div>
+<p class="etiqueta">Resultado · versión técnica</p><h1>El modelo baja el costo 3:1 un 24,5 % y las salidas no anticipadas un 44 %; recall@10 casi empata</h1>
+<div class="fila" style="gap:28px"><div class="col" style="flex:1.15">
+<table class="t16"><tr><th>Métrica (media de 10 lotes, nov-2026)</th><th class="num">Modelo</th><th class="num">Perfil estacional</th></tr>
+<tr><td>Costo 3:1 por estación-hora</td><td class="num"><b>3,05</b></td><td class="num">4,04</td></tr>
+<tr><td>Salidas no anticipadas (suma, 10 lotes)</td><td class="num"><b>1 215 738</b></td><td class="num">2 171 792</td></tr>
+<tr><td>Reducción de salidas no anticipadas</td><td class="num" colspan="2"><b>44,0 %</b> (53 % sin deriva, 38 % con deriva)</td></tr>
+<tr><td>MAE</td><td class="num">1,814</td><td class="num">1,829</td></tr>
+<tr><td>Recall@10 (10 camiones)</td><td class="num">0,578</td><td class="num"><b>0,590</b></td></tr>
+<tr><td>Recall@10, L07-L10 (deriva)</td><td class="num">0,536</td><td class="num"><b>0,561</b></td></tr></table>
+<p class="diminuto" style="margin-top:12px"><b>Validación.</b> 10 lotes de 3 días de nov-2026 (~196 000 predicciones cada uno), evaluados solo cuando llega su etiqueta (la del lote <i>k</i> se completa en la iteración <i>k+1</i>). Modelo: LightGBM, cuantil 0,75 (óptimo del costo 3:1), servido v1 en L01-L09 y v3 en L10. Umbral de alerta 2,90 calibrado con octubre.</p>
+<p class="diminuto"><b>Limitaciones.</b> Deriva ×1,5 inducida, no observada. Recall@10 queda bajo la regla con deriva. v4 solo probada fuera de muestra en L10. Salidas no anticipadas = suma por estación-ventana de 60 min con traslape (la razón es válida, el conteo absoluto no son bicis únicas). Costo 3:1 es un supuesto; la regla es un perfil, no el proceso real de Ecobici.</p></div>
+<div class="col"><img class="grafico" src="img/costo_por_lote.png"></div></div>
+<div class="pie"><span>Ecobici CDMX · Resultado de negocio, versión técnica</span><span>1</span></div></section>
+</body></html>

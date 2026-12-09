@@ -36,3 +36,26 @@ Cada cambio se actualizó en todo el proyecto: código, documento técnico y pre
 | Los triggers programados del PSet #2 (GBFS cada 2 min, viajes el día 10, transformación diaria) quedan con `disabled: true`. | En la laptop solo se corre la simulación de noviembre; tenerlos activos gasta créditos de Snowflake. En operación real se activan. | `kestra/flows/*` |
 | `src/datos.py`: `conectar()` acepta el esquema y se agregaron `escribir`, `ejecutar` y `consulta_en`. | Las tablas de producción viven en `ECOBICI.PRODUCCION`. | `src/datos.py` |
 | Nuevos `src/lotes.py` y `src/reentrenar.py`. | Lotes de la simulación con deriva inducida documentada, y reentrenamiento con la misma preparación del PSet #3. | `src/` |
+
+## 4. Cambios durante la simulación de producción (PSet #4)
+
+### 4.1 Correcciones operativas
+
+Errores que aparecieron al operar la simulación de noviembre y cómo se corrigieron.
+
+| Problema encontrado | Qué cambiamos | Archivo |
+|---|---|---|
+| **Rutas de los scripts en Kestra.** Kestra ejecuta cada tarea en su propio directorio temporal (`/tmp/kestra-wd/...`), no en `/app`, así que `python scripts/produccion/preparar_lotes.py` no encontraba el archivo. | Las tareas llaman a los scripts con ruta absoluta dentro de la imagen `ecobici-tareas` (`python /app/scripts/produccion/...`). | `kestra/produccion_lotes.yml`, `kestra/monitoreo.yml` |
+| **Imagen de tareas desactualizada.** La imagen `ecobici-tareas` se construyó antes de calibrar los umbrales y no traía `monitoreo/umbrales.json`. | Se reconstruye la imagen después de cualquier cambio en `src/`, `monitoreo/` o `scripts/` (`docker compose --profile herramientas build tareas`; está anotado en el README). | `docker/tareas.Dockerfile`, `README.md` |
+| **Carrera entre el registro asíncrono de la API y el monitoreo.** La API escribe las predicciones en Snowflake desde un hilo que vacía su cola cada 5 s. El monitoreo de L02 corrió antes de que llegaran y encontró 0 predicciones del lote (falló con una división por cero). | Al terminar de puntuar un lote, `predecir_lote.py` consulta `GET /metricas` hasta que no quedan predicciones pendientes de escribir. Solo entonces termina la tarea y empieza el monitoreo. | `scripts/produccion/predecir_lote.py` |
+| **Booleanos de Snowflake en el reentrenamiento.** Una columna binaria sin nulos llegaba con tipo `bool`, que el `SimpleImputer` del pipeline rechaza. El primer intento del reentrenamiento de L08 quedó como corrida `FAILED` (2 s, sin métricas) en MLflow. | Las columnas `bool`, y las `object` con nulos, se convierten a 0/1 antes de entrenar y de evaluar (`_booleanos_a_numero`). La corrida fallida se conserva en `docs/corridas.csv` y no cuenta como rechazo. | `src/reentrenar.py` |
+| **Mensaje de la pausa de aprobación.** El resumen que ve quien aprueba usaba el filtro `number` de Pebble, que en Kestra solo aplica a texto. El flujo falló después de entrenar. | Se usa `numberFormat('0.000')`. Se reinició la ejecución desde la tarea fallida, sin volver a entrenar. | `kestra/reentrenamiento.yml` |
+
+### 4.2 Decisiones nuevas
+
+| Decisión | Qué se decidió | Por qué | Dónde está |
+|---|---|---|---|
+| **Estrategia de reentrenamiento: continuación** | El challenger es el champion más 300 árboles nuevos (tasa 0,05), con la misma preparación y los mismos hiperparámetros, sobre una ventana móvil de 28 días con peso 5 en los días de producción. | Se simuló sobre octubre con una deriva ×1,5: reentrenar desde cero con 7 a 56 días pierde frente al champion (costo 5,71 a 7,58 frente a 5,41) porque le faltan 13 meses de historia; la continuación con 28 días lo mejora (5,04) y, sin deriva, no lo daña (2,621 a 2,591). | `src/reentrenar.py` (`continuar`), `scripts/simulacion_octubre.py`, `docs/simulacion_reentrenamiento_octubre.csv` |
+| **Reinicio de la cuenta de lotes tras reentrenar** | La regla "costo sobre el umbral en 2 lotes seguidos" descarta los lotes anteriores al lote de evaluación del último reentrenamiento decidido. | Evita disparar un segundo reentrenamiento por el mismo episodio de deriva antes de ver al modelo nuevo. Es la razón por la que no hay alerta de costo en L09. | `scripts/produccion/monitorear_lote.py` (`_historial`) |
+| **Umbrales de desempeño calibrados con lotes de octubre** | Costo 3:1 > 2,898 (media + 2 sd de los 10 lotes de 3 días de octubre con el champion v1) en 2 lotes seguidos dispara el reentrenamiento. El MAE contra la CV (1,757 + 2 × 0,026 = 1,809) quedó como advertencia de severidad Media que no reentrena. | La desviación entre pliegues de la CV (~100 días) es ~5 veces menor que la variación entre lotes de 3 días: con ella, el umbral de costo (~2,49) alarmaría con lotes normales y 3 de los 10 lotes de octubre superarían el umbral de MAE sin que el modelo cambiara. En la simulación se vio como falsa alarma en L04. | `monitoreo/umbrales.json`, `monitoreo/calibrar_umbrales.py`, `monitoreo/calibracion_lotes_octubre.csv`, `monitoreo/alertas.py` |
+| **Promoción con aprobación humana** | La regla pide una mejora de costo mayor que la sd de la CV (0,049) en el lote más reciente que ninguna versión vio, y luego una persona aprueba o rechaza. | Un modelo nuevo cambia a qué estaciones van los camiones; el código se despliega solo, el modelo no. | `src/reentrenar.py`, `kestra/reentrenamiento.yml`, `docs/despliegue.md` |
