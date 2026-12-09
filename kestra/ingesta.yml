@@ -3,8 +3,9 @@ namespace: proyecto.produccion
 
 description: |
   Fuente -> Raw -> Bronze -> Silver -> Gold -> OBT para un mes nuevo.
-  Reutiliza los flujos del PSet #2 (kestra/flows/), que siguen con sus propios
-  triggers (GBFS cada 2 min y cada hora, viajes el dia 10, transformacion diaria):
+  Reutiliza los flujos del PSet #2 (kestra/flows/). Sus triggers (GBFS cada 2 min
+  y cada hora, viajes el dia 10, transformacion diaria) vienen con disabled: true
+  para la simulacion; en operacion real se activan:
     1. viajes_mensual   descarga el CSV del mes y lo carga a BRONZE.RAW_VIAJES
     2. transformacion   dbt build (Silver/Gold + tests) -> Spark (OBT)
   El GBFS entra por sus propios flujos (gbfs_snapshot cada 2 min, gbfs_copy cada
