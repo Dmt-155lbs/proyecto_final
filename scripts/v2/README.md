@@ -1,4 +1,4 @@
-# v2: todo el PSet 3 con el 100 % de los datos (servidor H200 de la U)
+# v2: todo el PSet 3 con el 100 % de los datos (servidor GPU de la universidad)
 
 La v1 (tag `v1`) se corrió en una laptop con muestras: 4 % de las filas de cada día para candidatos
 y tuning, y 20 % para el modelo final. La v2 corre **el mismo código y los mismos notebooks** con
@@ -11,7 +11,7 @@ v1. La v1 se reporta solo como comparación; si no, el test dejaría de ser una 
 
 ## Reglas del servidor (compartido)
 
-- Todo vive en `/home/dmartinez/pset3/`: entorno micromamba, cachés, logs, datos y MLflow.
+- Todo vive en `~/pset3/`: entorno micromamba, cachés, logs, datos y MLflow.
 - **64 hilos en total**, repartidos por proceso (`hilos` en `entorno.sh`), y una sola GPU (la menos cargada), solo para Chronos.
 - Nada de `docker`, `apt`, `pip` del sistema ni cambios a `.bashrc`.
 - Un guardián pausa todo si quedan menos de 300 GB libres en el disco compartido.
@@ -20,9 +20,9 @@ v1. La v1 se reporta solo como comparación; si no, el test dejaría de ser una 
 ## Pasos (una sola vez)
 
 ```bash
-mkdir -p /home/dmartinez/pset3 && cd /home/dmartinez/pset3
+mkdir -p ~/pset3 && cd ~/pset3
 git clone -b v2 https://github.com/Dmt-155lbs/PSet3-Ecobici-MLflow.git repo && cd repo
-# .env con SNOWFLAKE_* y GEMINI_API_KEY: lo escribe Daniel a mano (cp .env.example .env)
+# .env con SNOWFLAKE_* y GEMINI_API_KEY: se escribe a mano, nunca se sube (cp .env.example .env)
 bash scripts/v2/instalar.sh
 tmux new -d -s pset3 'bash scripts/v2/run_all.sh'
 ```
@@ -30,13 +30,13 @@ tmux new -d -s pset3 'bash scripts/v2/run_all.sh'
 ## Control diario
 
 ```bash
-cd /home/dmartinez/pset3/repo && bash scripts/v2/estado.sh
+cd ~/pset3/repo && bash scripts/v2/estado.sh
 ```
 
 Si algo se cortó (incluido un reinicio del contenedor), basta volver a lanzar
 `tmux new -d -s pset3 'bash scripts/v2/run_all.sh'`. Salta lo que ya terminó, y MLflow y Optuna
 reanudan el resto. Un paso que falla 3 veces queda marcado como `ABANDONADO` en
-`/home/dmartinez/pset3/STATUS.md` con su log en `/home/dmartinez/pset3/logs/`.
+`~/pset3/STATUS.md` con su log en `~/pset3/logs/`.
 
 Para ver la interfaz de MLflow desde la laptop: `ssh -L 5000:127.0.0.1:5000 <servidor>`.
 

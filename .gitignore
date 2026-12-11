@@ -47,3 +47,7 @@ Thumbs.db
 
 # tabla completa de predicciones (68 MB): no va a git (vive en ECOBICI.PRODUCCION.PREDICCIONES); se regenera con scripts/produccion/exportar_evidencia.py
 docs/predicciones_completo.csv.gz
+
+# material de trabajo local (no va al repositorio)
+docs/guion_video.md
+docs/img_pset4/contrafactual.png

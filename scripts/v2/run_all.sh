@@ -22,7 +22,7 @@ nota() { echo "$(date '+%Y-%m-%d %H:%M') $*" | tee -a "$STATUS"; }
 # ------------------------------------------------------------ guardian de disco
 guardian() {
   while true; do
-    libre=$(df -BG --output=avail /home/dmartinez | tail -1 | tr -dc '0-9')
+    libre=$(df -BG --output=avail "$PSET_RAIZ" | tail -1 | tr -dc '0-9')
     pids=$(pgrep -f "scripts/v2_|nbconvert --to notebook --execute" || true)
     if [ "${libre:-0}" -lt "$PSET_DISCO_MIN_GB" ]; then
       [ -n "$pids" ] && kill -STOP $pids 2>/dev/null && nota "PAUSA: quedan ${libre} GB libres en disco (< $PSET_DISCO_MIN_GB)"
@@ -60,7 +60,7 @@ nb() { (cd notebooks && jupyter nbconvert --to notebook --execute --inplace --Ex
           "--ExecutePreprocessor.extra_arguments=$KERNEL_ARGS" "$1"); }
 
 # commit por fase: solo notebooks ejecutados y docs (datos, MLflow y .env estan en .gitignore).
-# Sin push: lo hace Daniel. Si no hay cambios o git falla, no detiene la corrida.
+# Sin push automatico (se revisa y se sube a mano). Si no hay cambios o git falla, no detiene la corrida.
 commit_fase() {  # commit_fase <mensaje>
   git add notebooks docs 2>/dev/null
   if ! git diff --cached --quiet; then

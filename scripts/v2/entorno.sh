@@ -1,6 +1,6 @@
 # Variables comunes de la v2 en el servidor (se carga con `source scripts/v2/entorno.sh`).
-# Todo vive dentro de /home/dmartinez/pset3: no toca el sistema ni el proyecto de la tesis.
-export PSET_RAIZ=/home/dmartinez/pset3
+# Todo vive dentro de $PSET_RAIZ (por defecto ~/pset3): no toca el sistema.
+export PSET_RAIZ=${PSET_RAIZ:-$HOME/pset3}
 export PSET_REPO=$PSET_RAIZ/repo
 export MAMBA_ROOT_PREFIX=$PSET_RAIZ/mamba
 export MAMBA_PKGS_DIRS=$PSET_RAIZ/cache/mamba-pkgs
@@ -10,7 +10,7 @@ export TORCH_HOME=$PSET_RAIZ/cache/torch
 export MPLBACKEND=Agg
 export PYTHONIOENCODING=utf-8
 export PYTHONUNBUFFERED=1  # los print de los scripts llegan al log al momento (si no, solo al salir)
-export MICROMAMBA=${MICROMAMBA:-/home/dmartinez/mantaid/envs/bin/micromamba}
+export MICROMAMBA=${MICROMAMBA:-micromamba}
 
 # Configuracion de la v2 (ver src/config.py)
 export PSET_VERSION=v2

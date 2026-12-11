@@ -48,8 +48,8 @@ La API carga `models:/ecobici-modelo@champion`, nunca un archivo copiado a mano.
 | Acción | Cómo | Evidencia |
 |---|---|---|
 | Versión nueva | `kestra/reentrenamiento.yml` registra el challenger con el alias `challenger`. Si la regla de promoción lo recomienda, el flujo se pausa hasta que una persona aprueba. `python -m src.reentrenar promover` mueve entonces `champion` a la versión nueva y deja la anterior con el alias `anterior`. | v1 → v3 y v3 → v4 en la simulación de noviembre (`docs/reentrenamientos_snowflake.csv`, con el comentario de quien aprobó) |
-| Volver a la anterior | `python -m src.reentrenar rollback --version <n>` mueve el alias `champion` de vuelta. La API lo toma en ≤ 30 s, o al instante con `POST /recargar`. No se reconstruye ni se reinicia la imagen. | `scripts/demo_respaldo_rollback.py rollback --a 1`: v4 → v1 → v4, y `GET /modelo` devuelve el `run_id` de cada versión |
-| Sin modelo | El interruptor `POST /respaldo` (o `MODO_RESPALDO=1`) responde con la línea base, el perfil estacional. También entra solo si el modelo no carga. | `scripts/demo_respaldo_rollback.py respaldo` |
+| Volver a la anterior | `python -m src.reentrenar rollback --version <n>` mueve el alias `champion` de vuelta. La API lo toma en ≤ 30 s, o al instante con `POST /recargar`. No se reconstruye ni se reinicia la imagen. | `scripts/verificar_respaldo_rollback.py rollback --a 1`: v4 → v1 → v4, y `GET /modelo` devuelve el `run_id` de cada versión |
+| Sin modelo | El interruptor `POST /respaldo` (o `MODO_RESPALDO=1`) responde con la línea base, el perfil estacional. También entra solo si el modelo no carga. | `scripts/verificar_respaldo_rollback.py respaldo` |
 
 El modelo que se sirvió primero es el elegido en el PSet #3: v1, run `c9d52966980d491491e389ef3b7cf5fa` (ver `docs/decision_modelo.md`).
 

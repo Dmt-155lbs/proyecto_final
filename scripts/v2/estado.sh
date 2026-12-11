@@ -8,7 +8,7 @@ echo "== $(date '+%Y-%m-%d %H:%M') | commit $(git rev-parse --short HEAD)"
 echo "== pasos terminados:   $(ls "$PSET_RAIZ/estado" 2>/dev/null | grep '\.ok$' | sed 's/\.ok//' | tr '\n' ' ')"
 echo "== pasos abandonados:  $(ls "$PSET_RAIZ/estado" 2>/dev/null | grep '\.fallo$' | sed 's/\.fallo//' | tr '\n' ' ')"
 echo "== procesos vivos:"; pgrep -af "scripts/v2_|nbconvert --to notebook" | sed 's/^/   /' || echo "   ninguno"
-echo "== disco libre: $(df -h --output=avail /home/dmartinez | tail -1) | carga: $(cut -d' ' -f1-3 /proc/loadavg)"
+echo "== disco libre: $(df -h --output=avail "$PSET_RAIZ" | tail -1) | carga: $(cut -d' ' -f1-3 /proc/loadavg)"
 python - <<'EOF'
 import glob, os, sqlite3
 from collections import Counter

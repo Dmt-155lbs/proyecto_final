@@ -146,7 +146,7 @@ Cada continuación tomó ~3 min de cómputo (169 s y 188 s). El MAE de v4 es alg
 
 v3 mejora a v1 en L08 y L09 (L09 no se usó para decidir) y apenas la iguala en L10, porque la deriva de `salidas_mismo_momento_semana_pasada` empezó el 26-nov, cuando v3 ya estaba entrenada; v4 mejora a v3 en L10. v4 no se ha probado en lotes posteriores.
 
-**Rollback y respaldo, evidenciados.** `scripts/demo_respaldo_rollback.py` envió la misma fila (estación 001, 18-nov) con el champion v4, luego con el alias movido a v1 (la API recargó sin reconstruir la imagen y `/modelo` reflejó el cambio) y de vuelta a v4: v4 predijo 24,05 (22 bicis a reponer) y v1, 22,83 (21). Las seis filas de las dos demostraciones (rollback y respaldo) quedaron en `PREDICCIONES` con su versión.
+**Rollback y respaldo, evidenciados.** `scripts/verificar_respaldo_rollback.py` envió la misma fila (estación 001, 18-nov) con el champion v4, luego con el alias movido a v1 (la API recargó sin reconstruir la imagen y `/modelo` reflejó el cambio) y de vuelta a v4: v4 predijo 24,05 (22 bicis a reponer) y v1, 22,83 (21). Las seis filas de las dos demostraciones (rollback y respaldo) quedaron en `PREDICCIONES` con su versión.
 
 **Por qué el modelo no se promueve automáticamente.** Un cambio de código se valida con pruebas deterministas y se puede revertir en minutos. Un modelo nuevo cambia a qué estaciones van los camiones; su calidad solo se valida con datos recientes y un criterio de negocio, y la mejora medida en un lote de 3 días puede ser ruido o el efecto de un feriado. Alguien debe responder por el cambio. En la práctica la persona aportó contexto que la regla no tiene: al aprobar v4 anotó que v3 no capturó la deriva de la semana pasada desde el 26-nov.
 

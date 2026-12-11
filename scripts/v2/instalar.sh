@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Instala el entorno de la v2 en el contenedor (una sola vez; idempotente).
-#   - micromamba (el binario que ya existe en el contenedor), entorno propio en /home/dmartinez/pset3
+#   - micromamba (el binario que ya existe en el contenedor), entorno propio en $PSET_RAIZ
 #   - Python 3.12 + requirements.txt (MLflow con backend SQLite, sin Docker)
 # No usa pip del sistema, ni apt, ni edita .bashrc.
 set -euo pipefail

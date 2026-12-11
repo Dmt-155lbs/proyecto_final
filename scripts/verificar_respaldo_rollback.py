@@ -1,9 +1,9 @@
-"""Demo (para el video) del interruptor de respaldo y del rollback por alias.
+"""Verificacion operativa del interruptor de respaldo y del rollback por alias.
 
 Con el stack arriba (docker compose up -d), desde la raiz del repo:
 
-    python scripts/demo_respaldo_rollback.py respaldo
-    python scripts/demo_respaldo_rollback.py rollback --a 3
+    python scripts/verificar_respaldo_rollback.py respaldo
+    python scripts/verificar_respaldo_rollback.py rollback --a 3
 
 respaldo  enciende el interruptor (POST /respaldo con X-Token), muestra que la
           misma fila ahora la responde la linea base (perfil estacional) y lo apaga.
@@ -58,24 +58,24 @@ def _predecir(titulo: str) -> None:
           f"respaldo={d['respaldo']}  version={d['version_modelo']}")
 
 
-def demo_respaldo() -> None:
+def verificar_respaldo() -> None:
     cab = {"X-Token": _token()}
     print("1) normal");  _predecir("modelo")
     print("2) sin token -> se rechaza")
-    print("  ", requests.post(f"{API}/respaldo", json={"activar": True, "motivo": "demo"},
+    print("  ", requests.post(f"{API}/respaldo", json={"activar": True, "motivo": "verificacion sin token"},
                               timeout=30).status_code)
     print("3) interruptor ON")
-    requests.post(f"{API}/respaldo", json={"activar": True, "motivo": "demo video"},
+    requests.post(f"{API}/respaldo", json={"activar": True, "motivo": "verificacion del respaldo"},
                   headers=cab, timeout=30).raise_for_status()
     print("  ", requests.get(f"{API}/salud", timeout=30).json())
     _predecir("con respaldo")
     print("4) interruptor OFF")
-    requests.post(f"{API}/respaldo", json={"activar": False, "motivo": "fin demo"},
+    requests.post(f"{API}/respaldo", json={"activar": False, "motivo": "fin de la verificacion"},
                   headers=cab, timeout=30).raise_for_status()
     _predecir("modelo de nuevo")
 
 
-def demo_rollback(a_version: str) -> None:
+def verificar_rollback(a_version: str) -> None:
     os.environ.setdefault("MLFLOW_TRACKING_URI", "http://localhost:5000")
     from mlflow import MlflowClient
     cli = MlflowClient()
@@ -94,7 +94,7 @@ def demo_rollback(a_version: str) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("demo", choices=["respaldo", "rollback"])
+    ap.add_argument("prueba", choices=["respaldo", "rollback"])
     ap.add_argument("--a", default="3", help="version a la que se hace rollback")
     a = ap.parse_args()
-    demo_respaldo() if a.demo == "respaldo" else demo_rollback(a.a)
+    verificar_respaldo() if a.prueba == "respaldo" else verificar_rollback(a.a)

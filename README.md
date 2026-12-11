@@ -85,7 +85,7 @@ proyecto_final/
 
 La evidencia exportada a `docs/` consta de los siguientes archivos:
 
-- `predicciones.csv`: una fila por predicción, 1.96 M filas. Incluye las 6 de las demos de respaldo y rollback, sin `lote_id`.
+- `predicciones.csv`: una fila por predicción, 1.96 M filas. Incluye 6 filas sin `lote_id` de las pruebas manuales de respaldo y rollback.
 - `trazabilidad_ejemplo.csv`: 1 107 filas con todas las columnas de `PREDICCIONES` (`id_prediccion`, `run_id`, latencia…), para rastrear una predicción hasta su modelo.
 - `monitoreo.csv`.
 - `alertas.csv`.
@@ -310,11 +310,11 @@ El esquema (`api/esquemas.py`) también rechaza:
 
 **Regla de decisión** (`api/decision.py`, del PSet #1): se repone si `bicis_disponibles − salidas_previstas_60m < 10 % de la capacidad`. En ese caso se reponen `ceil(10 % · capacidad − proyectado)` bicis.
 
-**Respaldo y rollback.** El script de demo, usado en el video, cubre ambos:
+**Respaldo y rollback.** `scripts/verificar_respaldo_rollback.py` prueba ambos contra el servicio en marcha y deja todo como estaba:
 
 ```bash
-python scripts/demo_respaldo_rollback.py respaldo        # interruptor ON → responde la línea base → OFF
-python scripts/demo_respaldo_rollback.py rollback --a 3  # alias champion → v3, recarga, y regresa
+python scripts/verificar_respaldo_rollback.py respaldo        # interruptor ON → responde la línea base → OFF
+python scripts/verificar_respaldo_rollback.py rollback --a 3  # alias champion → v3, recarga, y regresa
 ```
 
 - **Respaldo:** también se activa con `MODO_RESPALDO=1`, o solo si el modelo no carga. La línea base es el perfil estacional por estación × día × franja (`api/respaldo/perfil_estacional.joblib`).
